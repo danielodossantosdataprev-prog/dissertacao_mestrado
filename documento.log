@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.7)  7 DEC 2026 16:08
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.7)  7 DEC 2026 16:09
 entering extended mode
 **documento.tex
 (./documento.tex
@@ -1890,63 +1890,63 @@ LaTeX Warning: `!h' float specifier changed to `!ht'.
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 [58] [59]
-<figuras/ecg_tres_derivacoes.png, id=1183, 569.84895pt x 367.49295pt>
+<figuras/ecg_tres_derivacoes.png, id=1184, 569.84895pt x 367.49295pt>
 File: figuras/ecg_tres_derivacoes.png Graphic file (type png)
 <use figuras/ecg_tres_derivacoes.png>
 Package pdftex.def Info: figuras/ecg_tres_derivacoes.png  used on input line 33
-7.
+8.
 (pdftex.def)             Requested size: 426.79134pt x 275.23212pt.
 File: figuras/ecg_tres_derivacoes.png Graphic file (type png)
 <use figuras/ecg_tres_derivacoes.png>
 Package pdftex.def Info: figuras/ecg_tres_derivacoes.png  used on input line 33
-7.
+8.
 (pdftex.def)             Requested size: 426.79134pt x 275.23212pt.
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 [60] [61 <./figuras/ecg_tres_derivacoes.png>] [62]
-Overfull \hbox (42.91551pt too wide) in paragraph at lines 484--484
+Overfull \hbox (42.91551pt too wide) in paragraph at lines 485--485
 [] [] 
  []
 
 [63]
-Overfull \hbox (27.44322pt too wide) in paragraph at lines 564--564
+Overfull \hbox (27.44322pt too wide) in paragraph at lines 565--565
 [] [] 
  []
 
 [64]
-Overfull \hbox (31.79813pt too wide) in paragraph at lines 610--610
+Overfull \hbox (31.79813pt too wide) in paragraph at lines 611--611
 [] [] 
  []
 
 [65] [66]
-Overfull \hbox (53.89893pt too wide) in paragraph at lines 704--704
+Overfull \hbox (53.89893pt too wide) in paragraph at lines 705--705
 [] [] 
  []
 
 [67]
-Overfull \hbox (13.21684pt too wide) in paragraph at lines 800--800
+Overfull \hbox (13.21684pt too wide) in paragraph at lines 801--801
 [] [] 
  []
 
 
-Overfull \hbox (50.44019pt too wide) in paragraph at lines 830--830
+Overfull \hbox (50.44019pt too wide) in paragraph at lines 831--831
 [] [] 
  []
 
 [68]
-Overfull \hbox (60.77151pt too wide) in paragraph at lines 877--877
+Overfull \hbox (60.77151pt too wide) in paragraph at lines 878--878
 [] [] 
  []
 
 [69]
-Overfull \hbox (68.15742pt too wide) in paragraph at lines 955--955
+Overfull \hbox (68.15742pt too wide) in paragraph at lines 956--956
 [] [] 
  []
 
 [70]
-Overfull \hbox (55.48228pt too wide) in paragraph at lines 989--989
+Overfull \hbox (55.48228pt too wide) in paragraph at lines 990--990
 [] [] 
  []
 
@@ -1955,7 +1955,7 @@ Overfull \hbox (55.48228pt too wide) in paragraph at lines 989--989
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 [72]
-Overfull \hbox (25.761pt too wide) in paragraph at lines 1144--1144
+Overfull \hbox (25.761pt too wide) in paragraph at lines 1145--1145
 [] [] 
  []
 
@@ -1963,82 +1963,82 @@ Overfull \hbox (25.761pt too wide) in paragraph at lines 1144--1144
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 [73] [74]
-Overfull \hbox (45.98262pt too wide) in paragraph at lines 1220--1220
+Overfull \hbox (45.98262pt too wide) in paragraph at lines 1221--1221
 [] [] 
  []
 
 [75] [76] [77] [78]
-Overfull \hbox (15.37215pt too wide) in paragraph at lines 1447--1448
+Overfull \hbox (15.37215pt too wide) in paragraph at lines 1448--1449
  []$[]$ 
  []
 
 [79]
-Overfull \hbox (4.74937pt too wide) in paragraph at lines 1523--1523
+Overfull \hbox (4.74937pt too wide) in paragraph at lines 1524--1524
 []|\T1/ptm/m/n/10 (-20) Unidade| 
  []
 
 
-Underfull \hbox (badness 1337) in paragraph at lines 1523--1523
+Underfull \hbox (badness 1337) in paragraph at lines 1524--1524
 []|\T1/ptm/m/n/10 (+20) Frequência car-díaca
  []
 
 
-Underfull \hbox (badness 1681) in paragraph at lines 1523--1523
+Underfull \hbox (badness 1681) in paragraph at lines 1524--1524
 []|\T1/ptm/m/n/10 (+20) Desvio-padrão dos in-ter-va-los NN
  []
 
 
-Overfull \hbox (9.64923pt too wide) in paragraph at lines 1523--1523
+Overfull \hbox (9.64923pt too wide) in paragraph at lines 1524--1524
 []|\T1/ptm/m/n/10 (-20) contagem| 
  []
 
 
-Overfull \hbox (9.64923pt too wide) in paragraph at lines 1523--1523
+Overfull \hbox (9.64923pt too wide) in paragraph at lines 1524--1524
 []|\T1/ptm/m/n/10 (-20) contagem| 
  []
 
 
-Overfull \hbox (9.64923pt too wide) in paragraph at lines 1523--1523
+Overfull \hbox (9.64923pt too wide) in paragraph at lines 1524--1524
 []|\T1/ptm/m/n/10 (-20) contagem| 
  []
 
 
-Overfull \hbox (9.64923pt too wide) in paragraph at lines 1523--1523
+Overfull \hbox (9.64923pt too wide) in paragraph at lines 1524--1524
 []|\T1/ptm/m/n/10 (-20) contagem| 
  []
 
 
-Overfull \hbox (4.74937pt too wide) in paragraph at lines 1523--1523
+Overfull \hbox (4.74937pt too wide) in paragraph at lines 1524--1524
 []|\T1/ptm/m/n/10 (-20) Unidade| 
  []
 
 
-Underfull \hbox (badness 1337) in paragraph at lines 1523--1523
+Underfull \hbox (badness 1337) in paragraph at lines 1524--1524
 []|\T1/ptm/m/n/10 (+20) Frequência car-díaca
  []
 
 
-Underfull \hbox (badness 1681) in paragraph at lines 1523--1523
+Underfull \hbox (badness 1681) in paragraph at lines 1524--1524
 []|\T1/ptm/m/n/10 (+20) Desvio-padrão dos in-ter-va-los NN
  []
 
 
-Overfull \hbox (9.64923pt too wide) in paragraph at lines 1523--1523
+Overfull \hbox (9.64923pt too wide) in paragraph at lines 1524--1524
 []|\T1/ptm/m/n/10 (-20) contagem| 
  []
 
 
-Overfull \hbox (9.64923pt too wide) in paragraph at lines 1523--1523
+Overfull \hbox (9.64923pt too wide) in paragraph at lines 1524--1524
 []|\T1/ptm/m/n/10 (-20) contagem| 
  []
 
 
-Overfull \hbox (9.64923pt too wide) in paragraph at lines 1523--1523
+Overfull \hbox (9.64923pt too wide) in paragraph at lines 1524--1524
 []|\T1/ptm/m/n/10 (-20) contagem| 
  []
 
 
-Overfull \hbox (9.64923pt too wide) in paragraph at lines 1523--1523
+Overfull \hbox (9.64923pt too wide) in paragraph at lines 1524--1524
 []|\T1/ptm/m/n/10 (-20) contagem| 
  []
 
@@ -2046,18 +2046,18 @@ Overfull \hbox (9.64923pt too wide) in paragraph at lines 1523--1523
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 [80] [81] [82] [83]
-Overfull \hbox (59.0799pt too wide) in paragraph at lines 1682--1682
+Overfull \hbox (59.0799pt too wide) in paragraph at lines 1683--1683
 [] [] 
  []
 
 [84] [85] [86] [87] [88]
-Overfull \hbox (16.82628pt too wide) in paragraph at lines 1956--1957
+Overfull \hbox (16.82628pt too wide) in paragraph at lines 1961--1962
  []$[]$ 
  []
 
 [89] [90]
 LaTeX Font Info:    Trying to load font information for T1+cmtt on input line 2
-016.
+021.
  (/usr/share/texlive/texmf-dist/tex/latex/base/t1cmtt.fd
 File: t1cmtt.fd 2023/04/13 v2.5m Standard LaTeX font definitions
 )
@@ -2066,7 +2066,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 
-Overfull \hbox (56.24684pt too wide) in paragraph at lines 2078--2078
+Overfull \hbox (56.24684pt too wide) in paragraph at lines 2083--2083
 [] [] 
  []
 
@@ -2074,7 +2074,7 @@ Overfull \hbox (56.24684pt too wide) in paragraph at lines 2078--2078
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 [91] [92]
-Overfull \hbox (9.01715pt too wide) in paragraph at lines 2176--2176
+Overfull \hbox (9.01715pt too wide) in paragraph at lines 2181--2181
 [] [] 
  []
 
@@ -2082,7 +2082,7 @@ Overfull \hbox (9.01715pt too wide) in paragraph at lines 2176--2176
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 ) (./2-textuais/4-resultados.tex [93] [94]
-Overfull \hbox (51.96344pt too wide) in paragraph at lines 77--77
+Overfull \hbox (51.96344pt too wide) in paragraph at lines 73--73
 [] [] 
  []
 
@@ -2092,21 +2092,24 @@ LaTeX Warning: `!h' float specifier changed to `!ht'.
 [95
 
 ]
-Overfull \hbox (27.11365pt too wide) in paragraph at lines 117--117
+Overfull \hbox (27.11365pt too wide) in paragraph at lines 113--113
 [] [] 
  []
 
 [96]
-Overfull \hbox (34.33348pt too wide) in paragraph at lines 155--155
+Overfull \hbox (34.33348pt too wide) in paragraph at lines 151--151
 [] [] 
  []
 
-[97]
-Overfull \hbox (36.83336pt too wide) in paragraph at lines 208--208
+
+Overfull \hbox (36.83336pt too wide) in paragraph at lines 204--204
 [] [] 
  []
 
-[98]
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+[97] [98]
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
@@ -2137,7 +2140,7 @@ Overfull \hbox (11.72638pt too wide) in paragraph at lines 425--425
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 [101] [102 <./figuras/roc_cenario1.pdf>]
-Overfull \hbox (45.61548pt too wide) in paragraph at lines 523--523
+Overfull \hbox (45.61548pt too wide) in paragraph at lines 524--524
 [] [] 
  []
 
@@ -2145,7 +2148,7 @@ Overfull \hbox (45.61548pt too wide) in paragraph at lines 523--523
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 [103]
-Overfull \hbox (2.8988pt too wide) in paragraph at lines 577--577
+Overfull \hbox (2.8988pt too wide) in paragraph at lines 581--581
 [] [] 
  []
 
@@ -2153,7 +2156,7 @@ Overfull \hbox (2.8988pt too wide) in paragraph at lines 577--577
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 [104]
-Overfull \hbox (60.77216pt too wide) in paragraph at lines 638--638
+Overfull \hbox (60.77216pt too wide) in paragraph at lines 642--642
 [] [] 
  []
 
@@ -2161,12 +2164,12 @@ Overfull \hbox (60.77216pt too wide) in paragraph at lines 638--638
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 [105]
-Overfull \hbox (65.51729pt too wide) in paragraph at lines 681--682
+Overfull \hbox (65.51729pt too wide) in paragraph at lines 685--686
  []$[]$ 
  []
 
 
-Overfull \hbox (4.2025pt too wide) in paragraph at lines 713--714
+Overfull \hbox (4.2025pt too wide) in paragraph at lines 717--718
  []$[]$ 
  []
 
@@ -2174,40 +2177,40 @@ Overfull \hbox (4.2025pt too wide) in paragraph at lines 713--714
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 [106]
-Overfull \hbox (15.2944pt too wide) in paragraph at lines 779--779
+Overfull \hbox (15.2944pt too wide) in paragraph at lines 784--784
+[] [] 
+ []
+
+[107] [108]
+Overfull \hbox (47.47046pt too wide) in paragraph at lines 847--847
+[] [] 
+ []
+
+[109] [110]
+Overfull \hbox (41.29184pt too wide) in paragraph at lines 965--965
+[] [] 
+ []
+
+[111]
+Overfull \hbox (1.7015pt too wide) in paragraph at lines 1042--1042
+[] [] 
+ []
+
+
+Overfull \hbox (3.19597pt too wide) in paragraph at lines 1079--1079
 [] [] 
  []
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[107] [108]
-Overfull \hbox (47.47046pt too wide) in paragraph at lines 842--842
-[] [] 
- []
-
-[109] [110]
-Overfull \hbox (41.29184pt too wide) in paragraph at lines 958--958
-[] [] 
- []
-
-[111]
-Overfull \hbox (1.7015pt too wide) in paragraph at lines 1027--1027
-[] [] 
- []
-
-
-Overfull \hbox (3.19597pt too wide) in paragraph at lines 1064--1064
-[] [] 
- []
-
 [112]
-Overfull \hbox (45.46326pt too wide) in paragraph at lines 1109--1109
+Overfull \hbox (45.46326pt too wide) in paragraph at lines 1124--1124
 [] [] 
  []
 
 [113]
-Overfull \hbox (34.97707pt too wide) in paragraph at lines 1159--1159
+Overfull \hbox (34.97707pt too wide) in paragraph at lines 1174--1174
 [] [] 
  []
 
@@ -2216,7 +2219,7 @@ Overfull \hbox (11.41316pt too wide) in paragraph at lines 62--63
  []$[]$ 
  []
 
-<figuras/roc_cenarios_melhores.pdf, id=1977, 404.712pt x 390.25798pt>
+<figuras/roc_cenarios_melhores.pdf, id=1978, 404.712pt x 390.25798pt>
 File: figuras/roc_cenarios_melhores.pdf Graphic file (type pdf)
 <use figuras/roc_cenarios_melhores.pdf>
 Package pdftex.def Info: figuras/roc_cenarios_melhores.pdf  used on input line 
@@ -2516,11 +2519,11 @@ L3 programming layer <2020/03/25>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 45881 strings out of 476089
- 835630 string characters out of 5793232
+ 45884 strings out of 476089
+ 835660 string characters out of 5793232
  1963975 words of memory out of 5000000
  65946 multiletter control sequences out of 15000+600000
- 681903 words of font info for 613 fonts, out of 8000000 for 9000
+ 682128 words of font info for 615 fonts, out of 8000000 for 9000
  61 hyphenation exceptions out of 8191
  99i,17n,120p,2350b,1073s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </var/lib/texmf/fonts/pk/ljfour/jknappen/ec/ectt1200.600pk></usr/share/texli
@@ -2536,10 +2539,10 @@ e/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf
 -dist/fonts/type1/urw/times/utmbi8a.pfb></usr/share/texlive/texmf-dist/fonts/ty
 pe1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/u
 tmri8a.pfb>
-Output written on documento.pdf (127 pages, 928516 bytes).
+Output written on documento.pdf (127 pages, 929597 bytes).
 PDF statistics:
- 2892 PDF objects out of 2984 (max. 8388607)
- 2480 compressed objects within 25 object streams
+ 2893 PDF objects out of 2984 (max. 8388607)
+ 2481 compressed objects within 25 object streams
  482 named destinations out of 1000 (max. 500000)
  114009 words of extra memory for PDF output out of 128383 (max. 10000000)
 

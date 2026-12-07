@@ -144,7 +144,7 @@
 \contentsline {subsection}{\numberline {5.1.4}ResNet-18 com mecanismo de atenção}{97}{subsection.5.1.4}%
 \contentsline {subsection}{\numberline {5.1.5}Busca de hiperparâmetros}{97}{subsection.5.1.5}%
 \contentsline {subsection}{\numberline {5.1.6}Comportamento durante o treinamento}{98}{subsection.5.1.6}%
-\contentsline {subsection}{\numberline {5.1.7}Variabilidade entre execuções}{99}{subsection.5.1.7}%
+\contentsline {subsection}{\numberline {5.1.7}Variabilidade entre execuções}{98}{subsection.5.1.7}%
 \contentsline {subsection}{\numberline {5.1.8}Análise de sensibilidade: ResNet-18 sem restrição ao ritmo sinusal}{99}{subsection.5.1.8}%
 \contentsline {subsection}{\numberline {5.1.9}Métricas dependentes de limiar}{99}{subsection.5.1.9}%
 \contentsline {subsection}{\numberline {5.1.10}Síntese}{100}{subsection.5.1.10}%
@@ -160,7 +160,7 @@
 \contentsline {subsection}{\numberline {5.2.3}Marcadores pré-especificados (segmentos de 30 segundos)}{110}{subsection.5.2.3}%
 \contentsline {subsection}{\numberline {5.2.4}Síntese}{111}{subsection.5.2.4}%
 \contentsline {section}{\numberline {5.3}Cenário III: variáveis clínicas e combinação com o ECG}{111}{section.5.3}%
-\contentsline {subsection}{\numberline {5.3.1}Variáveis clínicas e exames}{111}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.1}Variáveis clínicas e exames}{112}{subsection.5.3.1}%
 \contentsline {subsection}{\numberline {5.3.2}Combinação com os marcadores do ECG}{113}{subsection.5.3.2}%
 \contentsline {subsection}{\numberline {5.3.3}Combinação com o sinal: rede profunda com variáveis clínicas concatenadas}{113}{subsection.5.3.3}%
 \contentsline {subsection}{\numberline {5.3.4}Síntese dos três cenários}{114}{subsection.5.3.4}%

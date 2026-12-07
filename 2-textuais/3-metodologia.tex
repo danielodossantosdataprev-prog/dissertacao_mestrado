@@ -1686,7 +1686,7 @@ segmentos, e a largura do QRS em 98,7\,\%.
 \subsubsection{Resumo por paciente}
 \label{subsubsec:met-b-resumo}
 
-Os segmentos de cada paciente foram resumidos em uma única linha. Para os
+Os segmentos de cada paciente foram resumidos em uma única instância. Para os
 marcadores contínuos, calcularam-se a mediana, o intervalo interquartil e os
 percentis 10 e 90; para as contagens de ectopia, a média por segmento e a
 fração de segmentos com pelo menos um evento. Os limites fisiológicos não
@@ -1797,7 +1797,11 @@ ajustadas no conjunto de treinamento de cada partição:
 	logística}, que substitui os marcadores, fortemente correlacionados entre
 	si, por poucas combinações lineares não correlacionadas, ajustadas sem
 	uso do desfecho. Foram empregados quatro componentes; no protocolo A,
-	foram testados também dois e três;
+	foram testados também dois e três. Como a análise de componentes
+	principais apenas reduz as variáveis, e não classifica, ela é sempre seguida
+	da regressão logística, que recebe os componentes; a floresta aleatória e a
+	penalização L1 já lidam com variáveis correlacionadas, por isso não
+	receberam essa etapa;
 	\item \textit{florestas aleatórias} \cite{breiman2001random}, com 500
 	árvores de profundidade limitada, capazes de representar relações não
 	lineares e interações entre marcadores.

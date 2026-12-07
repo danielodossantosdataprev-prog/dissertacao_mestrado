@@ -24,9 +24,9 @@ da mesma validação cruzada em cinco partições:
 \end{itemize}
 
 \noindent
-Por exemplo, para a ResNet-18 mínima, ``0,569 $\pm$ 0,067'' e ``0,562 [0,475--0,642]'' descrevem o
-mesmo modelo: a primeira é a média das cinco \gls{AUC} parciais, e a
-segunda, a \gls{AUC} geral com seu intervalo de confiança. Quando uma
+Por exemplo, para a ResNet-18 mínima, ``0,562 [0,475--0,642]'' e ``0,569 $\pm$ 0,067'' descrevem o
+mesmo modelo: a primeira é a \gls{AUC} geral com seu intervalo de confiança, e
+a segunda, a média das cinco \gls{AUC} parciais. Quando uma
 tabela traz um único valor de \gls{AUC}, trata-se da \gls{AUC} geral. A \gls{AUPRC} resume a curva
 precisão-revocação; seu valor sob classificação ao acaso é igual à
 prevalência, 0,106.
@@ -40,11 +40,7 @@ Esta seção apresenta o desempenho das redes neurais treinadas diretamente
 sobre o sinal das três derivações do Holter. Todas foram avaliadas pelo mesmo
 protocolo: cinco partições estratificadas sobre os 517 pacientes, com 309 ou
 310 pacientes de treinamento, 104 de validação interna e 103 ou 104 de teste
-em cada partição. O valor principal é a \gls{AUC} geral,
-calculada sobre as predições dos 517 pacientes, cada um predito pelo modelo
-que não o viu no treinamento, com intervalo de confiança de 95\,\% obtido por
-\textit{bootstrap}. A média e o desvio-padrão da \gls{AUC} entre as cinco
-partições são informados ao lado, como medida da instabilidade do resultado.
+em cada partição.
 
 \subsection{Redes convolucionais: capacidade e duração da janela}
 \label{subsec:res-cnn-capacidade}
@@ -254,9 +250,8 @@ interpretada como evidência de superioridade de uma sobre as outras.
 \subsection{Análise de sensibilidade: ResNet-18 sem restrição ao ritmo sinusal}
 \label{subsec:res-redes-ritmo}
 
-Para verificar se o pipeline é capaz de extrair do sinal alguma informação
-associada ao desfecho, a ResNet-18 foi treinada também sobre a coorte sem o
-critério de ritmo sinusal, com 703 pacientes e 85 casos. Nessa coorte, a
+Para verificar o efeito da restrição ao ritmo sinusal, a ResNet-18 foi
+treinada também sobre a coorte sem esse critério, com 703 pacientes e 85 casos. Nessa coorte, a
 \gls{AUC} geral foi de 0,575 [0,511--0,642], o único intervalo
 entre as redes que exclui 0,5 (média entre partições de 0,601 $\pm$ 0,049).
 Esse ganho não pode ser atribuído a um marcador de morte súbita: a coorte
@@ -271,13 +266,18 @@ reconhecível no sinal e justifica a restrição adotada na
 \label{subsec:res-redes-limiar}
 
 A \autoref{tab:res-redes-limiar} reúne, para todas as redes do protocolo
-principal, as métricas calculadas sobre as predições fora da partição após a
-aplicação do limiar de decisão escolhido na validação interna.
+principal, as métricas calculadas sobre as predições do conjunto de teste de cada partição,
+reunidas para os 517 pacientes, após a aplicação do limiar de decisão escolhido
+na validação interna. As quatro últimas linhas, com entrada ``ECG + clínicos'',
+são as redes com concatenação do Cenário III
+(\autoref{subsec:res-redes-fusao}); entram nesta tabela porque usam a mesma
+rede e o mesmo protocolo, o que permite compará-las, na mesma escala, às
+redes que recebem só o sinal.
 
 \begin{table}[h!]
 	\captionsetup{width=15.15cm}
 	\Caption{\label{tab:res-redes-limiar} Métricas dependentes de limiar das
-	redes neurais, calculadas sobre as predições fora da partição dos 517
+	redes neurais, calculadas sobre as predições do conjunto de teste dos 517
 	pacientes}
 	\IBGEtab{}{
 		\footnotesize
@@ -403,7 +403,7 @@ extraídas do \gls{ECG} no Cenário II, apresentadas a seguir, tiveram
 desempenho superior.
 
 A \autoref{fig:res-roc-cenario1} mostra as curvas ROC das três melhores
-redes, construídas com as predições fora da partição dos 517 pacientes. As
+redes, construídas com as predições do conjunto de teste dos 517 pacientes. As
 três curvas acompanham de perto a diagonal, que corresponde à classificação
 ao acaso: em nenhum ponto de operação as redes alcançam, ao mesmo tempo,
 sensibilidade e especificidade elevadas. O pequeno afastamento da diagonal
@@ -417,7 +417,7 @@ redes ordenam corretamente alguns poucos casos, mas não a maioria deles.
 	\UFCfig{}{
 		\includegraphics[width=13cm]{figuras/roc_cenario1.pdf}
 	}{
-		\Fonte{Elaborado pelo autor (2026). Predições fora da partição dos 517
+		\Fonte{Elaborado pelo autor (2026). Predições do conjunto de teste dos 517
 			pacientes; a linha pontilhada cinza é a classificação ao acaso. Na
 			legenda, \gls{AUC} geral e intervalo de confiança de 95\,\% por
 			\textit{bootstrap}; os limites diferem na terceira casa decimal dos
@@ -454,7 +454,7 @@ são calculados sobre o registro inteiro, mas sobre trechos curtos dele, os
 
 \noindent
 Em ambos, cada marcador é calculado em cada segmento e, em seguida, os
-segmentos de um paciente são resumidos em uma única linha --- por exemplo,
+segmentos de um paciente são resumidos em uma única instância --- por exemplo,
 a média e o desvio-padrão da frequência cardíaca entre os segmentos ---,
 porque o desfecho pertence ao paciente, e não ao segmento
 (\autoref{subsec:fund-agregacao}). São esses resumos por paciente que
@@ -491,8 +491,9 @@ controles com $p < 0{,}05$ no teste de Mann-Whitney
 dessa ordem seriam esperados apenas por acaso. Após a correção de
 Benjamini-Hochberg, três permaneceram significativos: o desvio-padrão e a
 média da potência HF e o desvio-padrão da frequência cardíaca entre os
-segmentos. Os dois desvios-padrão --- da potência HF e da frequência
-cardíaca --- sobrevivem também à correção de Bonferroni.
+segmentos. Desses três, os dois desvios-padrão --- da potência HF e da
+frequência cardíaca --- sobrevivem também à correção de Bonferroni, que é
+mais rigorosa.
 
 \begin{table}[h!]
 	\captionsetup{width=14cm}
@@ -545,7 +546,10 @@ regressões penalizadas sobre as 44 variáveis. O número de componentes
 principais pouco alterou o resultado: com dois, três e quatro componentes,
 a \gls{AUC} foi de 0,610, 0,602 e 0,624, com intervalos de confiança que se
 sobrepõem quase por completo. Nenhum modelo baseado apenas
-em marcadores alcançou o modelo clínico, de \gls{AUC} 0,661.
+em marcadores alcançou o modelo clínico, de \gls{AUC} 0,661. As linhas com
+variáveis clínicas estão na tabela porque o modelo clínico é a referência
+(\autoref{subsec:res-clinicas}) e a pergunta do protocolo A é também se os
+marcadores acrescentam informação a ele.
 
 \begin{table}[h!]
 	\captionsetup{width=15cm}
@@ -743,7 +747,8 @@ que conta como uma observação. No protocolo B, cada paciente tem cerca de
 \end{itemize}
 
 \noindent
-A forma correta é a segunda. Os segmentos de um mesmo paciente não são
+A primeira forma é descrita apenas para quantificar o erro que ela
+produz. A forma correta é a segunda. Os segmentos de um mesmo paciente não são
 observações independentes: repetem a mesma pessoa, o mesmo coração e o
 mesmo desfecho. Contá-los separadamente equivale a fingir que a amostra tem
 328\,807 pacientes, quando tem 517. Esse erro é chamado de
@@ -799,10 +804,10 @@ relação algébrica entre ambos (Equação~\eqref{eq:poincare}).
 \label{subsubsec:res-b-segmento}
 
 Há também duas formas de treinar um modelo com os segmentos. Na primeira,
-apresentada adiante, cada paciente é resumido em uma única linha de
-marcadores e o modelo aprende com 517 linhas. Na segunda, apresentada aqui,
+apresentada adiante, cada paciente é resumido em uma única instância, com
+seus marcadores, e o modelo aprende com 517 instâncias. Na segunda, apresentada aqui,
 o modelo aprende diretamente com os segmentos: cada segmento de 30~segundos
-é uma linha de treinamento, com os seus 24 marcadores e o rótulo do
+é uma instância de treinamento, com os seus 24 marcadores e o rótulo do
 paciente a que pertence (1 para morte súbita, 0 para os demais). Assim, os
 cerca de 636 segmentos de um paciente com morte súbita são todos rotulados
 como 1, e os de um sobrevivente, todos como 0.
@@ -838,13 +843,13 @@ continua sendo a dos 517 pacientes.
 			\bottomrule
 		\end{tabular}
 	}{
-		\Fonte{Elaborado pelo autor (2026). \gls{AUC} geral: calculada uma única vez sobre as predições de todos os pacientes, cada um predito pelo modelo que não o usou no treinamento (medida principal). \gls{AUC} por partição: média e desvio-padrão das cinco \gls{AUC} calculadas separadamente em cada conjunto de teste (estabilidade do resultado). Cada segmento é uma linha de treinamento, com o rótulo do seu paciente; a probabilidade do paciente é a média das probabilidades de seus segmentos, e a \gls{AUC} é calculada sobre os 517 pacientes. PCA (6): seis componentes principais.}
+		\Fonte{Elaborado pelo autor (2026). \gls{AUC} geral: calculada uma única vez sobre as predições de todos os pacientes, cada um predito pelo modelo que não o usou no treinamento (medida principal). \gls{AUC} por partição: média e desvio-padrão das cinco \gls{AUC} calculadas separadamente em cada conjunto de teste (estabilidade do resultado). Cada segmento é uma instância de treinamento, com o rótulo do seu paciente; a probabilidade do paciente é a média das probabilidades de seus segmentos, e a \gls{AUC} é calculada sobre os 517 pacientes. PCA (6): seis componentes principais.}
 	}
 \end{table}
 
 \subsubsection{Modelos sobre os resumos por paciente}
 
-Nesta análise, cada paciente é representado por uma única linha com os
+Nesta análise, cada paciente é representado por uma única instância, com os
 resumos dos seus segmentos, e foram testadas doze configurações: três
 conjuntos de variáveis, de tamanho crescente, combinados com quatro modelos.
 As doze configurações estão descritas na metodologia: os três conjuntos de
@@ -855,7 +860,7 @@ valor típico de cada marcador (32 variáveis); o conjunto 2 acrescenta
 quanto o marcador varia ao longo do dia (64 variáveis); e o conjunto 3
 reúne todos os resumos (122 variáveis). Os modelos são a logística L2, a
 logística L1, a análise de componentes principais com quatro componentes
-seguida de logística e a floresta aleatória. Na
+seguida de logística (PCA (4) + logística, na tabela) e a floresta aleatória. Na
 \autoref{tab:res-b-paciente}, cada linha é um conjunto e cada coluna, um
 modelo; cada célula é a \gls{AUC} geral de uma configuração.
 
@@ -886,7 +891,9 @@ o mesmo quadro, com o melhor resultado em 0,583 [0,483--0,674].
 			1: mediana de cada marcador contínuo e média de cada contagem;
 			conjunto 2: conjunto 1 com o intervalo interquartil e a fração de
 			segmentos com evento; conjunto 3: todos os resumos, incluindo os
-			percentis 10 e 90 (\autoref{subsec:met-protocolo-b}).}
+			percentis 10 e 90 (\autoref{subsec:met-protocolo-b}). PCA (4) +
+			logística: quatro componentes principais, seguidos de regressão
+			logística.}
 	}
 \end{table}
 
@@ -986,6 +993,14 @@ alcançaram entre 0,537 e 0,576.
 \section{Cenário III: variáveis clínicas e combinação com o ECG}
 \label{sec:res-cenario3}
 
+Esta seção reúne os resultados dos modelos baseados na tabela do estudo.
+Primeiro, as seis variáveis clínicas e cada grupo de exames, sozinhos e
+somados às variáveis clínicas, e a comparação do Holter tabulado com o
+extraído do sinal; depois, a combinação das variáveis clínicas com os
+marcadores do Cenário II e com o sinal bruto. O modelo de referência, a
+regressão logística sobre as seis variáveis clínicas, serve de comparação
+para todos os cenários.
+
 \subsection{Variáveis clínicas e exames}
 \label{subsec:res-clinicas}
 
@@ -1016,7 +1031,7 @@ clínicas, 0,733 [0,656--0,804], o maior valor deste trabalho.
 			Ecocardiograma e radiografia                         & 0,714 [0,641--0,774] & 0,720 [0,640--0,789] \\
 			Laudo do \gls{ECG} de repouso                        & 0,627 [0,550--0,710] & 0,684 [0,611--0,762] \\
 			Pro-BNP                                              & 0,682 [0,605--0,753] & 0,708 [0,629--0,782] \\
-			Os quatro grupos de exames juntos$^{a}$              & 0,738                & 0,733 [0,656--0,804] \\
+			Os quatro grupos de exames juntos$^{a}$              & 0,738 [0,666--0,809] & 0,733 [0,656--0,804] \\
 			Holter tabulado pelo estudo (10 medidas)             & 0,633 [0,555--0,713] & 0,673 [0,596--0,752] \\
 			\bottomrule
 		\end{tabular}
@@ -1150,7 +1165,7 @@ tiveram desempenho inferior ao que obtiveram sozinhas.
 			III     & Clínicas + marcadores (L1)                      & 0,681 [0,604--0,756]  \\
 			III     & ResNet-18 + clínicas concatenadas (taxa reduzida)        & 0,579 [0,492--0,669]  \\
 			III     & Clínicas + 4 grupos de exames                   & 0,733 [0,656--0,804]  \\
-			III     & 4 grupos de exames juntos$^{a}$                 & 0,738                 \\
+			III     & 4 grupos de exames juntos$^{a}$                 & 0,738 [0,666--0,809]  \\
 			III     & Clínicas + ecocardiograma e radiografia         & 0,720 [0,640--0,789]  \\
 			\bottomrule
 		\end{tabular}
