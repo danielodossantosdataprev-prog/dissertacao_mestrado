@@ -168,6 +168,109 @@ positivo ou negativo, possa ser interpretado.
 
 \FloatBarrier
 
+\subsection{Dados disponíveis e dados usados}
+\label{subsec:met-dados}
+
+Além do sinal do Holter, a base MUSIC traz uma tabela com 105 colunas por
+paciente, organizadas em grupos pela própria base. A \autoref{tab:dados-base}
+resume o que existe em cada grupo. Nem tudo foi usado: dentro de cada grupo,
+somente as variáveis necessárias aos três cenários foram mantidas
+(\autoref{tab:dados-usados}). As seis variáveis clínicas são uma seleção
+feita neste trabalho, e as demais colunas de cada grupo foram deixadas de
+fora. O Holter tabulado, isto é, as medidas calculadas pela equipe do
+estudo, serve de referência para comparar com os marcadores extraídos do
+sinal. Das 17 medidas dessa tabela, foram usadas 10.
+
+\begin{table}[h!]
+	\captionsetup{width=15cm}
+	\Caption{\label{tab:dados-base} Dados que a base MUSIC fornece de cada
+		paciente}
+	\IBGEtab{}{
+		\small
+		\setlength{\tabcolsep}{4pt}
+		\begin{tabular}{p{4.3cm}cp{8.2cm}}
+			\toprule
+			Grupo                          & Variáveis & Exemplos \\
+			\midrule \midrule
+			Sinal do Holter de 24~h        & ---       & Derivações X, Y e Z a 200\,Hz (936 pacientes) \\
+			\gls{ECG} de alta resolução    & ---       & Registro separado do Holter (687 pacientes) \\
+			Demográficos e clínicos        & 6         & Idade, gênero, peso, altura, IMC e classe \gls{NYHA} \\
+			Exames de imagem               & 12        & \gls{FEVE}, átrio esquerdo, diâmetros do ventrículo esquerdo, valva mitral \\
+			\gls{ECG} de repouso           & 11        & Intervalos PR, QRS, QT e QTc, ondas Q, hipertrofia, distúrbio de condução \\
+			Exames laboratoriais           & 20        & Pro-BNP, creatinina, sódio, hemoglobina, glicose \\
+			Eventos cardiovasculares       & 6         & \gls{MSC} e insuficiência cardíaca em quatro anos, \gls{TVNS}, taquiarritmia supraventricular \\
+			Sinais vitais e diagnóstico    & 3         & Pressão sistólica e diastólica, etiologia da insuficiência cardíaca \\
+			Comorbidades e histórico       & 8         & Diabetes, hipertensão, infarto prévio, síncope \\
+			Hábitos                        & 4         & Cigarros por dia, tempo sem fumar, álcool \\
+			Medicamentos                   & 13        & Betabloqueador, amiodarona, diuréticos, estatina \\
+			Holter tabulado                & 17        & Intervalos RR mínimo e máximo, \gls{SDNN}, \gls{RMSSD}, pNN50, maior pausa \\
+			Identificação e seguimento     & 5         & Seguimento, saída do estudo, causa de óbito \\
+			\bottomrule
+		\end{tabular}
+	}{
+		\Fonte{elaborado pelo autor (2026), a partir da tabela do estudo
+			(105 colunas, agrupadas conforme a própria base). Os dois primeiros
+			grupos são sinais (dois registros por paciente); os demais são
+			colunas da tabela.}
+	}
+\end{table}
+
+\begin{table}[h!]
+	\captionsetup{width=15cm}
+	\Caption{\label{tab:dados-usados} Dados usados neste trabalho, por pasta}
+	\IBGEtab{}{
+		\small
+		\setlength{\tabcolsep}{4pt}
+		\begin{tabular}{p{4.6cm}cp{7.9cm}}
+			\toprule
+			Pasta                               & Variáveis & Variáveis usadas \\
+			\midrule \midrule
+			Sinal do Holter de 24~h             & ---       & Derivações X, Y e Z, 200\,Hz, 24 horas \\
+			Holter tabulado                     & 10        & RR mínimo, RR máximo, amplitude do RR, extrassístoles ventriculares, dupletes, extrassístoles supraventriculares, \gls{SDNN}, SDANN, \gls{RMSSD} e pNN50 \\
+			Ecocardiograma e radiografia        & 9         & \gls{FEVE}, átrio esquerdo, diâmetros diastólico e sistólico do ventrículo esquerdo, espessuras do septo e da parede posterior, diâmetro diastólico e contratilidade do ventrículo direito, índice cardiotorácico \\
+			Laboratório                         & 1         & Pro-BNP \\
+			Variáveis clínicas                  & 6         & Idade, gênero, classe \gls{NYHA}, ondas Q (necrose), \gls{TVNS}, taquiarritmia supraventricular paroxística \\
+			\gls{ECG} de repouso                & 7         & Intervalo PR, duração do QRS, QRS acima de 120\,ms, intervalo QT, QT corrigido, hipertrofia do ventrículo esquerdo, distúrbio de condução \\
+			\bottomrule
+		\end{tabular}
+	}{
+		\Fonte{elaborado pelo autor (2026). Dentro de cada pasta, somente as
+			variáveis usadas.}
+	}
+\end{table}
+
+\begin{table}[h!]
+	\captionsetup{width=15cm}
+	\Caption{\label{tab:dados-cenarios} Dados de entrada e modelos de cada
+		cenário}
+	\IBGEtab{}{
+		\small
+		\setlength{\tabcolsep}{4pt}
+		\begin{tabular}{p{2.6cm}p{7.3cm}p{4.2cm}}
+			\toprule
+			Cenário & Dado de entrada & Modelo \\
+			\midrule \midrule
+			I --- redes profundas &
+			Sinal bruto do Holter: três derivações (X, Y e Z), 200\,Hz, em janelas. Nenhuma variável é calculada antes. &
+			\gls{CNN}, ResNet e atenção, direto sobre o sinal \\
+			\midrule
+			II --- marcadores do \gls{ECG} &
+			Dados tabulares extraídos do sinal: marcadores calculados em segmentos das derivações e resumidos por paciente (44 variáveis no protocolo A). Referência: Holter tabulado (10 medidas). &
+			Logística L1 e L2, \gls{PCA} e floresta aleatória \\
+			\midrule
+			III --- variáveis clínicas e exames &
+			Tabela do estudo: seis variáveis clínicas e exames (ecocardiograma e radiografia, \gls{ECG} de repouso e Pro-BNP), sozinhos e somados ao \gls{ECG}: aos marcadores do Cenário II ou ao sinal bruto. &
+			Logística; rede ResNet-18 com ramo clínico \\
+			\bottomrule
+		\end{tabular}
+	}{
+		\Fonte{elaborado pelo autor (2026). As variáveis clínicas e os exames
+			vêm da tabela do estudo, preenchida na entrada (\autoref{tab:dados-usados}).}
+	}
+\end{table}
+
+\FloatBarrier
+
 \subsection{Variáveis clínicas e exames}
 \label{subsec:met-clinicas}
 
