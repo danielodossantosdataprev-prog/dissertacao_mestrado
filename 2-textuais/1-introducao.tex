@@ -152,6 +152,40 @@ acompanhamento de quatro anos.
 	      resultados deste trabalho em relação a eles.
 \end{enumerate}
 
+A \autoref{tab:dados-cenarios} resume, para cada cenário, o dado de entrada e
+os modelos empregados.
+
+\begin{table}[h!]
+	\captionsetup{width=15cm}
+	\Caption{\label{tab:dados-cenarios} Dados de entrada e modelos de cada
+		cenário}
+	\IBGEtab{}{
+		\small
+		\setlength{\tabcolsep}{5pt}
+		\renewcommand{\arraystretch}{1.35}
+		\begin{tabular}{p{2.6cm}p{7.3cm}p{4.2cm}}
+			\toprule
+			Cenário & Dado de entrada & Modelo \\
+			\midrule
+			I --- redes profundas &
+			\textbf{Sinal bruto} do Holter: três derivações (X, Y e Z), 200\,Hz, em janelas. Nenhuma variável é calculada antes. &
+			\gls{CNN}, ResNet e atenção, direto sobre o sinal \\
+			\midrule
+			II --- marcadores do \gls{ECG} &
+			\textbf{Dados tabulares extraídos do sinal}: marcadores calculados em segmentos das derivações e resumidos por paciente. O Holter tabulado, calculado pela equipe do estudo, é a referência. &
+			Logística L1 e L2, \gls{PCA} e floresta aleatória \\
+			\midrule
+			III --- variáveis clínicas e exames &
+			\textbf{Tabela do estudo}: seis variáveis clínicas e exames (ecocardiograma e radiografia, \gls{ECG} de repouso e Pro-BNP), sozinhos e somados ao \gls{ECG}: aos marcadores do Cenário II ou ao sinal bruto. &
+			Logística; rede ResNet-18 com ramo clínico \\
+			\bottomrule
+		\end{tabular}
+	}{
+		\Fonte{Elaborado pelo autor (2026). As variáveis clínicas e os exames
+			vêm da tabela do estudo, preenchida na inclusão do paciente no estudo (\autoref{subsec:met-dados}).}
+	}
+\end{table}
+
 \section{Organização do trabalho}
 \label{sec:intro-organizacao}
 

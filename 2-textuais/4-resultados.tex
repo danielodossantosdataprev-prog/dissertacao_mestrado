@@ -5,7 +5,10 @@
 Os resultados são apresentados na mesma ordem da metodologia: o Cenário I,
 de aprendizado profundo sobre o sinal bruto; o Cenário II, de aprendizado
 de características extraídas do \gls{ECG}; e o Cenário III, de modelos
-baseados em variáveis clínicas e em sua combinação com o \gls{ECG}. Em
+baseados em variáveis clínicas, em exames e no Holter tabulado e, ainda, em
+sua combinação com os modelos dos dois cenários anteriores: a rede do Cenário
+I com as variáveis clínicas concatenadas ao sinal e os marcadores do Cenário
+II somados às variáveis clínicas. Em
 todos, a métrica é a \gls{AUC} da predição de \gls{MSC} contra
 sobrevivência, e várias tabelas a apresentam de duas formas, ambas obtidas
 da mesma validação cruzada em cinco partições:
@@ -268,11 +271,8 @@ reconhecível no sinal e justifica a restrição adotada na
 A \autoref{tab:res-redes-limiar} reúne, para todas as redes do protocolo
 principal, as métricas calculadas sobre as predições do conjunto de teste de cada partição,
 reunidas para os 517 pacientes, após a aplicação do limiar de decisão escolhido
-na validação interna. As quatro últimas linhas, com entrada ``ECG + clínicos'',
-são as redes com concatenação do Cenário III
-(\autoref{subsec:res-redes-fusao}); entram nesta tabela porque usam a mesma
-rede e o mesmo protocolo, o que permite compará-las, na mesma escala, às
-redes que recebem só o sinal.
+na validação interna. As redes com variáveis clínicas concatenadas pertencem
+ao Cenário III e são apresentadas na \autoref{subsec:res-redes-fusao}.
 
 \begin{table}[h!]
 	\captionsetup{width=15.15cm}
@@ -303,18 +303,13 @@ redes que recebem só o sinal.
 			\midrule
 			CNN (Optuna) & ECG & 1 min & 0,556 & 0,189 & 0,509 & 0,552 & 0,119 & 0,904 & 0,193 & 0,547 \\
 			ResNet (Optuna) & ECG & 1 min & 0,496 & 0,122 & 0,455 & 0,565 & 0,111 & 0,897 & 0,178 & 0,553 \\
-			\midrule
-			ResNet-18, conjunto & ECG + clínicos & 2 min & 0,516 & 0,141 & 0,418 & 0,548 & 0,099 & 0,888 & 0,160 & 0,534 \\
-			ResNet-18, taxa reduzida & ECG + clínicos & 2 min & 0,579 & 0,180 & 0,455 & 0,673 & 0,142 & 0,912 & 0,216 & 0,650 \\
-			ResNet-18, congelada & ECG + clínicos & 2 min & 0,577 & 0,146 & 0,727 & 0,424 & 0,131 & 0,929 & 0,222 & 0,456 \\
-			ResNet-18, conjunto & ECG + clínicos & 10 s & 0,491 & 0,113 & 0,400 & 0,569 & 0,100 & 0,889 & 0,159 & 0,551 \\
 			\bottomrule
 		\end{tabular}
 	}{
 	\Fonte{Elaborado pelo autor (2026). Limiar de decisão escolhido pelo índice
 	de Youden na validação interna de cada partição. Referência sob
 	classificação aleatória: \gls{AUPRC} e \gls{VPP} iguais à prevalência
-	(0,106); \gls{VPN} igual a 0,894. Entrada: ECG = só o sinal bruto; ECG + clínicos = sinal bruto com as seis variáveis clínicas concatenadas (\autoref{subsec:met-fusao}). Optuna: hiperparâmetros escolhidos por busca bayesiana (\autoref{subsec:res-redes-optuna}). Acur.: acurácia. Conjunto: extrator e ramo clínico treinados juntos; taxa reduzida: extrator com taxa de aprendizado menor; congelada: extrator de sinal congelado.}
+	(0,106); \gls{VPN} igual a 0,894. Entrada: sinal bruto do \gls{ECG}. Optuna: hiperparâmetros escolhidos por busca bayesiana (\autoref{subsec:res-redes-optuna}). Acur.: acurácia.}
 }
 \end{table}
 
@@ -323,17 +318,16 @@ As métricas dependentes de limiar confirmam o quadro da \gls{AUC}. O
 \gls{VPP} ficou entre 0,09 e 0,14 em todas as redes, próximo da prevalência
 de 0,106, ou seja, entre os pacientes classificados como de alto risco a
 proporção de casos foi praticamente a mesma da coorte. O \gls{VPN}, entre
-0,88 e 0,93, também se manteve próximo do valor de 0,894 que se obteria
+0,88 e 0,91, também se manteve próximo do valor de 0,894 que se obteria
 classificando todos os pacientes como controles. A sensibilidade e a
 especificidade variaram em sentidos opostos entre as redes --- de 0,29 a
-0,73 e de 0,35 a 0,70, respectivamente ---, o que reflete apenas a posição
+0,69 e de 0,35 a 0,70, respectivamente ---, o que reflete apenas a posição
 do limiar, e não uma capacidade de separação: as redes de maior
 sensibilidade são as de menor especificidade. A acurácia, entre 0,38 e 0,66,
 fica sempre abaixo dos 0,894 obtidos pela classificação trivial de todos os
 pacientes como controles, o que ilustra por que ela não é adequada com
-classes desbalanceadas. A rede com concatenação com extrator congelado obteve a
-maior sensibilidade (0,727) com \gls{VPN} de 0,929, mas à custa de
-especificidade de 0,424.
+classes desbalanceadas. A rede de maior sensibilidade, a CNN mínima com janelas de 10~s (0,691), teve
+a menor especificidade entre todas (0,346).
 
 A \autoref{tab:res-redes-confusao} apresenta as matrizes de confusão que
 originam essas métricas. Em todas as redes, o número de controles
@@ -368,11 +362,6 @@ seis e dez sobreviventes foram classificados como de alto risco.
 			\midrule
 			CNN (Optuna) & ECG & 1 min & -- & 28 & 27 & 207 & 255 \\
 			ResNet (Optuna) & ECG & 1 min & -- & 25 & 30 & 201 & 261 \\
-			\midrule
-			ResNet-18, conjunto & ECG + clínicos & 2 min & 0,062 & 23 & 32 & 209 & 253 \\
-			ResNet-18, taxa reduzida & ECG + clínicos & 2 min & 0,489 & 25 & 30 & 151 & 311 \\
-			ResNet-18, congelada & ECG + clínicos & 2 min & 0,447 & 40 & 15 & 266 & 196 \\
-			ResNet-18, conjunto & ECG + clínicos & 10 s & 0,026 & 22 & 33 & 199 & 263 \\
 			\bottomrule
 		\end{tabular}
 	}{
@@ -483,6 +472,44 @@ reúne os resultados.
 \subsection{Protocolo A: segmentos de 5 minutos}
 \label{subsec:res-protocolo-a}
 
+\subsubsection{Modelos}
+
+A \autoref{tab:res-a-modelos} apresenta o desempenho dos modelos. Os
+marcadores, sozinhos, alcançaram \gls{AUC} entre 0,585 e 0,624, com
+intervalos de confiança que excluem o acaso por pequena margem. Os melhores
+resultados vieram dos modelos que reduzem a dimensão do problema --- a
+análise de componentes principais e a floresta aleatória ---, e não das
+regressões penalizadas sobre as 44 variáveis. O número de componentes
+principais pouco alterou o resultado: com dois, três e quatro componentes,
+a \gls{AUC} foi de 0,610, 0,602 e 0,624, com intervalos de confiança que se
+sobrepõem quase por completo. Nenhum modelo baseado apenas
+em marcadores alcançou o modelo clínico (\autoref{subsec:res-clinicas}, \gls{AUC} de 0,661).
+
+\begin{table}[h!]
+	\captionsetup{width=15cm}
+	\Caption{\label{tab:res-a-modelos} Desempenho dos modelos sobre os
+		marcadores do protocolo A}
+	\IBGEtab{}{
+		\begin{tabular}{lrcrr}
+			\toprule
+			Modelo                          & \multicolumn{1}{c}{Variáveis} & \gls{AUC} geral [\glsadd{IC}IC 95\,\%] &
+			\multicolumn{1}{c}{\gls{AUC} por partição}   & \multicolumn{1}{c}{\gls{AUPRC}}                                                      \\
+			\midrule \midrule
+			Marcadores, logística L2        & 44                            & 0,589 [0,507--0,671]  & 0,595 $\pm$ 0,066 & 0,180 \\
+			Marcadores, logística L1        & 44                            & 0,585 [0,503--0,666]  & 0,588 $\pm$ 0,044 & 0,163 \\
+			Marcadores, PCA (2) + logística & 44                            & 0,610 [0,524--0,692]  & 0,618 $\pm$ 0,064 & 0,192 \\
+			Marcadores, PCA (3) + logística & 44                            & 0,602 [0,514--0,685]  & 0,609 $\pm$ 0,058 & 0,193 \\
+			Marcadores, PCA (4) + logística & 44                            & 0,624 [0,535--0,708]  & 0,623 $\pm$ 0,052 & 0,232 \\
+			Marcadores, floresta aleatória  & 44                            & 0,621 [0,537--0,701]  & 0,627 $\pm$ 0,025 & 0,184 \\
+			\bottomrule
+		\end{tabular}
+	}{
+		\Fonte{Elaborado pelo autor (2026). \gls{AUC} geral: calculada uma única vez sobre as predições de todos os pacientes, cada um predito pelo modelo que não o usou no treinamento (medida principal). \gls{AUC} por partição: média e desvio-padrão das cinco \gls{AUC} calculadas separadamente em cada conjunto de teste (estabilidade do resultado). Partições: média $\pm$
+			desvio-padrão da \gls{AUC} nas cinco partições. \gls{AUPRC} de referência
+			(acaso): 0,106.}
+	}
+\end{table}
+
 \subsubsection{Comparação univariada}
 
 Dos 44 resumos por paciente, oito apresentaram diferença entre casos e
@@ -494,6 +521,45 @@ média da potência HF e o desvio-padrão da frequência cardíaca entre os
 segmentos. Desses três, os dois desvios-padrão --- da potência HF e da
 frequência cardíaca --- sobrevivem também à correção de Bonferroni, que é
 mais rigorosa.
+
+Esses resultados orientam a escolha dos marcadores usados nos modelos com poucos
+variáveis, na última subseção do protocolo A, e por isso são apresentados depois
+dos modelos sobre as 44 variáveis. A \autoref{tab:res-a-conjuntos} mostra quais
+marcadores compõem cada conjunto de oito, quatro e dois, do menor valor de $p$
+ao maior: os oito são todos os que tiveram $p < 0{,}05$; os quatro foram
+escolhidos por significância, interpretação fisiológica e baixa redundância; e
+os dois principais, a média da potência HF e o desvio-padrão da frequência
+cardíaca, também resistem à correção de Benjamini-Hochberg.
+
+\begin{table}[h!]
+	\captionsetup{width=12cm}
+	\Caption{\label{tab:res-a-conjuntos} Marcadores de cada conjunto reduzido
+		do protocolo A}
+	\IBGEtab{}{
+		\begin{tabular}{lccc}
+			\toprule
+			Marcador (do menor $p$ ao maior)        & 8            & 4            & 2            \\
+			\midrule \midrule
+			Potência HF, desvio-padrão              & $\checkmark$ &              &              \\
+			Frequência cardíaca, desvio-padrão      & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+			Potência HF, média                      & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+			Razão SD1/SD2, média                    & $\checkmark$ & $\checkmark$ &              \\
+			Razão LF/HF, média                      & $\checkmark$ &              &              \\
+			Entropia amostral, média                & $\checkmark$ & $\checkmark$ &              \\
+			Amplitude da derivação Y, média         & $\checkmark$ &              &              \\
+			Entropia amostral, desvio-padrão        & $\checkmark$ &              &              \\
+			\bottomrule
+		\end{tabular}
+	}{
+		\Fonte{Elaborado pelo autor (2026). Oito: todos os marcadores com
+			$p < 0{,}05$ no teste de Mann-Whitney. Quatro: os escolhidos por
+			significância, interpretação fisiológica e baixa redundância
+			(\autoref{subsec:met-comparacoes-marcadores}). Dois: o desvio-padrão da
+			frequência cardíaca e a média da potência HF. Todas as escolhas usaram
+			o desfecho da coorte inteira.}
+	}
+\end{table}
+
 
 \begin{table}[h!]
 	\captionsetup{width=14cm}
@@ -535,128 +601,29 @@ intervalos irregulares, maior nos casos (4,80\,\% contra 2,87\,\%;
 $p = 0{,}077$), e com a concentração de valores extremos de SD1 entre os
 casos, descrita na \autoref{subsec:met-protocolo-a}.
 
-\subsubsection{Modelos}
+\subsubsection{Poucos marcadores}
 
-A \autoref{tab:res-a-modelos} apresenta o desempenho dos modelos. Os
-marcadores, sozinhos, alcançaram \gls{AUC} entre 0,585 e 0,624, com
-intervalos de confiança que excluem o acaso por pequena margem. Os melhores
-resultados vieram dos modelos que reduzem a dimensão do problema --- a
-análise de componentes principais e a floresta aleatória ---, e não das
-regressões penalizadas sobre as 44 variáveis. O número de componentes
-principais pouco alterou o resultado: com dois, três e quatro componentes,
-a \gls{AUC} foi de 0,610, 0,602 e 0,624, com intervalos de confiança que se
-sobrepõem quase por completo. Nenhum modelo baseado apenas
-em marcadores alcançou o modelo clínico, de \gls{AUC} 0,661. As linhas com
-variáveis clínicas estão na tabela porque o modelo clínico é a referência
-(\autoref{subsec:res-clinicas}) e a pergunta do protocolo A é também se os
-marcadores acrescentam informação a ele.
-
-\begin{table}[h!]
-	\captionsetup{width=15cm}
-	\Caption{\label{tab:res-a-modelos} Desempenho dos modelos sobre os
-		marcadores do protocolo A}
-	\IBGEtab{}{
-		\begin{tabular}{lrcrr}
-			\toprule
-			Modelo                          & \multicolumn{1}{c}{Variáveis} & \gls{AUC} geral [\glsadd{IC}IC 95\,\%] &
-			\multicolumn{1}{c}{\gls{AUC} por partição}   & \multicolumn{1}{c}{\gls{AUPRC}}                                                      \\
-			\midrule \midrule
-			Clínicas (referência)           & 6                             & 0,661 [0,577--0,741]  & 0,673 $\pm$ 0,114 & 0,233 \\
-			\midrule
-			Marcadores, logística L2        & 44                            & 0,589 [0,507--0,671]  & 0,595 $\pm$ 0,066 & 0,180 \\
-			Marcadores, logística L1        & 44                            & 0,585 [0,503--0,666]  & 0,588 $\pm$ 0,044 & 0,163 \\
-			Marcadores, PCA (2) + logística & 44                            & 0,610 [0,524--0,692]  & 0,618 $\pm$ 0,064 & 0,192 \\
-			Marcadores, PCA (3) + logística & 44                            & 0,602 [0,514--0,685]  & 0,609 $\pm$ 0,058 & 0,193 \\
-			Marcadores, PCA (4) + logística & 44                            & 0,624 [0,535--0,708]  & 0,623 $\pm$ 0,052 & 0,232 \\
-			Marcadores, floresta aleatória  & 44                            & 0,621 [0,537--0,701]  & 0,627 $\pm$ 0,025 & 0,184 \\
-			\midrule
-			Clínicas + marcadores, L2       & 50                            & 0,672 [0,597--0,745]  & 0,679 $\pm$ 0,099 & 0,201 \\
-			Clínicas + marcadores, L1       & 50                            & 0,681 [0,604--0,756]  & 0,690 $\pm$ 0,065 & 0,191 \\
-			\bottomrule
-		\end{tabular}
-	}{
-		\Fonte{Elaborado pelo autor (2026). \gls{AUC} geral: calculada uma única vez sobre as predições de todos os pacientes, cada um predito pelo modelo que não o usou no treinamento (medida principal). \gls{AUC} por partição: média e desvio-padrão das cinco \gls{AUC} calculadas separadamente em cada conjunto de teste (estabilidade do resultado). Partições: média $\pm$
-			desvio-padrão da \gls{AUC} nas cinco partições. \gls{AUPRC} de referência
-			(acaso): 0,106.}
-	}
-\end{table}
-
-Somar os marcadores às variáveis clínicas elevou a \gls{AUC} de 0,661 para
-0,672 e 0,681, mas as diferenças não foram distinguíveis de zero:
-$+0{,}010$ [$-0{,}056$; $+0{,}086$] com penalização L2 e $+0{,}020$
-[$-0{,}047$; $+0{,}095$] com L1.
-
-\subsubsection{Número reduzido de marcadores e otimismo da seleção}
-
-A \autoref{tab:res-a-selecao} compara as duas formas de escolher poucos
-marcadores descritas na \autoref{subsec:met-comparacoes-marcadores}. A
-partir da análise univariada da coorte inteira, foram escolhidos a média da
-potência HF, o desvio-padrão da frequência cardíaca, a média da entropia
-amostral e a média da razão SD1/SD2. Todos os modelos da tabela são
-regressões logísticas com penalização L2 ($C = 1$). Seguindo os critérios da
+Para saber se poucos marcadores bastam, os conjuntos da
+\autoref{tab:res-a-conjuntos} foram usados como entrada de regressões
+logísticas com penalização L2 ($C = 1$); o conjunto de oito foi avaliado também
+com penalização L1 e com a floresta aleatória. A \autoref{tab:res-a-poucos}
+reúne o desempenho. Seguindo os critérios da
 \autoref{subsec:met-comparacoes-marcadores} --- significância no teste de
 Mann-Whitney, interpretação fisiológica e baixa redundância ---, foram
 deixados de fora, entre os oito marcadores da \autoref{tab:res-a-univariada},
 o desvio-padrão da potência HF e a razão LF/HF, redundantes com a média da
 potência HF; o desvio-padrão da entropia amostral, redundante com a sua
 média; e a amplitude da derivação Y, que depende da posição dos eletrodos e
-do biotipo do paciente, e não da atividade elétrica associada ao risco. Esses quatro marcadores alcançaram
-\gls{AUC} de 0,627, e os dois primeiros, isoladamente, 0,647. Somados às
-variáveis clínicas, produziram os maiores valores deste trabalho, 0,684 e
-0,689.
-
-Para saber se mais marcadores ajudam, os oito marcadores com $p < 0{,}05$
-também foram usados como entrada. A \autoref{tab:res-a-conjuntos} mostra
-quais marcadores compõem cada conjunto de oito, quatro e dois, listados do
-menor valor de $p$ ao maior. Os dois marcadores finais, os principais entre
-os quatro, são a média da potência HF e o desvio-padrão da frequência
-cardíaca, que também resistem à correção de Benjamini-Hochberg
-(\autoref{tab:res-a-univariada}).
-
-\begin{table}[h!]
-	\captionsetup{width=12cm}
-	\Caption{\label{tab:res-a-conjuntos} Marcadores de cada conjunto reduzido
-		do protocolo A}
-	\IBGEtab{}{
-		\begin{tabular}{lccc}
-			\toprule
-			Marcador (do menor $p$ ao maior)        & 8            & 4            & 2            \\
-			\midrule \midrule
-			Potência HF, desvio-padrão              & $\checkmark$ &              &              \\
-			Frequência cardíaca, desvio-padrão      & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
-			Potência HF, média                      & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
-			Razão SD1/SD2, média                    & $\checkmark$ & $\checkmark$ &              \\
-			Razão LF/HF, média                      & $\checkmark$ &              &              \\
-			Entropia amostral, média                & $\checkmark$ & $\checkmark$ &              \\
-			Amplitude da derivação Y, média         & $\checkmark$ &              &              \\
-			Entropia amostral, desvio-padrão        & $\checkmark$ &              &              \\
-			\bottomrule
-		\end{tabular}
-	}{
-		\Fonte{Elaborado pelo autor (2026). Oito: todos os marcadores com
-			$p < 0{,}05$ no teste de Mann-Whitney. Quatro: os escolhidos por
-			significância, interpretação fisiológica e baixa redundância
-			(\autoref{subsec:met-comparacoes-marcadores}). Dois: o desvio-padrão da
-			frequência cardíaca e a média da potência HF. Todas as escolhas usaram
-			o desfecho da coorte inteira.}
-	}
-\end{table}
-
-A \autoref{tab:res-a-poucos} reúne o desempenho desses conjuntos, sozinhos e
-somados às variáveis clínicas. Com poucos marcadores, sozinhos, a \gls{AUC}
-geral ficou entre 0,63 e 0,65, acima da dos 44 marcadores em regressão
-logística (0,59), mas ainda abaixo das seis variáveis clínicas (0,661).
-Somados às variáveis clínicas, os conjuntos reduzidos chegaram a 0,67--0,69.
-Os oito marcadores tiveram o mesmo desempenho nas regressões logísticas L2 e
-L1 (0,633) e 0,641 na floresta aleatória, que quase não detectou casos
-(sensibilidade de 0,109, com especificidade de 0,955). Como a escolha de todos
-esses conjuntos usou o desfecho da coorte inteira, os valores são otimistas,
-como discutido adiante.
+do biotipo do paciente, e não da atividade elétrica associada ao risco. Os
+quatro marcadores restantes alcançaram \gls{AUC} de 0,627, e os dois
+principais, isoladamente, 0,647. Os oito marcadores tiveram o mesmo desempenho
+nas regressões logísticas L2 e L1 (0,633) e 0,641 na floresta aleatória, que
+quase não detectou casos (sensibilidade de 0,109, com especificidade de
+0,955).
 
 \begin{table}[h!]
 	\captionsetup{width=15cm}
-	\Caption{\label{tab:res-a-poucos} Poucos marcadores do protocolo A,
-		sozinhos e somados às variáveis clínicas}
+	\Caption{\label{tab:res-a-poucos} Poucos marcadores do protocolo A}
 	\IBGEtab{}{
 		\small
 		\setlength{\tabcolsep}{3pt}
@@ -664,16 +631,11 @@ como discutido adiante.
 			\toprule
 			Entrada & Modelo & Var. & \gls{AUC} geral [IC 95\,\%] & \gls{AUC} por partição & \gls{AUPRC} & Sens. & Espec. \\
 			\midrule \midrule
-			Clínicas (referência)     & Logística L2       & 6  & 0,661 [0,577--0,741] & 0,673 $\pm$ 0,114 & 0,233 & 0,564 & 0,699 \\
 			4 marcadores              & Logística L2       & 4  & 0,627 [0,541--0,710] & 0,631 $\pm$ 0,026 & 0,200 & 0,436 & 0,792 \\
 			2 marcadores              & Logística L2       & 2  & 0,647 [0,559--0,727] & 0,659 $\pm$ 0,062 & 0,230 & 0,527 & 0,758 \\
 			8 marcadores ($p<0{,}05$) & Logística L2       & 8  & 0,633 [0,550--0,717] & 0,639 $\pm$ 0,061 & 0,198 & 0,527 & 0,671 \\
 			8 marcadores ($p<0{,}05$) & Logística L1       & 8  & 0,633 [0,550--0,715] & 0,641 $\pm$ 0,058 & 0,202 & 0,527 & 0,686 \\
 			8 marcadores ($p<0{,}05$) & Floresta aleatória & 8  & 0,641 [0,561--0,720] & 0,646 $\pm$ 0,041 & 0,206 & 0,109 & 0,955 \\
-			Clínicas + 44 marcadores  & Logística L2       & 50 & 0,672 [0,597--0,745] & 0,679 $\pm$ 0,099 & 0,201 & 0,582 & 0,662 \\
-			Clínicas + 44 marcadores  & Logística L1       & 50 & 0,681 [0,604--0,756] & 0,690 $\pm$ 0,065 & 0,191 & 0,527 & 0,771 \\
-			Clínicas + 4 marcadores   & Logística L2       & 10 & 0,684 [0,601--0,762] & 0,696 $\pm$ 0,083 & 0,220 & 0,582 & 0,755 \\
-			Clínicas + 2 marcadores   & Logística L2       & 8  & 0,689 [0,607--0,769] & 0,700 $\pm$ 0,087 & 0,251 & 0,636 & 0,714 \\
 			\bottomrule
 		\end{tabular}
 	}{
@@ -685,47 +647,13 @@ como discutido adiante.
 	}
 \end{table}
 
-\begin{table}[h!]
-	\captionsetup{width=15cm}
-	\Caption{\label{tab:res-a-selecao} Efeito da forma de seleção dos
-		marcadores no protocolo A}
-	\IBGEtab{}{
-		\setlength{\tabcolsep}{4pt}
-		\begin{tabular}{lllcc}
-			\toprule
-			Seleção            & Variáveis                       & Modelo       & \gls{AUC} [IC 95\,\%] & $\Delta$ sobre clínicas [IC 95\,\%] \\
-			\midrule \midrule
-			Coorte inteira     & 4 marcadores$^{a}$              & Logística L2 & 0,627 [0,541--0,710]  & ---                                 \\
-			Coorte inteira     & 2 marcadores$^{b}$              & Logística L2 & 0,647 [0,559--0,727]  & ---                                 \\
-			Coorte inteira     & clínicas + 4 marcadores$^{a}$   & Logística L2 & 0,684 [0,601--0,762]  & $+0{,}023$ [$-0{,}027$; $+0{,}078$] \\
-			Coorte inteira     & clínicas + 2 marcadores$^{b}$   & Logística L2 & 0,689 [0,607--0,769]  & $+0{,}027$ [$-0{,}022$; $+0{,}081$] \\
-			\midrule
-			Dentro da partição & 4 marcadores$^{c}$              & Logística L2 & 0,580 [0,497--0,660]  & ---                                 \\
-			Dentro da partição & 6 variáveis$^{d}$               & Logística L2 & 0,640 [0,553--0,726]  & $-0{,}021$ [$-0{,}094$; $+0{,}060$] \\
-			\bottomrule
-		\end{tabular}
-	}{
-		\Fonte{Elaborado pelo autor (2026). Logística L2 com $C = 1$, classes
-			ponderadas, imputação pela mediana e padronização ajustadas no
-			treinamento de cada partição. $^{a}$Média da potência HF,
-			desvio-padrão da frequência cardíaca, média da entropia amostral e
-			média da razão SD1/SD2. $^{b}$Média da potência HF e desvio-padrão da
-			frequência cardíaca. $^{c}$Os quatro, entre os 44 marcadores, com maior
-			estatística F no treinamento de cada partição. $^{d}$As seis, entre as
-			seis variáveis clínicas e os 44 marcadores, com maior estatística F no
-			treinamento de cada partição.}
-	}
-\end{table}
-
-Quando a seleção foi refeita dentro de cada partição, sem acesso ao
-desfecho dos pacientes de teste, a \gls{AUC} dos quatro marcadores caiu para
-0,580, com intervalo que inclui o acaso. Quando as seis variáveis foram
-escolhidas dentro da partição entre as clínicas e os marcadores, a
-\gls{AUC} de 0,640 ficou abaixo do modelo clínico isolado. A diferença de cerca de
-0,05 entre as duas formas de seleção estima o otimismo introduzido por
-escolher os marcadores olhando o desfecho de toda a coorte. Os valores
-obtidos com seleção dentro da partição são, por isso, os que melhor
-representam o desempenho esperado em pacientes novos.
+Com poucos marcadores, sozinhos, a \gls{AUC} geral ficou entre 0,63 e 0,65,
+acima da dos 44 marcadores em regressão logística (0,59), mas ainda abaixo das
+seis variáveis clínicas (0,661; \autoref{subsec:res-clinicas}). Como a escolha
+desses conjuntos usou o desfecho de toda a coorte, inclusive o dos pacientes
+que depois compõem cada conjunto de teste, os valores são otimistas por
+construção. O efeito dos conjuntos reduzidos somados às variáveis clínicas é
+apresentado no Cenário III (\autoref{subsec:res-clinicas-marcadores}).
 
 \subsection{Protocolo B: segmentos de 30 segundos}
 \label{subsec:res-protocolo-b}
@@ -951,10 +879,9 @@ entre os pacientes que sofreram \gls{MSC}.
 			\toprule
 			Modelo                                                   & \gls{AUC} [IC 95\,\%] \\
 			\midrule \midrule
-			Clínicas (referência)                                    & 0,661 [0,577--0,741]  \\
 			Protocolo A, PCA (4) + logística                         & 0,624 [0,535--0,708]  \\
-			Protocolo A, 4 marcadores com seleção dentro da partição & 0,580 [0,497--0,660]  \\
-			Protocolo A, clínicas + marcadores (L1)                  & 0,681 [0,604--0,756]  \\
+			Protocolo A, 4 marcadores (L2)                           & 0,627 [0,541--0,710]  \\
+			Protocolo A, 2 marcadores (L2)                           & 0,647 [0,559--0,727]  \\
 			Protocolo B, por segmento (melhor de quatro)             & 0,564 [0,472--0,650]  \\
 			Protocolo B, por paciente (melhor de doze)               & 0,619 [0,537--0,700]  \\
 			Dois marcadores pré-especificados (30 s)                 & 0,647 [0,563--0,726]  \\
@@ -1005,7 +932,7 @@ para todos os cenários.
 \label{subsec:res-clinicas}
 
 As seis variáveis clínicas, em regressão logística, previram a \gls{MSC} com
-\gls{AUC} de 0,661 [0,577--0,741] (\autoref{tab:res-a-modelos}), valor
+\gls{AUC} de 0,661 [0,577--0,741] (\autoref{tab:res-clin-marcadores}), valor
 superior ao de todas as redes do Cenário I e próximo ao dos dois marcadores
 pré-especificados do Cenário II. A \autoref{tab:res-grupos-exames} mostra os
 exames do estudo por grupo (\autoref{subsec:met-holter-comparacao}). O
@@ -1082,10 +1009,47 @@ depender da tabela do estudo.
 \subsection{Combinação com os marcadores do ECG}
 \label{subsec:res-clinicas-marcadores}
 
-Somar os marcadores do protocolo A às variáveis clínicas elevou a \gls{AUC}
-de 0,661 para 0,672 com penalização L2 e 0,681 [0,604--0,756] com L1
-(\autoref{tab:res-a-modelos}), diferenças de $+0{,}010$ e $+0{,}020$ não
-distinguíveis de zero. Com os dois marcadores pré-especificados, a
+A \autoref{tab:res-clin-marcadores} reúne os modelos que somam os marcadores
+do protocolo A às seis variáveis clínicas. Com os 44 marcadores, a \gls{AUC}
+subiu de 0,661 para 0,672 com penalização L2 e 0,681 [0,604--0,756] com L1,
+diferenças de $+0{,}010$ [$-0{,}056$; $+0{,}086$] e $+0{,}020$
+[$-0{,}047$; $+0{,}095$], não distinguíveis de zero. Com poucos marcadores o
+resultado foi maior: 0,684 com os quatro ($+0{,}023$ [$-0{,}027$;
+$+0{,}078$]) e 0,689 com os dois principais ($+0{,}027$ [$-0{,}022$;
+$+0{,}081$]), os maiores valores entre os modelos que combinam variáveis
+clínicas e marcadores. Como esses conjuntos foram escolhidos com o desfecho da
+coorte inteira, os valores são otimistas por construção.
+
+\begin{table}[h!]
+	\captionsetup{width=15cm}
+	\Caption{\label{tab:res-clin-marcadores} Variáveis clínicas somadas aos
+		marcadores do protocolo A}
+	\IBGEtab{}{
+		\small
+		\setlength{\tabcolsep}{3pt}
+		\begin{tabular}{llcccccc}
+			\toprule
+			Entrada & Modelo & Var. & \gls{AUC} geral [IC 95\,\%] & \gls{AUC} por partição & \gls{AUPRC} & Sens. & Espec. \\
+			\midrule \midrule
+			Clínicas (referência)     & Logística L2       & 6  & 0,661 [0,577--0,741] & 0,673 $\pm$ 0,114 & 0,233 & 0,564 & 0,699 \\
+			\midrule
+			Clínicas + 44 marcadores  & Logística L2       & 50 & 0,672 [0,597--0,745] & 0,679 $\pm$ 0,099 & 0,201 & 0,582 & 0,662 \\
+			Clínicas + 44 marcadores  & Logística L1       & 50 & 0,681 [0,604--0,756] & 0,690 $\pm$ 0,065 & 0,191 & 0,527 & 0,771 \\
+			Clínicas + 4 marcadores   & Logística L2       & 10 & 0,684 [0,601--0,762] & 0,696 $\pm$ 0,083 & 0,220 & 0,582 & 0,755 \\
+			Clínicas + 2 marcadores   & Logística L2       & 8  & 0,689 [0,607--0,769] & 0,700 $\pm$ 0,087 & 0,251 & 0,636 & 0,714 \\
+			\bottomrule
+		\end{tabular}
+	}{
+		\Fonte{Elaborado pelo autor (2026). Logística com $C = 1$. \gls{AUC}
+			geral: calculada uma única vez sobre as predições dos 517 pacientes;
+			\gls{AUC} por partição: média e desvio-padrão das cinco partições.
+			Sensibilidade e especificidade no limiar de cada modelo. \gls{AUPRC}
+			do acaso: 0,106. Os quatro e os dois marcadores são os da
+			\autoref{tab:res-a-conjuntos}.}
+	}
+\end{table}
+
+Com os dois marcadores pré-especificados do protocolo B, a
 \gls{AUC} ficou entre 0,679 e 0,683 nas quatro versões (derivações X, Y e Z
 e a derivação de melhor qualidade), ganho de 0,014 a 0,017 sobre as
 variáveis clínicas, também não significativo. Os marcadores do \gls{ECG}
@@ -1133,7 +1097,40 @@ taxa reduzida, o resultado é praticamente o mesmo (0,579). Quando o extrator
 clínicas, e o sinal, quando treinado, introduz variabilidade que prejudica a
 discriminação em vez de acrescentar informação. Para referência, o modelo
 logístico sobre as variáveis clínicas, sem nenhuma informação do sinal,
-obteve 0,661 [0,577--0,741] (\autoref{tab:res-a-modelos}).
+obteve 0,661 [0,577--0,741] (\autoref{tab:res-clin-marcadores}).
+
+A \autoref{tab:res-fusao-limiar} traz as métricas dependentes de limiar e a
+matriz de confusão dessas redes, com o limiar de decisão escolhido pelo índice
+de Youden na validação interna. A rede com extrator congelado obteve a maior
+sensibilidade (0,727) com \gls{VPN} de 0,929, mas à custa de especificidade de
+0,424.
+
+\begin{table}[h!]
+	\captionsetup{width=15cm}
+	\Caption{\label{tab:res-fusao-limiar} Métricas dependentes de limiar e
+		matriz de confusão da rede com concatenação sobre os 517 pacientes}
+	\IBGEtab{}{
+		\scriptsize
+		\setlength{\tabcolsep}{2.2pt}
+		\begin{tabular}{llccccccccccc}
+			\toprule
+			Estratégia & Janela & \acrshort{AUPRC} & Sens. & Espec. & \acrshort{VPP} & \acrshort{VPN} & F1 & Acur. & VP & FN & FP & VN \\
+			\midrule \midrule
+			Treinamento conjunto      & 2 min & 0,141 & 0,418 & 0,548 & 0,099 & 0,888 & 0,160 & 0,534 & 23 & 32 & 209 & 253 \\
+			Taxa reduzida no extrator & 2 min & 0,180 & 0,455 & 0,673 & 0,142 & 0,912 & 0,216 & 0,650 & 25 & 30 & 151 & 311 \\
+			Extrator congelado        & 2 min & 0,146 & 0,727 & 0,424 & 0,131 & 0,929 & 0,222 & 0,456 & 40 & 15 & 266 & 196 \\
+			Treinamento conjunto      & 10 s  & 0,113 & 0,400 & 0,569 & 0,100 & 0,889 & 0,159 & 0,551 & 22 & 33 & 199 & 263 \\
+			\bottomrule
+		\end{tabular}
+	}{
+		\Fonte{Elaborado pelo autor (2026). Limiar: 0,062; 0,489; 0,447 e 0,026,
+			na ordem das linhas (mediana dos limiares de Youden das cinco
+			partições). VP: casos classificados como de alto risco; FN: casos de
+			baixo risco; FP: controles de alto risco; VN: controles de baixo risco.
+			Total de 55 casos e 462 controles. \gls{AUPRC} e \gls{VPP} do acaso:
+			0,106; \gls{VPN} do acaso: 0,894.}
+	}
+\end{table}
 
 
 \subsection{Síntese dos três cenários}

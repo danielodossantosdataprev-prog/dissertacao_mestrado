@@ -185,7 +185,7 @@ tabela do estudo. Nem tudo foi usado neste trabalho.
 		\providecolor{boxcolor}{HTML}{B9DCFF}
 		\providecolor{azulesc}{HTML}{23373B}
 		\providecolor{cinza}{HTML}{8A8A8A}
-		\resizebox{\linewidth}{!}{%
+		\resizebox{0.92\linewidth}{!}{%
 		\fontfamily{phv}\selectfont
 		\begin{tikzpicture}[
 				caixa/.style={rectangle, rounded corners=2pt, draw, minimum width=4.6cm, text width=4.4cm, minimum height=1.5cm, align=center, inner sep=2pt, font=\scriptsize},
@@ -233,7 +233,7 @@ medidas dessa tabela, foram usadas 10.
 	\Caption{\label{fig:dados-usados} Dados usados neste trabalho, por pasta}
 	\UFCfig{}{
 		\providecolor{azulesc}{HTML}{23373B}
-		\resizebox{\linewidth}{!}{%
+		\resizebox{0.92\linewidth}{!}{%
 		\fontfamily{phv}\selectfont
 		\begin{tikzpicture}[x=1cm,y=1cm]
 			\fill[black!8, rounded corners=2pt] (-0.22,0.12) rectangle (4.35,-0.76);
@@ -297,40 +297,9 @@ medidas dessa tabela, foram usadas 10.
 	}
 \end{figure}
 
-Cada cenário usa uma parte desses dados como entrada. A
-\autoref{tab:dados-cenarios} resume, para cada cenário, o dado de entrada e
-os modelos empregados.
+Cada cenário usa uma parte desses dados como entrada, resumida na
+\autoref{tab:dados-cenarios} (\autoref{subsec:intro-objetivos-especificos}).
 
-\begin{table}[h!]
-	\captionsetup{width=15cm}
-	\Caption{\label{tab:dados-cenarios} Dados de entrada e modelos de cada
-		cenário}
-	\IBGEtab{}{
-		\small
-		\setlength{\tabcolsep}{5pt}
-		\renewcommand{\arraystretch}{1.35}
-		\begin{tabular}{p{2.6cm}p{7.3cm}p{4.2cm}}
-			\toprule
-			Cenário & Dado de entrada & Modelo \\
-			\midrule
-			I --- redes profundas &
-			\textbf{Sinal bruto} do Holter: três derivações (X, Y e Z), 200\,Hz, em janelas. Nenhuma variável é calculada antes. &
-			\gls{CNN}, ResNet e atenção, direto sobre o sinal \\
-			\midrule
-			II --- marcadores do \gls{ECG} &
-			\textbf{Dados tabulares extraídos do sinal}: marcadores calculados em segmentos das derivações e resumidos por paciente (44 variáveis no protocolo A). Referência: Holter tabulado (10 medidas). &
-			Logística L1 e L2, \gls{PCA} e floresta aleatória \\
-			\midrule
-			III --- variáveis clínicas e exames &
-			\textbf{Tabela do estudo}: seis variáveis clínicas e exames (ecocardiograma e radiografia, \gls{ECG} de repouso e Pro-BNP), sozinhos e somados ao \gls{ECG}: aos marcadores do Cenário II ou ao sinal bruto. &
-			Logística; rede ResNet-18 com ramo clínico \\
-			\bottomrule
-		\end{tabular}
-	}{
-		\Fonte{Elaborado pelo autor (2026). As variáveis clínicas e os exames
-			vêm da tabela do estudo, preenchida na inclusão do paciente no estudo.}
-	}
-\end{table}
 
 \FloatBarrier
 
@@ -1815,12 +1784,14 @@ predições fora da partição, com intervalo de confiança por
 \subsection{Análise estatística}
 \label{subsec:met-revisao-estatistica}
 
-Cada marcador, resumido por paciente, foi comparado entre casos e controles
-pelo teste de Mann-Whitney \cite{mann1947test}. O teste ordena todos os
-pacientes pelo valor do marcador, do menor para o maior, e verifica se os
-casos tendem a ocupar posições mais altas, ou mais baixas, que os controles.
-Se o marcador não tivesse relação com o desfecho, casos e controles
-apareceriam misturados ao longo dessa ordenação; o valor-$p$ é a
+Cada marcador, resumido por paciente, foi comparado entre os casos (pacientes
+que morreram de morte súbita) e os controles (pacientes que sobreviveram, que
+formam a classe de controle) pelo teste de Mann-Whitney \cite{mann1947test}.
+O teste ordena todos os pacientes pelo valor do marcador, do menor para o
+maior, e verifica se os casos tendem a ocupar posições mais altas, ou mais
+baixas, que os pacientes que sobreviveram. Se o marcador não tivesse relação
+com o desfecho, casos e sobreviventes apareceriam misturados ao longo dessa
+ordenação; o valor-$p$ é a
 probabilidade de uma separação tão grande quanto a observada ocorrer apenas
 por acaso. Por usar somente a ordem dos valores, o teste não pressupõe
 distribuição normal e é pouco sensível a valores extremos, o que convém a
@@ -1902,19 +1873,13 @@ o modelo apenas clínico, estimada por \textit{bootstrap} pareado
 número reduzido de marcadores, compatível com a regra de dez eventos por
 variável, preserva o desempenho.
 
-Para essa terceira pergunta, foram comparadas duas formas de escolher os
-marcadores. Na primeira, quatro marcadores foram escolhidos pela
+Para essa terceira pergunta, quatro marcadores foram escolhidos pela
 significância no teste de Mann-Whitney sobre a coorte inteira, pela
-interpretação fisiológica e pela baixa redundância entre si. Como essa
+interpretação fisiológica e pela baixa redundância entre si, e foram avaliados
+também os oito marcadores com $p < 0{,}05$ e os dois principais. Como essa
 escolha utilizou o desfecho de todos os pacientes, inclusive dos que mais
-tarde compõem cada conjunto de teste, ela é otimista por construção. Na
-segunda, a seleção dos quatro marcadores mais associados ao desfecho, pela
-estatística F da análise de variância, foi refeita dentro de cada partição,
-usando apenas os pacientes de treinamento; para a combinação com as
-variáveis clínicas, foram selecionadas da mesma forma seis variáveis entre
-as clínicas e os marcadores. Em ambas as formas, o modelo foi a regressão
-logística com penalização L2 ($C = 1$).
-A diferença entre as duas estima o otimismo introduzido pela seleção.
+tarde compõem cada conjunto de teste, ela é otimista por construção. Em todos
+os casos, o modelo foi a regressão logística com penalização L2 ($C = 1$).
 
 No protocolo B, além dos modelos sobre os resumos por paciente, foram
 treinados modelos diretamente sobre os segmentos, cada um rotulado com o

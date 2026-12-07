@@ -79,103 +79,103 @@
 \contentsline {subsection}{\numberline {4.1.4}Variáveis clínicas e exames}{59}{subsection.4.1.4}%
 \contentsline {section}{\numberline {4.2}Pré-processamento do sinal}{60}{section.4.2}%
 \contentsline {subsection}{\numberline {4.2.1}Extração de janelas}{61}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.2.2}Filtragem}{62}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.2}Filtragem}{61}{subsection.4.2.2}%
 \contentsline {subsection}{\numberline {4.2.3}Normalização}{62}{subsection.4.2.3}%
-\contentsline {section}{\numberline {4.3}Cenário I: aprendizado profundo sobre o sinal bruto}{63}{section.4.3}%
-\contentsline {subsection}{\numberline {4.3.1}Arquiteturas avaliadas}{63}{subsection.4.3.1}%
-\contentsline {subsection}{\numberline {4.3.2}Arquitetura da rede convolucional}{64}{subsection.4.3.2}%
-\contentsline {subsubsection}{\numberline {4.3.2.1}Variantes de capacidade}{65}{subsubsection.4.3.2.1}%
-\contentsline {subsubsection}{\numberline {4.3.2.2}Largura do núcleo}{66}{subsubsection.4.3.2.2}%
-\contentsline {subsubsection}{\numberline {4.3.2.3}Agrupamento combinado}{66}{subsubsection.4.3.2.3}%
+\contentsline {section}{\numberline {4.3}Cenário I: aprendizado profundo sobre o sinal bruto}{62}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Arquiteturas avaliadas}{62}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Arquitetura da rede convolucional}{63}{subsection.4.3.2}%
+\contentsline {subsubsection}{\numberline {4.3.2.1}Variantes de capacidade}{64}{subsubsection.4.3.2.1}%
+\contentsline {subsubsection}{\numberline {4.3.2.2}Largura do núcleo}{65}{subsubsection.4.3.2.2}%
+\contentsline {subsubsection}{\numberline {4.3.2.3}Agrupamento combinado}{65}{subsubsection.4.3.2.3}%
 \contentsline {subsubsection}{\numberline {4.3.2.4}Ausência de conexões residuais}{66}{subsubsection.4.3.2.4}%
 \contentsline {subsubsection}{\numberline {4.3.2.5}Camadas totalmente conectadas e número de parâmetros}{66}{subsubsection.4.3.2.5}%
 \contentsline {subsection}{\numberline {4.3.3}Arquitetura das redes residuais}{67}{subsection.4.3.3}%
-\contentsline {subsubsection}{\numberline {4.3.3.1}Configurações avaliadas}{68}{subsubsection.4.3.3.1}%
-\contentsline {subsubsection}{\numberline {4.3.3.2}Dimensões e campo receptivo}{69}{subsubsection.4.3.3.2}%
-\contentsline {subsubsection}{\numberline {4.3.3.3}Distribuição dos parâmetros}{70}{subsubsection.4.3.3.3}%
-\contentsline {subsection}{\numberline {4.3.4}Regime de dados das redes residuais}{70}{subsection.4.3.4}%
+\contentsline {subsubsection}{\numberline {4.3.3.1}Configurações avaliadas}{67}{subsubsection.4.3.3.1}%
+\contentsline {subsubsection}{\numberline {4.3.3.2}Dimensões e campo receptivo}{68}{subsubsection.4.3.3.2}%
+\contentsline {subsubsection}{\numberline {4.3.3.3}Distribuição dos parâmetros}{69}{subsubsection.4.3.3.3}%
+\contentsline {subsection}{\numberline {4.3.4}Regime de dados das redes residuais}{69}{subsection.4.3.4}%
 \contentsline {subsection}{\numberline {4.3.5}Arquitetura da rede residual com atenção}{70}{subsection.4.3.5}%
 \contentsline {subsubsection}{\numberline {4.3.5.1}Ausência de codificação posicional}{71}{subsubsection.4.3.5.1}%
-\contentsline {subsection}{\numberline {4.3.6}Regime de dados da rede com atenção}{72}{subsection.4.3.6}%
-\contentsline {section}{\numberline {4.4}Cenário I: treinamento e avaliação das redes}{72}{section.4.4}%
+\contentsline {subsection}{\numberline {4.3.6}Regime de dados da rede com atenção}{71}{subsection.4.3.6}%
+\contentsline {section}{\numberline {4.4}Cenário I: treinamento e avaliação das redes}{71}{section.4.4}%
 \contentsline {subsection}{\numberline {4.4.1}Representação do sinal}{72}{subsection.4.4.1}%
 \contentsline {subsection}{\numberline {4.4.2}Treinamento}{73}{subsection.4.4.2}%
 \contentsline {subsection}{\numberline {4.4.3}Desbalanceamento entre classes}{74}{subsection.4.4.3}%
-\contentsline {subsection}{\numberline {4.4.4}Experimentos com a rede convolucional}{75}{subsection.4.4.4}%
-\contentsline {subsubsection}{\numberline {4.4.4.1}Amostragem das janelas}{75}{subsubsection.4.4.4.1}%
-\contentsline {subsubsection}{\numberline {4.4.4.2}Filtragem com margem}{76}{subsubsection.4.4.4.2}%
-\contentsline {subsubsection}{\numberline {4.4.4.3}Configuração comum}{76}{subsubsection.4.4.4.3}%
+\contentsline {subsection}{\numberline {4.4.4}Experimentos com a rede convolucional}{74}{subsection.4.4.4}%
+\contentsline {subsubsection}{\numberline {4.4.4.1}Amostragem das janelas}{74}{subsubsection.4.4.4.1}%
+\contentsline {subsubsection}{\numberline {4.4.4.2}Filtragem com margem}{75}{subsubsection.4.4.4.2}%
+\contentsline {subsubsection}{\numberline {4.4.4.3}Configuração comum}{75}{subsubsection.4.4.4.3}%
 \contentsline {subsection}{\numberline {4.4.5}Protocolo de treinamento e avaliação}{76}{subsection.4.4.5}%
 \contentsline {subsubsection}{\numberline {4.4.5.1}Divisão dos pacientes}{76}{subsubsection.4.4.5.1}%
 \contentsline {subsubsection}{\numberline {4.4.5.2}Seleção da época}{77}{subsubsection.4.4.5.2}%
-\contentsline {subsubsection}{\numberline {4.4.5.3}Avaliação no teste}{78}{subsubsection.4.4.5.3}%
-\contentsline {subsubsection}{\numberline {4.4.5.4}Consolidação das cinco rodadas}{78}{subsubsection.4.4.5.4}%
+\contentsline {subsubsection}{\numberline {4.4.5.3}Avaliação no teste}{77}{subsubsection.4.4.5.3}%
+\contentsline {subsubsection}{\numberline {4.4.5.4}Consolidação das cinco rodadas}{77}{subsubsection.4.4.5.4}%
 \contentsline {section}{\numberline {4.5}Cenário II: extração de características do ECG}{78}{section.4.5}%
 \contentsline {subsection}{\numberline {4.5.1}Marcadores extraídos}{79}{subsection.4.5.1}%
-\contentsline {subsection}{\numberline {4.5.2}Protocolo A: segmentos de 5 minutos}{80}{subsection.4.5.2}%
-\contentsline {subsection}{\numberline {4.5.3}Protocolo B: segmentos de 30 segundos}{82}{subsection.4.5.3}%
+\contentsline {subsection}{\numberline {4.5.2}Protocolo A: segmentos de 5 minutos}{79}{subsection.4.5.2}%
+\contentsline {subsection}{\numberline {4.5.3}Protocolo B: segmentos de 30 segundos}{81}{subsection.4.5.3}%
 \contentsline {subsubsection}{\numberline {4.5.3.1}Classificação dos intervalos}{82}{subsubsection.4.5.3.1}%
 \contentsline {subsubsection}{\numberline {4.5.3.2}Marcadores calculados}{82}{subsubsection.4.5.3.2}%
 \contentsline {subsubsection}{\numberline {4.5.3.3}Controle de qualidade}{83}{subsubsection.4.5.3.3}%
 \contentsline {subsubsection}{\numberline {4.5.3.4}Resumo por paciente}{84}{subsubsection.4.5.3.4}%
-\contentsline {subsection}{\numberline {4.5.4}Número de variáveis e risco de sobreajuste}{85}{subsection.4.5.4}%
+\contentsline {subsection}{\numberline {4.5.4}Número de variáveis e risco de sobreajuste}{84}{subsection.4.5.4}%
 \contentsline {section}{\numberline {4.6}Cenário II: modelos de aprendizado de máquina sobre os marcadores}{85}{section.4.6}%
 \contentsline {subsection}{\numberline {4.6.1}Análise estatística}{85}{subsection.4.6.1}%
 \contentsline {subsection}{\numberline {4.6.2}Modelos}{86}{subsection.4.6.2}%
 \contentsline {subsection}{\numberline {4.6.3}Comparações planejadas}{87}{subsection.4.6.3}%
-\contentsline {subsection}{\numberline {4.6.4}Marcadores pré-especificados nas três derivações}{88}{subsection.4.6.4}%
+\contentsline {subsection}{\numberline {4.6.4}Marcadores pré-especificados nas três derivações}{87}{subsection.4.6.4}%
 \contentsline {section}{\numberline {4.7}Cenário III: variáveis clínicas e combinação com o ECG}{88}{section.4.7}%
 \contentsline {subsection}{\numberline {4.7.1}Modelos baseados em variáveis clínicas}{88}{subsection.4.7.1}%
-\contentsline {subsection}{\numberline {4.7.2}Grupos de exames e comparação do Holter tabulado com o extraído do sinal}{89}{subsection.4.7.2}%
-\contentsline {subsection}{\numberline {4.7.3}Combinação com os marcadores do ECG}{90}{subsection.4.7.3}%
-\contentsline {subsection}{\numberline {4.7.4}Combinação com o sinal: rede profunda com variáveis clínicas concatenadas}{90}{subsection.4.7.4}%
+\contentsline {subsection}{\numberline {4.7.2}Grupos de exames e comparação do Holter tabulado com o extraído do sinal}{88}{subsection.4.7.2}%
+\contentsline {subsection}{\numberline {4.7.3}Combinação com os marcadores do ECG}{89}{subsection.4.7.3}%
+\contentsline {subsection}{\numberline {4.7.4}Combinação com o sinal: rede profunda com variáveis clínicas concatenadas}{89}{subsection.4.7.4}%
 \contentsline {subsubsection}{\numberline {4.7.4.1}Estratégias de treinamento da rede com concatenação}{90}{subsubsection.4.7.4.1}%
 \contentsline {section}{\numberline {4.8}Protocolo de avaliação}{90}{section.4.8}%
-\contentsline {subsection}{\numberline {4.8.1}Particionamento}{91}{subsection.4.8.1}%
+\contentsline {subsection}{\numberline {4.8.1}Particionamento}{90}{subsection.4.8.1}%
 \contentsline {subsection}{\numberline {4.8.2}Validação e agregação por paciente}{92}{subsection.4.8.2}%
-\contentsline {subsection}{\numberline {4.8.3}Métricas}{93}{subsection.4.8.3}%
+\contentsline {subsection}{\numberline {4.8.3}Métricas}{92}{subsection.4.8.3}%
 \contentsline {subsection}{\numberline {4.8.4}Ambiente computacional}{93}{subsection.4.8.4}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {5}\MakeTextUppercase []{Resultados}}{95}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Cenário I: aprendizado profundo sobre o sinal bruto}{95}{section.5.1}%
-\contentsline {subsection}{\numberline {5.1.1}Redes convolucionais: capacidade e duração da janela}{95}{subsection.5.1.1}%
-\contentsline {subsection}{\numberline {5.1.2}Redes residuais: largura da ResNet-18}{96}{subsection.5.1.2}%
-\contentsline {subsection}{\numberline {5.1.3}Redes residuais: profundidade (ResNet-18, ResNet-34 e ResNet-50)}{97}{subsection.5.1.3}%
-\contentsline {subsection}{\numberline {5.1.4}ResNet-18 com mecanismo de atenção}{97}{subsection.5.1.4}%
-\contentsline {subsection}{\numberline {5.1.5}Busca de hiperparâmetros}{97}{subsection.5.1.5}%
-\contentsline {subsection}{\numberline {5.1.6}Comportamento durante o treinamento}{98}{subsection.5.1.6}%
+\contentsline {chapter}{\chapternumberline {5}\MakeTextUppercase []{Resultados}}{94}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Cenário I: aprendizado profundo sobre o sinal bruto}{94}{section.5.1}%
+\contentsline {subsection}{\numberline {5.1.1}Redes convolucionais: capacidade e duração da janela}{94}{subsection.5.1.1}%
+\contentsline {subsection}{\numberline {5.1.2}Redes residuais: largura da ResNet-18}{95}{subsection.5.1.2}%
+\contentsline {subsection}{\numberline {5.1.3}Redes residuais: profundidade (ResNet-18, ResNet-34 e ResNet-50)}{96}{subsection.5.1.3}%
+\contentsline {subsection}{\numberline {5.1.4}ResNet-18 com mecanismo de atenção}{96}{subsection.5.1.4}%
+\contentsline {subsection}{\numberline {5.1.5}Busca de hiperparâmetros}{96}{subsection.5.1.5}%
+\contentsline {subsection}{\numberline {5.1.6}Comportamento durante o treinamento}{97}{subsection.5.1.6}%
 \contentsline {subsection}{\numberline {5.1.7}Variabilidade entre execuções}{98}{subsection.5.1.7}%
-\contentsline {subsection}{\numberline {5.1.8}Análise de sensibilidade: ResNet-18 sem restrição ao ritmo sinusal}{99}{subsection.5.1.8}%
-\contentsline {subsection}{\numberline {5.1.9}Métricas dependentes de limiar}{99}{subsection.5.1.9}%
-\contentsline {subsection}{\numberline {5.1.10}Síntese}{100}{subsection.5.1.10}%
-\contentsline {section}{\numberline {5.2}Cenário II: aprendizado de características do ECG}{102}{section.5.2}%
-\contentsline {subsection}{\numberline {5.2.1}Protocolo A: segmentos de 5 minutos}{103}{subsection.5.2.1}%
-\contentsline {subsubsection}{\numberline {5.2.1.1}Comparação univariada}{103}{subsubsection.5.2.1.1}%
-\contentsline {subsubsection}{\numberline {5.2.1.2}Modelos}{104}{subsubsection.5.2.1.2}%
-\contentsline {subsubsection}{\numberline {5.2.1.3}Número reduzido de marcadores e otimismo da seleção}{105}{subsubsection.5.2.1.3}%
-\contentsline {subsection}{\numberline {5.2.2}Protocolo B: segmentos de 30 segundos}{107}{subsection.5.2.2}%
-\contentsline {subsubsection}{\numberline {5.2.2.1}Comparação dos marcadores: segmento ou paciente como unidade}{107}{subsubsection.5.2.2.1}%
-\contentsline {subsubsection}{\numberline {5.2.2.2}Modelos treinados sobre cada segmento}{108}{subsubsection.5.2.2.2}%
-\contentsline {subsubsection}{\numberline {5.2.2.3}Modelos sobre os resumos por paciente}{109}{subsubsection.5.2.2.3}%
-\contentsline {subsection}{\numberline {5.2.3}Marcadores pré-especificados (segmentos de 30 segundos)}{110}{subsection.5.2.3}%
-\contentsline {subsection}{\numberline {5.2.4}Síntese}{111}{subsection.5.2.4}%
-\contentsline {section}{\numberline {5.3}Cenário III: variáveis clínicas e combinação com o ECG}{111}{section.5.3}%
-\contentsline {subsection}{\numberline {5.3.1}Variáveis clínicas e exames}{112}{subsection.5.3.1}%
-\contentsline {subsection}{\numberline {5.3.2}Combinação com os marcadores do ECG}{113}{subsection.5.3.2}%
-\contentsline {subsection}{\numberline {5.3.3}Combinação com o sinal: rede profunda com variáveis clínicas concatenadas}{113}{subsection.5.3.3}%
-\contentsline {subsection}{\numberline {5.3.4}Síntese dos três cenários}{114}{subsection.5.3.4}%
+\contentsline {subsection}{\numberline {5.1.8}Análise de sensibilidade: ResNet-18 sem restrição ao ritmo sinusal}{98}{subsection.5.1.8}%
+\contentsline {subsection}{\numberline {5.1.9}Métricas dependentes de limiar}{98}{subsection.5.1.9}%
+\contentsline {subsection}{\numberline {5.1.10}Síntese}{99}{subsection.5.1.10}%
+\contentsline {section}{\numberline {5.2}Cenário II: aprendizado de características do ECG}{101}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Protocolo A: segmentos de 5 minutos}{102}{subsection.5.2.1}%
+\contentsline {subsubsection}{\numberline {5.2.1.1}Modelos}{102}{subsubsection.5.2.1.1}%
+\contentsline {subsubsection}{\numberline {5.2.1.2}Comparação univariada}{103}{subsubsection.5.2.1.2}%
+\contentsline {subsubsection}{\numberline {5.2.1.3}Poucos marcadores}{104}{subsubsection.5.2.1.3}%
+\contentsline {subsection}{\numberline {5.2.2}Protocolo B: segmentos de 30 segundos}{105}{subsection.5.2.2}%
+\contentsline {subsubsection}{\numberline {5.2.2.1}Comparação dos marcadores: segmento ou paciente como unidade}{105}{subsubsection.5.2.2.1}%
+\contentsline {subsubsection}{\numberline {5.2.2.2}Modelos treinados sobre cada segmento}{107}{subsubsection.5.2.2.2}%
+\contentsline {subsubsection}{\numberline {5.2.2.3}Modelos sobre os resumos por paciente}{108}{subsubsection.5.2.2.3}%
+\contentsline {subsection}{\numberline {5.2.3}Marcadores pré-especificados (segmentos de 30 segundos)}{109}{subsection.5.2.3}%
+\contentsline {subsection}{\numberline {5.2.4}Síntese}{109}{subsection.5.2.4}%
+\contentsline {section}{\numberline {5.3}Cenário III: variáveis clínicas e combinação com o ECG}{110}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Variáveis clínicas e exames}{110}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Combinação com os marcadores do ECG}{111}{subsection.5.3.2}%
+\contentsline {subsection}{\numberline {5.3.3}Combinação com o sinal: rede profunda com variáveis clínicas concatenadas}{112}{subsection.5.3.3}%
+\contentsline {subsection}{\numberline {5.3.4}Síntese dos três cenários}{113}{subsection.5.3.4}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {6}\MakeTextUppercase []{Conclusões e Trabalhos Futuros}}{115}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Conclusões}{115}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Comparação com os trabalhos relacionados}{117}{section.6.2}%
-\contentsline {section}{\numberline {6.3}Limitações}{120}{section.6.3}%
-\contentsline {section}{\numberline {6.4}Trabalhos futuros}{120}{section.6.4}%
+\contentsline {chapter}{\chapternumberline {6}\MakeTextUppercase []{Conclusões e Trabalhos Futuros}}{114}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Conclusões}{114}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Comparação com os trabalhos relacionados}{116}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Limitações}{118}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Trabalhos futuros}{119}{section.6.4}%
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
-\contentsline {chapter}{\MakeTextUppercase []{REFER\^ENCIAS}}{121}{section*.67}%
-\contentsline {chapter}{AP\^ENDICES}{126}{section*.67}%
+\contentsline {chapter}{\MakeTextUppercase []{REFER\^ENCIAS}}{120}{section*.68}%
+\contentsline {chapter}{AP\^ENDICES}{125}{section*.68}%
 \renewcommand *{\cftappendixname }{AP\^ENDICE \space }
 \renewcommand *{\cftappendixname }{\bfseries AP\^ENDICE \space }
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
 \cftinsert {A}
-\contentsline {appendix}{\chapternumberline {A}\normalfont Variáveis clínicas e exames usados}{126}{appendix.A}%
+\contentsline {appendix}{\chapternumberline {A}\normalfont Variáveis clínicas e exames usados}{125}{appendix.A}%
