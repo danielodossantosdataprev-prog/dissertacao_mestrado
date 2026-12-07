@@ -31,7 +31,7 @@ Holter de 24~horas, com três derivações ortogonais (X, Y e Z) amostradas a
 200\,Hz, e as causas de óbito foram adjudicadas segundo definições
 explícitas, que separam a \gls{MSC} do óbito por falência de bomba. Além do
 Holter, a base fornece, para cada paciente, variáveis clínicas e resultados
-de exames realizados na entrada do estudo, descritos na
+de exames realizados na inclusão do paciente no estudo (linha de base), descritos na
 \autoref{subsec:met-clinicas}.
 
 Três características tornam a MUSIC adequada ao problema estudado. Primeiro,
@@ -72,7 +72,7 @@ que é o objeto deste trabalho.
 			\draw[seta] (0, -8.8)  -- (e4.west);
 		\end{tikzpicture}}
 	}{
-		\Fonte{elaborado pelo autor (2026).}
+		\Fonte{Elaborado pelo autor (2026).}
 	}
 \end{figure}
 
@@ -208,7 +208,7 @@ sinal. Das 17 medidas dessa tabela, foram usadas 10.
 			\bottomrule
 		\end{tabular}
 	}{
-		\Fonte{elaborado pelo autor (2026), a partir da tabela do estudo
+		\Fonte{Elaborado pelo autor (2026), a partir da tabela do estudo
 			(105 colunas, agrupadas conforme a própria base). Os dois primeiros
 			grupos são sinais (dois registros por paciente); os demais são
 			colunas da tabela.}
@@ -234,7 +234,7 @@ sinal. Das 17 medidas dessa tabela, foram usadas 10.
 			\bottomrule
 		\end{tabular}
 	}{
-		\Fonte{elaborado pelo autor (2026). Dentro de cada pasta, somente as
+		\Fonte{Elaborado pelo autor (2026). Dentro de cada pasta, somente as
 			variáveis usadas.}
 	}
 \end{table}
@@ -264,8 +264,8 @@ sinal. Das 17 medidas dessa tabela, foram usadas 10.
 			\bottomrule
 		\end{tabular}
 	}{
-		\Fonte{elaborado pelo autor (2026). As variáveis clínicas e os exames
-			vêm da tabela do estudo, preenchida na entrada (\autoref{tab:dados-usados}).}
+		\Fonte{Elaborado pelo autor (2026). As variáveis clínicas e os exames
+			vêm da tabela do estudo, preenchida na inclusão do paciente no estudo (\autoref{tab:dados-usados}).}
 	}
 \end{table}
 
@@ -274,7 +274,8 @@ sinal. Das 17 medidas dessa tabela, foram usadas 10.
 \subsection{Variáveis clínicas e exames}
 \label{subsec:met-clinicas}
 
-Nos experimentos que combinam o sinal a variáveis clínicas, foram empregadas
+A lista completa das variáveis e dos exames usados está no
+\autoref{ap:variaveis}. Nos experimentos que combinam o sinal a variáveis clínicas, foram empregadas
 seis variáveis clínicas, de três tipos: a idade, variável numérica de valor inteiro, em anos; a
 classe funcional \gls{NYHA}, variável categórica ordinal; e quatro variáveis
 binárias, codificadas como 0 (ausente) ou 1 (presente) --- gênero (1 =
@@ -296,7 +297,7 @@ presença de qualquer episódio.
 
 
 Além dessas seis variáveis, a base fornece os resultados de exames
-realizados na entrada do estudo, empregados no Cenário III
+realizados na inclusão do paciente no estudo (linha de base), empregados no Cenário III
 (\autoref{sec:met-cenario3}) e agrupados por origem: o ecocardiograma e a
 radiografia de tórax (\gls{FEVE}, tamanho do átrio esquerdo, diâmetros
 diastólico e sistólico do ventrículo esquerdo, espessuras do septo e da
@@ -332,7 +333,7 @@ distintas dos complexos QRS e das ondas T em cada uma.
 	\UFCfig{}{
 		\includegraphics[width=15cm]{figuras/ecg_tres_derivacoes.png}
 	}{
-		\Fonte{elaborado pelo autor (2026), a partir da base MUSIC. Grade no
+		\Fonte{Elaborado pelo autor (2026), a partir da base MUSIC. Grade no
 			padrão do papel de \gls{ECG}: 0,2\,s e 0,5\,mV nas linhas fortes.}
 	}
 \end{figure}
@@ -462,7 +463,7 @@ delas.
 	\IBGEtab{}{
 		\begin{tabular}{llrl}
 			\toprule
-			Família       & Variante                         & \multicolumn{1}{c}{Parâmetros} & Entrada             \\
+			Família       & Variante                         & \multicolumn{1}{c}{Parâmetros} & Entrada (janela)    \\
 			\midrule \midrule
 			Convolucional & mínima (3 blocos)                & 14\,425                        & 2 min e 10 s        \\
 			              & simples (4 blocos)               & 109\,361                       & 2 min e 10 s        \\
@@ -480,14 +481,14 @@ delas.
 			\bottomrule
 		\end{tabular}
 	}{
-		\Fonte{elaborado pelo autor (2026).}
+		\Fonte{Elaborado pelo autor (2026). Entrada: duração da janela de sinal. Quando há duas durações (``2 min e 10 s''), a variante foi avaliada com cada uma, em experimentos separados.}
 	}
 \end{table}
 
 Todas as variantes compartilham a mesma parte final --- agrupamento
 global por média e máximo, seguido de duas camadas totalmente conectadas com
 descarte --- e a mesma saída: um único \textit{logit} por janela, convertido
-em probabilidade pela \autoref{eq:logistica}. A diferença entre elas está
+em probabilidade pela Equação~\eqref{eq:logistica}. A diferença entre elas está
 apenas no extrator de características, o que permite atribuir as diferenças
 de desempenho à arquitetura.
 
@@ -555,7 +556,7 @@ probabilidade 0,1. A \autoref{fig:cnn-arquitetura} ilustra o fluxo.
 				$\rightarrow$ linear (64 $\rightarrow$ 1).};
 		\end{tikzpicture}
 	}{
-		\Fonte{elaborado pelo autor (2026). Dimensões da variante simples com
+		\Fonte{Elaborado pelo autor (2026). Dimensões da variante simples com
 			janela de 2~minutos (24\,000 amostras a 200\,Hz); as demais
 			variantes e a janela de 10~segundos estão na
 			\autoref{tab:cnn-dimensoes}. O agrupamento global concatena a média
@@ -606,7 +607,7 @@ amostras).
 			\bottomrule
 		\end{tabular}
 	}{
-		\Fonte{elaborado pelo autor (2026).}
+		\Fonte{Elaborado pelo autor (2026).}
 	}
 \end{table}
 
@@ -644,7 +645,7 @@ ventricular.
 
 Ao término do último bloco, os canais são reduzidos a um vetor com o dobro
 da sua dimensão pela concatenação dos agrupamentos globais por média e
-máximo, conforme a \autoref{eq:pooling-global}: 64, 128 e 256 dimensões nas
+máximo, conforme a Equação~\eqref{eq:pooling-global}: 64, 128 e 256 dimensões nas
 variantes mínima, simples e média. As duas operações capturam aspectos
 complementares: a média reflete o comportamento típico da janela, enquanto o
 máximo registra o instante de maior ativação de cada filtro. A combinação
@@ -700,7 +701,7 @@ sinal, os valores são os mesmos para as duas durações de janela.
 			\bottomrule
 		\end{tabular}
 	}{
-		\Fonte{elaborado pelo autor (2026).}
+		\Fonte{Elaborado pelo autor (2026).}
 	}
 \end{table}
 
@@ -790,7 +791,7 @@ completa.
 				$\rightarrow$ linear (64 $\rightarrow$ 1).};
 		\end{tikzpicture}
 	}{
-		\Fonte{elaborado pelo autor (2026). Dimensões da ResNet-18 completa
+		\Fonte{Elaborado pelo autor (2026). Dimensões da ResNet-18 completa
 			($P = 64$) com janela de 2~minutos (24\,000 amostras a 200\,Hz). As
 			camadas totalmente conectadas são as mesmas da rede convolucional: duas
 			camadas lineares que convertem o vetor do agrupamento global
@@ -826,7 +827,7 @@ percorrem uma faixa de dezesseis vezes em número de parâmetros.
 			\bottomrule
 		\end{tabular}
 	}{
-		\Fonte{elaborado pelo autor (2026).}
+		\Fonte{Elaborado pelo autor (2026).}
 	}
 \end{table}
 
@@ -873,7 +874,7 @@ término de cada etapa.
 			\bottomrule
 		\end{tabular}
 	}{
-		\Fonte{elaborado pelo autor (2026).}
+		\Fonte{Elaborado pelo autor (2026).}
 	}
 \end{table}
 
@@ -888,7 +889,7 @@ convoluções de cada bloco de gargalo considera vizinhança temporal.
 
 Ainda que inferior à duração da janela, esse campo receptivo não limita a
 informação disponível às camadas finais: o agrupamento global da
-\autoref{eq:pooling-global} combina as 750 posições do último estágio,
+Equação~\eqref{eq:pooling-global} combina as 750 posições do último estágio,
 abrangendo os dois minutos integralmente.
 
 \subsubsection{Distribuição dos parâmetros}
@@ -951,7 +952,7 @@ codificadora com os parâmetros da \autoref{tab:atencao-config}.
 			\bottomrule
 		\end{tabular}
 	}{
-	\Fonte{elaborado pelo autor (2026).}
+	\Fonte{Elaborado pelo autor (2026).}
 }
 \end{table}
 
@@ -985,7 +986,7 @@ A \autoref{tab:atencao-parametros} decompõe os parâmetros.
 			\bottomrule
 		\end{tabular}
 	}{
-	\Fonte{elaborado pelo autor (2026).}
+	\Fonte{Elaborado pelo autor (2026).}
 }
 \end{table}
 
@@ -995,7 +996,7 @@ corpo convolucional e 35\,\% do total.
 \subsubsection{Ausência de codificação posicional}
 \label{subsubsec:fund-posicional}
 
-A operação da \autoref{eq:atencao} é invariante à ordem das posições: se a
+A operação da Equação~\eqref{eq:atencao} é invariante à ordem das posições: se a
 sequência de entrada for permutada, a saída é permutada da mesma forma. Em
 aplicações nas quais a ordem é essencial, como a linguagem, acrescenta-se à
 entrada uma \textit{codificação posicional} que identifica cada posição
@@ -1078,7 +1079,7 @@ o sorteio das posições e a separação entre filtragem e normalização.
 			\bottomrule
 		\end{tabular}
 	}{
-		\Fonte{elaborado pelo autor (2026). Nota: quando há dois valores, o primeiro
+		\Fonte{Elaborado pelo autor (2026). Nota: quando há dois valores, o primeiro
 			refere-se às redes residuais, de atenção e com concatenação, e o segundo, às redes
 			convolucionais.}
 	}
@@ -1138,7 +1139,7 @@ e número reduzido de épocas --- são justificadas após a tabela.
 			\bottomrule
 		\end{tabular}
 	}{
-		\Fonte{elaborado pelo autor (2026). Nota: em épocas e paciência, o primeiro valor
+		\Fonte{Elaborado pelo autor (2026). Nota: em épocas e paciência, o primeiro valor
 			refere-se às redes residuais, de atenção e com concatenação, e o segundo, às redes
 			convolucionais.}
 	}
@@ -1169,7 +1170,7 @@ que se selecione o pico do ruído.
 Com prevalência de 10,6\,\%, um classificador que atribua a classe
 majoritária a todos os pacientes alcança acurácia de 89,4\,\% com
 sensibilidade nula. Para evitar a convergência a esse ótimo local, a função
-de perda de entropia cruzada binária foi ponderada pelo fator
+de perda de entropia cruzada binária (Equação~\eqref{eq:bce-ponderada}, \autoref{subsec:fund-perda}) foi ponderada pelo fator
 
 \begin{equation}
 	w_{+} = \frac{N_0}{N_1} \approx 8{,}4,
@@ -1216,7 +1217,7 @@ atribuídas apenas a esses dois fatores.
 			\bottomrule
 		\end{tabular}
 	}{
-		\Fonte{elaborado pelo autor (2026).}
+		\Fonte{Elaborado pelo autor (2026).}
 	}
 \end{table}
 
@@ -1255,7 +1256,7 @@ As seis configurações compartilham a validação cruzada em cinco partições
 estratificadas por paciente, com 25\,\% do conjunto de treinamento de cada
 partição reservado para validação interna (309 ou 310 pacientes de
 treinamento por partição), a função de perda ponderada da
-\autoref{eq:bce-ponderada}, o otimizador AdamW com taxa de aprendizado de
+Equação~\eqref{eq:bce-ponderada}, o otimizador AdamW com taxa de aprendizado de
 $10^{-4}$ e decaimento de pesos de $10^{-2}$, lotes de 256 janelas e
 no máximo 30 épocas, com interrupção antecipada após 15 épocas sem melhora. Em cada época, cada paciente contribui com 350 janelas de treinamento.
 A probabilidade de cada paciente é a média das probabilidades de suas
@@ -1285,7 +1286,7 @@ hiperparâmetros constam da \autoref{tab:config-treino}.
 % 	\UFCfig{}{
 % 		\fbox{\includegraphics[width=16cm]{figuras/protocolo_validacao.png}}
 % 	}{
-% 		\Fonte{elaborado pelo autor (2026).}
+% 		\Fonte{Elaborado pelo autor (2026).}
 % 	}
 % \end{figure}
 
@@ -1372,7 +1373,7 @@ taxa chegar a zero.
 \subsubsection{Avaliação no teste}
 
 Concluído o treinamento, os pesos da melhor época são restaurados. O limiar
-de decisão é obtido pelo índice de Youden (\autoref{eq:youden}) sobre as
+de decisão é obtido pelo índice de Youden (Equação~\eqref{eq:youden}) sobre as
 predições da validação interna e aplicado, sem alteração, ao conjunto de
 teste. Para cada paciente de teste, a probabilidade é a média das
 probabilidades de suas janelas.
@@ -1431,16 +1432,19 @@ e a delineação dos batimentos.
 			Amplitude do sinal     & X, Y e Z, separadamente     & X, Y e Z, separadamente      \\
 			Correção de artefatos  & sim                         & não                          \\
 			Base da \gls{VFC}      & intervalos RR filtrados     & intervalos NN                \\
-			Domínio da frequência  & sim                         & não                          \\
+			Domínio da frequência da \gls{VFC} & sim                    & não                          \\
 			Indicadores de ectopia & proporção de RR irregulares & contagens completas          \\
 			\bottomrule
 		\end{tabular}
 	}{
-		\Fonte{elaborado pelo autor (2026). Segmentos e tempo analisado por
+		\Fonte{Elaborado pelo autor (2026). Segmentos e tempo analisado por
 			paciente, sobre as cerca de 22~horas úteis de cada registro: no
 			protocolo A, um segmento de 5~minutos no início de cada hora; no
 			protocolo B, um segmento de 30~segundos a cada 2~minutos (total de
-			328\,807 segmentos nos 517 pacientes).}
+			328\,807 segmentos nos 517 pacientes). O protocolo B não tem domínio da
+			frequência porque 30~segundos são curtos demais para estimar a potência
+			espectral: a \textit{Task Force} recomenda pelo menos 2~minutos para a
+			faixa LF e 5~minutos como padrão (\autoref{subsec:fund-vfc}).}
 	}
 \end{table}
 
@@ -1487,10 +1491,10 @@ trabalho futuro (\autoref{sec:conc-futuros}).
 			\multicolumn{4}{l}{\textit{Ritmo e variabilidade (sobre intervalos NN)}} \\
 			Frequência cardíaca média & 60\,000 dividido pela média dos intervalos NN & bpm & Nível de ativação do ritmo \\
 			Intervalo RR médio & Média dos intervalos NN & ms & Inverso da frequência \\
-			\gls{SDNN} & Desvio-padrão dos intervalos NN (\autoref{eq:sdnn}) & ms & Variabilidade total do segmento \\
-			\gls{RMSSD} & Raiz da média dos quadrados das diferenças sucessivas (\autoref{eq:rmssd}) & ms & Variação batimento a batimento; tônus vagal \\
+			\gls{SDNN} & Desvio-padrão dos intervalos NN (Equação~\eqref{eq:sdnn}) & ms & Variabilidade total do segmento \\
+			\gls{RMSSD} & Raiz da média dos quadrados das diferenças sucessivas (Equação~\eqref{eq:rmssd}) & ms & Variação batimento a batimento; tônus vagal \\
 			\gls{pNN50} & Porcentagem de diferenças sucessivas maiores que 50\,ms & \% & Tônus vagal \\
-			SD1 e SD2 & Dispersões do gráfico de Poincaré (\autoref{eq:poincare}) & ms & Variabilidade de curto e de longo prazo \\
+			SD1 e SD2 & Dispersões do gráfico de Poincaré (Equação~\eqref{eq:poincare}) & ms & Variabilidade de curto e de longo prazo \\
 			SD1/SD2 & Razão entre as duas dispersões & --- & Forma da nuvem de Poincaré \\
 			\gls{VLF}, \gls{LF}, \gls{HF}, LF/HF & Potência espectral por faixa (só em 5~minutos) & u.a.$^{a}$ & Modulação autonômica por mecanismo \\
 			Entropia amostral & Regularidade da sequência de intervalos (só em 5~minutos) & --- & Complexidade do ritmo \\
@@ -1507,13 +1511,13 @@ trabalho futuro (\autoref{sec:conc-futuros}).
 			\multicolumn{4}{l}{\textit{Morfologia (mediana dos batimentos delineados)}} \\
 			Duração do QRS & Do início ao fim do complexo QRS & ms & Condução ventricular; bloqueios de ramo \\
 			Intervalo \gls{QT} & Do início do QRS ao fim da onda T & ms & Despolarização e repolarização ventriculares \\
-			\gls{QTc} & QT corrigido pela frequência (\autoref{eq:bazett}) & ms & Repolarização prolongada; risco arrítmico \\
+			\gls{QTc} & QT corrigido pela frequência (Equação~\eqref{eq:bazett}) & ms & Repolarização prolongada; risco arrítmico \\
 			Ondas P e T identificadas & Fração dos batimentos com cada onda delineada & --- & Qualidade do sinal e da delineação \\
 			Amplitude & Percentil 99 do valor absoluto do sinal filtrado, por derivação & mV & Massa ventricular ativa e geometria \\
 			\bottomrule
 		\end{tabular}
 	}{
-		\Fonte{elaborado pelo autor (2026), com base em
+		\Fonte{Elaborado pelo autor (2026), com base em
 			\citeonline{taskforce1996heart}. $^{a}$Unidades arbitrárias: o
 			NeuroKit2 normaliza o espectro de potência pelo seu valor máximo, de
 			modo que as potências são relativas; a razão LF/HF é adimensional.}
@@ -1612,7 +1616,7 @@ Para a morfologia, os batimentos foram delineados pelo método de
 proeminência do NeuroKit2 \cite{emrich2024}. A largura do QRS foi tomada
 entre o início e o fim do complexo, e o QT, do início do QRS ao fim da onda
 T, com a mediana sobre os batimentos do segmento. O QTc foi calculado pela
-\autoref{eq:bazett} com a média dos intervalos NN. Registraram-se ainda as
+Equação~\eqref{eq:bazett} com a média dos intervalos NN. Registraram-se ainda as
 frações de batimentos com onda P e com onda T identificadas e a amplitude
 de cada derivação. Em um teste preliminar, o método de ondaletas
 inicialmente considerado produziu durações de QRS sistematicamente
@@ -1668,7 +1672,7 @@ segmentos, e a largura do QRS em 98,7\,\%.
 			\bottomrule
 		\end{tabular}
 	}{
-		\Fonte{elaborado pelo autor (2026). Todos os RR: primeira versão da
+		\Fonte{Elaborado pelo autor (2026). Todos os RR: primeira versão da
 			extração, com todos os intervalos plausíveis, incluindo os de
 			batimentos ectópicos; NN: versão final, apenas com intervalos entre
 			batimentos normais. Acima de 200\,ms: porcentagem dos 328\,807
@@ -1734,7 +1738,7 @@ partição da validação cruzada, conforme a
 \label{sec:met-modelos-marcadores}
 
 Os marcadores extraídos conforme a \autoref{sec:met-extracao} foram
-analisados em duas etapas: uma revisão estatística, que verifica se cada
+analisados em duas etapas: uma análise estatística, que verifica se cada
 marcador isoladamente difere entre casos e controles, e uma etapa de
 modelagem, que verifica se os marcadores, em conjunto, discriminam os
 grupos e se acrescentam informação às variáveis clínicas. Todos os modelos
@@ -1745,7 +1749,7 @@ e são avaliados pela \gls{AUC} das
 predições fora da partição, com intervalo de confiança por
 \textit{bootstrap} com $B^{*} = 2\,000$ reamostragens.
 
-\subsection{Revisão estatística}
+\subsection{Análise estatística}
 \label{subsec:met-revisao-estatistica}
 
 Cada marcador, resumido por paciente, foi comparado entre casos e controles
@@ -1827,7 +1831,7 @@ intervalo de confiança da \gls{AUC}. A segunda é se os marcadores
 acrescentam informação às variáveis clínicas, o que se verifica pela
 diferença de \gls{AUC} entre o modelo com marcadores e variáveis clínicas e
 o modelo apenas clínico, estimada por \textit{bootstrap} pareado
-(\autoref{eq:delta-auc}). A terceira, específica do protocolo A, é se um
+(Equação~\eqref{eq:delta-auc}). A terceira, específica do protocolo A, é se um
 número reduzido de marcadores, compatível com a regra de dez eventos por
 variável, preserva o desempenho.
 
@@ -1848,7 +1852,7 @@ A diferença entre as duas estima o otimismo introduzido pela seleção.
 No protocolo B, além dos modelos sobre os resumos por paciente, foram
 treinados modelos diretamente sobre os segmentos, cada um rotulado com o
 desfecho de seu paciente, com as probabilidades dos segmentos agregadas por
-paciente pela \autoref{eq:agregacao-paciente} antes da avaliação. Para os
+paciente pela Equação~\eqref{eq:agregacao-paciente} antes da avaliação. Para os
 resumos por paciente, cada um dos três conjuntos de variáveis da
 \autoref{subsec:met-protocolo-b} foi combinado com cada um dos quatro
 modelos da \autoref{subsec:met-modelos-tabulares} --- logística L2,
@@ -1948,7 +1952,7 @@ partições e o \textit{bootstrap} são os mesmos das demais comparações.
 			\bottomrule
 		\end{tabular}
 	}{
-		\Fonte{elaborado pelo autor (2026). Sem equivalente entre os marcadores
+		\Fonte{Elaborado pelo autor (2026). Sem equivalente entre os marcadores
 			extraídos: intervalo RR mínimo e amplitude do RR.}
 	}
 \end{table}
@@ -1961,7 +1965,7 @@ seis variáveis clínicas, na mesma regressão logística, os marcadores do
 protocolo A (com penalização L1 e L2) e os dois marcadores pré-especificados
 da \autoref{subsec:met-pre-especificados}. O ganho de cada combinação sobre
 o modelo apenas clínico foi estimado pela diferença de \gls{AUC} com
-\textit{bootstrap} pareado (\autoref{eq:delta-auc}).
+\textit{bootstrap} pareado (Equação~\eqref{eq:delta-auc}).
 
 \subsection{Combinação com o sinal: rede profunda com variáveis clínicas concatenadas}
 \label{subsec:met-fusao-arquitetura}
@@ -2065,7 +2069,7 @@ os 55 casos.
 			\bottomrule
 		\end{tabular}
 	}{
-		\Fonte{elaborado pelo autor (2026). Número de pacientes e, entre
+		\Fonte{Elaborado pelo autor (2026). Número de pacientes e, entre
 			parênteses, de casos de \gls{MSC}. Em cada rodada, o conjunto de
 			teste é uma das cinco partições, e as outras quatro (413 ou 414
 			pacientes) são usadas para o desenvolvimento do modelo: inteiras
@@ -2082,7 +2086,7 @@ com os pacientes em ordem diferente, a composição de cada partição pode
 variar de um cenário para outro, embora o número de pacientes e de casos
 por partição seja o mesmo. Por isso, as comparações pareadas, em que a
 diferença de \gls{AUC} é estimada paciente a paciente
-(\autoref{eq:delta-auc}), foram feitas apenas entre modelos avaliados no
+(Equação~\eqref{eq:delta-auc}), foram feitas apenas entre modelos avaliados no
 mesmo script e, portanto, nas mesmas partições --- por exemplo, o modelo
 clínico e o modelo clínico com marcadores. As comparações entre cenários
 são feitas pelos valores de \gls{AUC} geral e seus intervalos de confiança,
@@ -2169,7 +2173,7 @@ pacientes.
 			\bottomrule
 		\end{tabular}
 	}{
-		\Fonte{elaborado pelo autor (2026).}
+		\Fonte{Elaborado pelo autor (2026).}
 	}
 \end{table}
 

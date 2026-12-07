@@ -1,0 +1,68 @@
+\apendice{Variáveis clínicas e exames usados}
+\label{ap:variaveis}
+
+A \autoref{tab:ap-variaveis} lista as 33 variáveis da tabela do estudo usadas
+neste trabalho (\autoref{subsec:met-dados}), agrupadas como na
+\autoref{tab:dados-usados}. O Holter tabulado (dez medidas) e os exames só
+entram no Cenário III e na comparação com os marcadores extraídos do sinal;
+as seis variáveis clínicas entram também nas combinações com o sinal e com os
+marcadores. Em todos os modelos, os valores ausentes foram imputados pela
+mediana e as variáveis foram padronizadas com as estatísticas do conjunto de
+treinamento de cada partição; as contagens de extrassístoles e o Pro-BNP
+foram transformados por $\log(1+x)$.
+
+\begin{table}[h!]
+	\captionsetup{width=15cm}
+	\Caption{\label{tab:ap-variaveis} Variáveis clínicas e exames usados,
+		por grupo}
+	\IBGEtab{}{
+		\footnotesize
+		\setlength{\tabcolsep}{3pt}
+		\renewcommand{\arraystretch}{0.95}
+		\begin{tabular}{p{3.4cm}p{6.4cm}p{3.6cm}}
+			\toprule
+			Grupo & Variável & Tipo e unidade \\
+			\midrule \midrule
+			Variáveis clínicas (6)     & Idade                                          & inteira, anos \\
+			                           & Gênero (1 = masculino)                         & binária \\
+			                           & Classe funcional \gls{NYHA}                    & ordinal (II ou III) \\
+			                           & Ondas Q de necrose                             & binária \\
+			                           & \gls{TVNS}                                     & binária \\
+			                           & Taquiarritmia supraventricular paroxística     & binária (qualquer episódio) \\
+			\midrule
+			Ecocardiograma e radiografia (9) & \gls{FEVE}                               & real, \% \\
+			                           & Tamanho do átrio esquerdo                      & real, mm \\
+			                           & Diâmetro diastólico do ventrículo esquerdo     & real, mm \\
+			                           & Diâmetro sistólico do ventrículo esquerdo      & real, mm \\
+			                           & Espessura do septo                             & real, mm \\
+			                           & Espessura da parede posterior                  & real, mm \\
+			                           & Diâmetro diastólico do ventrículo direito      & real, mm \\
+			                           & Contratilidade do ventrículo direito           & binária (alterada = 1) \\
+			                           & Índice cardiotorácico                          & real \\
+			\midrule
+			\gls{ECG} de repouso (7)   & Intervalo PR                                   & inteira, ms \\
+			                           & Duração do QRS                                 & inteira, ms \\
+			                           & QRS acima de 120\,ms                           & binária \\
+			                           & Intervalo QT                                   & inteira, ms \\
+			                           & QT corrigido                                   & inteira, ms \\
+			                           & Hipertrofia do ventrículo esquerdo             & binária \\
+			                           & Distúrbio de condução intraventricular         & binária \\
+			\midrule
+			Laboratório (1)            & Pro-BNP                                        & real, ng/L, $\log(1+x)$ \\
+			\midrule
+			Holter tabulado (10)       & Intervalo RR mínimo                            & real, ms \\
+			                           & Intervalo RR máximo                            & real, ms \\
+			                           & Amplitude do intervalo RR                      & real, ms \\
+			                           & Extrassístoles ventriculares em 24~h           & contagem, $\log(1+x)$ \\
+			                           & Dupletes de extrassístoles                     & contagem, $\log(1+x)$ \\
+			                           & Extrassístoles supraventriculares em 24~h      & contagem, $\log(1+x)$ \\
+			                           & \gls{SDNN}                                     & real, ms \\
+			                           & SDANN                                          & real, ms \\
+			                           & \gls{RMSSD}                                    & real, ms \\
+			                           & pNN50                                          & real, \% \\
+			\bottomrule
+		\end{tabular}
+	}{
+		\Fonte{Elaborado pelo autor (2026), a partir da base \gls{MUSIC}.}
+	}
+\end{table}

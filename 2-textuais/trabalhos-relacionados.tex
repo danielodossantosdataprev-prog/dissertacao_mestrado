@@ -76,7 +76,8 @@ frequência depende de extrassístoles para ser calculada.
 Os marcadores eletrocardiográficos incluíram a turbulência da frequência (HRT)\glsadd{HRT}\glsunset{HRT}, a alternância da onda T (TWA)\glsadd{TWA}\glsunset{TWA}, índices de restituição do intervalo QT e do intervalo
 entre o pico e o fim da onda T, a restituição da morfologia da onda T, a
 amplitude dos intervalos RR e um índice de arritmia complexa. Para cada
-desfecho, os autores ajustaram três modelos de Cox --- clínico, apenas
+desfecho (o evento que se quer prever: a morte súbita e a morte por falência de
+bomba), os autores ajustaram três modelos de Cox --- clínico, apenas
 eletrocardiográfico e combinado ---, com seleção das variáveis por
 eliminação regressiva, e derivaram deles escores de risco em pontos. O
 modelo combinado para morte súbita reteve sexo masculino, classe III da
@@ -158,7 +159,9 @@ ajustaram a rede inteira com o desfecho; dividiram o treinamento em duas
 etapas. Na primeira, o codificador aprendeu a representar o \gls{ECG} sem
 usar o desfecho: primeiro reconstruindo trechos ocultos de \gls{ECG}s de
 repouso e, depois, estimando a fração de ejeção do paciente a partir do
-traçado. A fração de ejeção faz, nesse caso, o papel de \textit{rótulo
+traçado. A fração de ejeção é a porcentagem do sangue do ventrículo esquerdo que
+é bombeada a cada batimento, medida em geral pelo ecocardiograma, e é menor quanto
+pior a função da bomba cardíaca. Ela faz, nesse caso, o papel de \textit{rótulo
 substituto}: não é o desfecho de interesse, mas está relacionada a ele e
 está disponível para um número de exames muito maior que o de mortes, o que
 permite treinar uma rede grande. Na segunda etapa, o codificador foi mantido
@@ -242,7 +245,7 @@ desta dissertação é apresentada nas conclusões
 % 				\hline
 % 			\end{tabular}
 % 		}{
-% 			\Fonte{elaborado pelo autor.}
+% 			\Fonte{Elaborado pelo autor.}
 % 		}
 % 	\end{quadro}
 
@@ -272,7 +275,7 @@ desta dissertação é apresentada nas conclusões
 % 				\hline
 % 			\end{tabular}
 % 		}{
-% 			\Fonte{elaborado pelo autor.}
+% 			\Fonte{Elaborado pelo autor.}
 % 		}
 % 	\end{quadro}
 

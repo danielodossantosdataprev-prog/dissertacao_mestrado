@@ -292,10 +292,17 @@ curta duração \cite{taskforce1996heart}.
 
 \subsubsection{Medidas não lineares}
 
-O gráfico de Poincaré representa cada intervalo NN contra o seguinte. A
-dispersão dos pontos perpendicularmente à diagonal, SD1\glsadd{SD1}\glsunset{SD1}, mede a
-variabilidade de curto prazo; a dispersão ao longo da diagonal, SD2\glsadd{SD2}\glsunset{SD2}, a de
-longo prazo \cite{brennan2001poincare}. Ambas podem ser obtidas das
+O gráfico de Poincaré representa cada intervalo NN contra o seguinte: cada
+ponto tem como coordenadas o intervalo $\mathrm{NN}_i$ e o intervalo
+$\mathrm{NN}_{i+1}$. Se todos os intervalos fossem iguais, todos os pontos
+coincidiriam sobre a diagonal; a variabilidade espalha os pontos em uma
+nuvem em forma de elipse. A dispersão dos pontos perpendicularmente à
+diagonal, SD1\glsadd{SD1}\glsunset{SD1}, mede quanto um intervalo difere do
+vizinho, isto é, a variabilidade de curto prazo, de um batimento para o
+seguinte. A dispersão ao longo da diagonal, SD2\glsadd{SD2}\glsunset{SD2},
+mede quanto o nível dos intervalos se desloca ao longo de vários batimentos,
+isto é, a variabilidade de longo prazo, formada pelas oscilações lentas
+dentro do segmento \cite{brennan2001poincare}. Ambas podem ser obtidas das
 variâncias já definidas:
 
 \begin{equation}
@@ -311,11 +318,22 @@ A primeira expressão mostra que SD1 é proporcional ao \gls{RMSSD} e carrega,
 portanto, a mesma informação. A razão SD1/SD2 descreve a forma da nuvem de
 pontos e é menos redundante em relação aos demais marcadores.
 
-A entropia amostral mede a regularidade da sequência de intervalos: valores
-baixos indicam uma série previsível, e valores altos, uma série complexa
-\cite{richman2000physiological}. Por depender da contagem de padrões
-repetidos, ela exige sequências de centenas de batimentos para ser
-estimada com estabilidade.
+A entropia amostral mede a regularidade da sequência de intervalos:
+valores baixos indicam uma série previsível, e valores altos, uma série
+complexa \cite{richman2000physiological}. Ela é definida como
+\begin{equation}
+	\mathrm{SampEn}(m, r) = -\ln\frac{A}{B},
+	\label{eq:sampen}
+\end{equation}
+\noindent
+em que $B$ é o número de pares de trechos de $m$ intervalos consecutivos
+cuja diferença máxima, intervalo a intervalo, não passa de uma tolerância
+$r$, e $A$ é o número de pares que continuam semelhantes quando cada trecho
+ganha um intervalo a mais ($m + 1$). Se os trechos parecidos tendem a
+continuar parecidos, $A$ é próximo de $B$ e a entropia é baixa; se a série
+é irregular, $A$ é bem menor que $B$ e a entropia é alta. Por depender da
+contagem de padrões repetidos, ela exige sequências de centenas de
+batimentos para ser estimada com estabilidade.
 
 \subsection{Morfologia do batimento}
 \label{subsec:fund-morfologia}
@@ -403,7 +421,7 @@ anômalo pesa sobre o \gls{SDNN} e o \gls{RMSSD} muito mais que em 5~minutos.
 			\bottomrule
 		\end{tabular}
 	}{
-		\Fonte{elaborado pelo autor (2026), com base em
+		\Fonte{Elaborado pelo autor (2026), com base em
 			\citeonline{taskforce1996heart}. Calculável: o marcador pode ser
 			estimado de forma confiável com a duração indicada. Não calculável: o
 			marcador não foi calculado naquela duração, e não foi obtido de outra
@@ -464,14 +482,16 @@ metodologia (\autoref{sec:met-cenario1}).
 \label{subsec:fund-convolucao}
 
 Seja $\mathbf{S} \in \mathbb{R}^{C \times L}$ um sinal com $C$ derivações e
-$L$ amostras. Uma camada convolucional unidimensional aplica $C'$ filtros,
-cada um definido por um núcleo $\boldsymbol{\Theta}_{c'} \in
-	\mathbb{R}^{C \times \kappa}$ de largura $\kappa$. A saída do filtro $c'$ na
-posição $t$ é dada por
+$L$ amostras, e seja $S_{c,t}$ o valor da derivação $c$ na amostra $t$. Uma
+camada convolucional unidimensional aplica $C'$ filtros, cada um definido
+por um núcleo $\boldsymbol{\Theta}_{c'} \in \mathbb{R}^{C \times \kappa}$ de
+largura $\kappa$, cujo elemento $\Theta_{c',c,j}$ é o peso do filtro $c'$ na
+derivação $c$ e na posição $j$ do núcleo. A saída $h_{c',t}$ do filtro $c'$
+na posição $t$ é dada por
 
 \begin{equation}
-	h_{c'}(t) = b_{c'} + \sum_{c=1}^{C} \sum_{j=0}^{\kappa-1}
-	\Theta_{c',c,j} \; S_{c}\!\left(t + j - \left\lfloor \kappa/2 \right\rfloor\right),
+	h_{c',t} = b_{c'} + \sum_{c=1}^{C} \sum_{j=0}^{\kappa-1}
+	\Theta_{c',c,j} \; S_{c,\, t + j - \lfloor \kappa/2 \rfloor},
 	\label{eq:convolucao}
 \end{equation}
 
@@ -556,14 +576,16 @@ global por média produz, para cada canal, o valor médio ao longo da janela;
 o agrupamento global máximo, o valor no instante de maior ativação:
 
 \begin{equation}
-	z_{c}^{\text{méd}} = \frac{1}{L'} \sum_{t=1}^{L'} h_{c}(t),
+	z_{c}^{\text{méd}} = \frac{1}{L'} \sum_{t=1}^{L'} h_{c,t},
 	\qquad
-	z_{c}^{\text{máx}} = \max_{t} \, h_{c}(t),
+	z_{c}^{\text{máx}} = \max_{t} \, h_{c,t},
 	\label{eq:pooling-global}
 \end{equation}
 
 \noindent
-em que $L'$ é o comprimento da sequência após as camadas convolucionais. A
+em que $h_{c,t}$ é a saída do canal $c$ na posição $t$ da última camada
+convolucional, $L'$ é o comprimento da sequência nesse ponto e $z_c$ é o
+valor que resume o canal $c$ em toda a janela. A
 representação resultante tem dimensão fixa, independente do comprimento da
 entrada, o que permite à mesma rede processar janelas de durações distintas.
 
@@ -599,7 +621,9 @@ problemas com classes desbalanceadas, a contribuição dos exemplos positivos
 \end{equation}
 
 \noindent
-em que $B$ é o tamanho do lote e $y_i \in \{0, 1\}$ o rótulo. Sem a
+em que $\mathcal{L}(\theta)$ é a perda, o valor que o treinamento procura
+minimizar, e $\theta$ o conjunto dos pesos da rede; $B$ é o tamanho do lote,
+$y_i \in \{0, 1\}$ o rótulo e $\hat{p}_i$ a probabilidade prevista. Sem a
 ponderação, a perda poderia ser minimizada atribuindo-se a classe
 majoritária a todos os exemplos --- solução que, com prevalência de
 10,6\,\%, alcança acurácia de 89,4\,\% com sensibilidade nula. A escolha
@@ -659,6 +683,11 @@ estima o resíduo $\mathcal{F}(\mathbf{x}) = \mathcal{H}(\mathbf{x}) -
 	\label{eq:residual}
 \end{equation}
 
+\noindent
+em que $\mathbf{x}$ é a entrada do bloco, $\mathbf{y}$ a sua saída e
+$\boldsymbol{\Theta}$ o conjunto dos pesos das camadas que compõem
+$\mathcal{F}$.
+
 A soma com a entrada, denominada \textit{conexão de atalho}, não introduz
 parâmetros. Se a transformação ideal for próxima da identidade, basta que os
 pesos de $\mathcal{F}$ tendam a zero --- solução mais simples de alcançar
@@ -668,7 +697,7 @@ camadas distantes, que não depende das derivadas das transformações
 intermediárias, o que mitiga sua atenuação ao longo de redes profundas.
 
 Quando o bloco altera o número de canais ou reduz o comprimento temporal, a
-soma da \autoref{eq:residual} não é definida, pois as dimensões de
+soma da Equação~\eqref{eq:residual} não é definida, pois as dimensões de
 $\mathcal{F}(\mathbf{x})$ e $\mathbf{x}$ diferem. Nesse caso, a entrada é
 projetada por uma convolução de núcleo unitário $\boldsymbol{\Theta}_s$, com o
 mesmo passo da transformação principal, seguida de normalização em lote:
@@ -744,11 +773,11 @@ Duas variantes de bloco foram empregadas neste trabalho, ilustradas na
 			node[pos=0.25, right, align=left, font=\scriptsize] {atalho:\\identidade ou\\projeção 1\,$\times$\,1};
 		\end{tikzpicture}
 	}{
-		\Fonte{elaborado pelo autor (2026), adaptado de
+		\Fonte{Elaborado pelo autor (2026), adaptado de
 			\citeonline{he2016deep}. O atalho é a identidade quando entrada e
 			saída têm as mesmas dimensões e uma convolução de núcleo 1 seguida
 			de normalização em lote quando o bloco muda o número de canais ou
-			usa passo 2 (\autoref{eq:residual-projecao}).}
+			usa passo 2 (Equação~\eqref{eq:residual-projecao}).}
 	}
 \end{figure}
 
@@ -833,7 +862,9 @@ aprendidas:
 \end{equation}
 
 \noindent
-denominadas consultas, chaves e valores. A saída é obtida ponderando os
+em que $\mathbf{U}_Q$, $\mathbf{U}_K$ e $\mathbf{U}_V$ são matrizes de pesos
+aprendidas, e $\mathbf{Q}$, $\mathbf{K}$ e $\mathbf{V}$ são denominadas
+consultas, chaves e valores. A saída é obtida ponderando os
 valores pela similaridade entre consultas e chaves:
 
 \begin{equation}
@@ -874,6 +905,12 @@ $d_k = d/h$, e concatena os resultados:
 	\label{eq:multicabeca}
 \end{equation}
 
+\noindent
+em que $\mathrm{cabeça}_i$ é a saída da $i$-ésima cabeça, cujas matrizes de
+projeção $\mathbf{U}_Q^{(i)}$, $\mathbf{U}_K^{(i)}$ e $\mathbf{U}_V^{(i)}$ são
+próprias, $[\,\cdot\,;\,\cdot\,]$ indica a concatenação das cabeças e
+$\mathbf{U}_O$ é a matriz de pesos que combina as saídas concatenadas.
+
 Cada cabeça pode especializar-se em um tipo de relação --- uma em vizinhança
 imediata, outra em padrões periódicos, por exemplo ---, sem que o custo total
 seja superior ao de uma única cabeça de dimensão $d$.
@@ -893,7 +930,9 @@ separadamente, ambas envolvidas por conexões residuais e normalização:
 \end{align}
 
 \noindent
-em que $\mathrm{FFN}$ é composta por duas camadas lineares com ativação
+em que $\mathbf{X}'$ é a saída intermediária, $\mathbf{Y}$ a saída da camada,
+$\mathrm{LN}$ a normalização de camada (descrita a seguir) e $\mathrm{FFN}$ é
+composta por duas camadas lineares com ativação
 intermediária, a primeira expandindo a dimensão de $d$ para $d_{\mathrm{ff}}$
 e a segunda restaurando-a. As conexões residuais desempenham o mesmo papel
 discutido na \autoref{subsec:fund-residual}.
@@ -901,7 +940,7 @@ discutido na \autoref{subsec:fund-residual}.
 A normalização empregada é a normalização de camada \cite{ba2016layer},
 que padroniza cada vetor individualmente, ao longo de suas $d$ dimensões, em
 lugar de cada canal ao longo do lote como na
-\autoref{eq:batchnorm}. A escolha torna a operação independente do tamanho
+Equação~\eqref{eq:batchnorm}. A escolha torna a operação independente do tamanho
 do lote e do comprimento da sequência.
 
 \subsection{Custo computacional}
@@ -961,7 +1000,9 @@ variáveis $\mathbf{x}$ como
 \end{equation}
 
 \noindent
-em que $\sigma$ é a função logística (\autoref{eq:logistica}). Com as
+em que $\sigma$ é a função logística (Equação~\eqref{eq:logistica}), $\beta_0$ é o
+termo constante e $\boldsymbol{\beta}$ é o vetor de coeficientes, com um valor
+por variável. Com as
 variáveis padronizadas, $e^{\beta_j}$ é a razão de chances associada ao
 aumento de um desvio-padrão na variável $j$. Os coeficientes são obtidos
 minimizando a entropia cruzada acrescida de uma penalização: a penalização
@@ -1031,7 +1072,7 @@ gera os quatro desfechos da matriz de confusão, apresentada na
 			\bottomrule
 		\end{tabular}
 	}{
-		\Fonte{elaborado pelo autor (2026).}
+		\Fonte{Elaborado pelo autor (2026).}
 	}
 \end{table}
 
@@ -1068,7 +1109,7 @@ avaliada.
 			\bottomrule
 		\end{tabular}
 	}{
-		\Fonte{elaborado pelo autor (2026).}
+		\Fonte{Elaborado pelo autor (2026).}
 	}
 \end{table}
 
@@ -1403,7 +1444,7 @@ diferença é obtido pelos percentis da distribuição de $\Delta_b$. O modelo
 % %			\bottomrule
 % %		\end{tabular}
 % %	}{
-% %	\Fonte{elaborado pelo autor.}
+% %	\Fonte{Elaborado pelo autor.}
 % %}
 % %\end{table}
 

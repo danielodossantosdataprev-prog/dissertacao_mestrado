@@ -18,21 +18,21 @@ Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
 Reallocated global_strs (elt_size=200001) to 20 items from 10.
 Reallocated glb_str_end (elt_size=4) to 20 items from 10.
 +---------------------------------------------------------+
-| Estilo bibliográfico abntex2-alf.bst versão v-1.9.7           |
+| Estilo bibliográfico abntex2-alf.bst versão v<VERSION>           |
 | Em caso de dúvidas ou problemas com este estilo procure |
 | http://www.abntex.net.br/                               |
 +---------------------------------------------------------+
 You've used 60 entries,
             6714 wiz_defined-function locations,
-            1535 strings with 22392 characters,
-and the built_in function-call counts, 61494 in all, are:
-= -- 4394
+            1535 strings with 22395 characters,
+and the built_in function-call counts, 61536 in all, are:
+= -- 4406
 > -- 2620
 < -- 270
-+ -- 1234
++ -- 1237
 - -- 741
-* -- 4864
-:= -- 7577
+* -- 4867
+:= -- 7586
 add.period$ -- 189
 call.type$ -- 62
 change.case$ -- 847
@@ -41,19 +41,19 @@ cite$ -- 55
 duplicate$ -- 3179
 empty$ -- 3918
 format.name$ -- 4000
-if$ -- 14344
+if$ -- 14353
 int.to.chr$ -- 4
 int.to.str$ -- 3
 missing$ -- 1208
 newline$ -- 270
 num.names$ -- 275
-pop$ -- 1458
+pop$ -- 1461
 preamble$ -- 1
 purify$ -- 258
 quote$ -- 0
 skip$ -- 3680
 stack$ -- 1
-substring$ -- 2537
+substring$ -- 2540
 swap$ -- 1819
 text.length$ -- 119
 text.prefix$ -- 0
