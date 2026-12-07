@@ -1903,6 +1903,56 @@ grupo somado às seis variáveis clínicas. Valores ausentes foram imputados
 pela mediana do conjunto de treinamento de cada partição, e todas as
 variáveis foram padronizadas com as estatísticas do mesmo conjunto.
 
+\subsection{Grupos de exames e comparação do Holter tabulado com o extraído do sinal}
+\label{subsec:met-holter-comparacao}
+
+Os exames da \autoref{tab:dados-usados} foram avaliados por grupo: o
+ecocardiograma e a radiografia (nove variáveis), o laudo do \gls{ECG} de
+repouso (sete), o Pro-BNP (uma) e o Holter tabulado (dez). Cada grupo foi
+usado sozinho e somado às seis variáveis clínicas, e os quatro grupos de
+exames foram reunidos em um modelo, também sozinhos e somados às clínicas.
+
+Para saber se os marcadores que extraímos do sinal se aproximam do Holter
+tabulado pela equipe do estudo, as duas fontes foram comparadas com o
+mesmo número de medidas de cada lado, usando só as que têm equivalente nas
+duas. Duas das dez medidas tabuladas, o intervalo RR mínimo e a amplitude do
+RR, não existem entre os marcadores extraídos, e restam oito pares
+(\autoref{tab:met-pares-holter}). Para o protocolo B (segmentos de
+30~segundos), os oito pares foram usados; para o protocolo A (segmentos de
+5~minutos), que não calcula ectopia nem pausas, só quatro (SDNN, SDANN,
+RMSSD e pNN50). Em todos os casos, o marcador do sinal é a média entre os
+segmentos do paciente, na derivação mais limpa de cada segmento, exceto a
+aproximação do SDANN, que é o desvio-padrão da frequência cardíaca média
+entre os segmentos. O modelo (regressão logística L2 com $C = 1$, pesos de
+classe, imputação pela mediana e padronização ajustadas no treinamento), as
+partições e o \textit{bootstrap} são os mesmos das demais comparações.
+
+\begin{table}[h!]
+	\captionsetup{width=15cm}
+	\Caption{\label{tab:met-pares-holter} Pares de medidas: Holter tabulado e
+		marcador extraído do sinal}
+	\IBGEtab{}{
+		\small
+		\begin{tabular}{p{5.2cm}p{5.8cm}cc}
+			\toprule
+			Medida tabulada pelo estudo        & Marcador extraído do sinal                 & Protocolo B & Protocolo A \\
+			\midrule \midrule
+			\gls{SDNN}                         & \gls{SDNN}                                 & sim & sim \\
+			SDANN                              & Desvio-padrão da frequência cardíaca média entre os segmentos (aproximação) & sim & sim \\
+			\gls{RMSSD}                        & \gls{RMSSD}                                & sim & sim \\
+			pNN50                              & pNN50                                      & sim & sim \\
+			Extrassístoles ventriculares       & Número de extrassístoles                   & sim & não \\
+			Dupletes                           & Número de dupletes                         & sim & não \\
+			Extrassístoles supraventriculares  & Número de batimentos precoces              & sim & não \\
+			RR máximo                          & Maior pausa (aproximação)                  & sim & não \\
+			\bottomrule
+		\end{tabular}
+	}{
+		\Fonte{elaborado pelo autor (2026). Sem equivalente entre os marcadores
+			extraídos: intervalo RR mínimo e amplitude do RR.}
+	}
+\end{table}
+
 \subsection{Combinação com os marcadores do ECG}
 \label{subsec:met-clinicas-marcadores}
 

@@ -601,6 +601,86 @@ do biotipo do paciente, e não da atividade elétrica associada ao risco. Esses 
 variáveis clínicas, produziram os maiores valores deste trabalho, 0,684 e
 0,689.
 
+Para saber se mais marcadores ajudam, os oito marcadores com $p < 0{,}05$
+também foram usados como entrada. A \autoref{tab:res-a-conjuntos} mostra
+quais marcadores compõem cada conjunto de oito, quatro e dois, listados do
+menor valor de $p$ ao maior. Os dois marcadores finais, os principais entre
+os quatro, são a média da potência HF e o desvio-padrão da frequência
+cardíaca, que também resistem à correção de Benjamini-Hochberg
+(\autoref{tab:res-a-univariada}).
+
+\begin{table}[h!]
+	\captionsetup{width=12cm}
+	\Caption{\label{tab:res-a-conjuntos} Marcadores de cada conjunto reduzido
+		do protocolo A}
+	\IBGEtab{}{
+		\begin{tabular}{lccc}
+			\toprule
+			Marcador (do menor $p$ ao maior)        & 8            & 4            & 2            \\
+			\midrule \midrule
+			Potência HF, desvio-padrão              & $\checkmark$ &              &              \\
+			Frequência cardíaca, desvio-padrão      & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+			Potência HF, média                      & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+			Razão SD1/SD2, média                    & $\checkmark$ & $\checkmark$ &              \\
+			Razão LF/HF, média                      & $\checkmark$ &              &              \\
+			Entropia amostral, média                & $\checkmark$ & $\checkmark$ &              \\
+			Amplitude da derivação Y, média         & $\checkmark$ &              &              \\
+			Entropia amostral, desvio-padrão        & $\checkmark$ &              &              \\
+			\bottomrule
+		\end{tabular}
+	}{
+		\Fonte{elaborado pelo autor (2026). Oito: todos os marcadores com
+			$p < 0{,}05$ no teste de Mann-Whitney. Quatro: os escolhidos por
+			significância, interpretação fisiológica e baixa redundância
+			(\autoref{subsec:met-comparacoes-marcadores}). Dois: o desvio-padrão da
+			frequência cardíaca e a média da potência HF. Todas as escolhas usaram
+			o desfecho da coorte inteira.}
+	}
+\end{table}
+
+A \autoref{tab:res-a-poucos} reúne o desempenho desses conjuntos, sozinhos e
+somados às variáveis clínicas. Com poucos marcadores, sozinhos, a \gls{AUC}
+geral ficou entre 0,63 e 0,65, acima da dos 44 marcadores em regressão
+logística (0,59), mas ainda abaixo das seis variáveis clínicas (0,661).
+Somados às variáveis clínicas, os conjuntos reduzidos chegaram a 0,67--0,69.
+Os oito marcadores tiveram o mesmo desempenho nas regressões logísticas L2 e
+L1 (0,633) e 0,641 na floresta aleatória, que quase não detectou casos
+(sensibilidade de 0,109, com especificidade de 0,955). Como a escolha de todos
+esses conjuntos usou o desfecho da coorte inteira, os valores são otimistas,
+como discutido adiante.
+
+\begin{table}[h!]
+	\captionsetup{width=15cm}
+	\Caption{\label{tab:res-a-poucos} Poucos marcadores do protocolo A,
+		sozinhos e somados às variáveis clínicas}
+	\IBGEtab{}{
+		\small
+		\setlength{\tabcolsep}{3pt}
+		\begin{tabular}{llcccccc}
+			\toprule
+			Entrada & Modelo & Var. & \gls{AUC} geral [IC 95\,\%] & \gls{AUC} por partição & \gls{AUPRC} & Sens. & Espec. \\
+			\midrule \midrule
+			Clínicas (referência)     & Logística L2       & 6  & 0,661 [0,577--0,741] & 0,673 $\pm$ 0,114 & 0,233 & 0,564 & 0,699 \\
+			4 marcadores              & Logística L2       & 4  & 0,627 [0,541--0,710] & 0,631 $\pm$ 0,026 & 0,200 & 0,436 & 0,792 \\
+			2 marcadores              & Logística L2       & 2  & 0,647 [0,559--0,727] & 0,659 $\pm$ 0,062 & 0,230 & 0,527 & 0,758 \\
+			8 marcadores ($p<0{,}05$) & Logística L2       & 8  & 0,633 [0,550--0,717] & 0,639 $\pm$ 0,061 & 0,198 & 0,527 & 0,671 \\
+			8 marcadores ($p<0{,}05$) & Logística L1       & 8  & 0,633 [0,550--0,715] & 0,641 $\pm$ 0,058 & 0,202 & 0,527 & 0,686 \\
+			8 marcadores ($p<0{,}05$) & Floresta aleatória & 8  & 0,641 [0,561--0,720] & 0,646 $\pm$ 0,041 & 0,206 & 0,109 & 0,955 \\
+			Clínicas + 44 marcadores  & Logística L2       & 50 & 0,672 [0,597--0,745] & 0,679 $\pm$ 0,099 & 0,201 & 0,582 & 0,662 \\
+			Clínicas + 44 marcadores  & Logística L1       & 50 & 0,681 [0,604--0,756] & 0,690 $\pm$ 0,065 & 0,191 & 0,527 & 0,771 \\
+			Clínicas + 4 marcadores   & Logística L2       & 10 & 0,684 [0,601--0,762] & 0,696 $\pm$ 0,083 & 0,220 & 0,582 & 0,755 \\
+			Clínicas + 2 marcadores   & Logística L2       & 8  & 0,689 [0,607--0,769] & 0,700 $\pm$ 0,087 & 0,251 & 0,636 & 0,714 \\
+			\bottomrule
+		\end{tabular}
+	}{
+		\Fonte{elaborado pelo autor (2026). Logística com $C = 1$. \gls{AUC}
+			geral: calculada uma única vez sobre as predições dos 517 pacientes;
+			\gls{AUC} por partição: média e desvio-padrão das cinco partições.
+			Sensibilidade e especificidade no limiar de cada modelo. \gls{AUPRC}
+			do acaso: 0,106.}
+	}
+\end{table}
+
 \begin{table}[h!]
 	\captionsetup{width=15cm}
 	\Caption{\label{tab:res-a-selecao} Efeito da forma de seleção dos
@@ -912,14 +992,77 @@ alcançaram entre 0,537 e 0,576.
 As seis variáveis clínicas, em regressão logística, previram a \gls{MSC} com
 \gls{AUC} de 0,661 [0,577--0,741] (\autoref{tab:res-a-modelos}), valor
 superior ao de todas as redes do Cenário I e próximo ao dos dois marcadores
-pré-especificados do Cenário II. Entre os exames do estudo, o ecocardiograma
-foi o grupo mais informativo: sozinho, alcançou \gls{AUC} de 0,714 e, somado
-às variáveis clínicas, 0,720 (diferença de $+0{,}058$, $p = 0{,}072$). O
-Pro-BNP acrescentou $+0{,}047$ ($p = 0{,}054$), enquanto o laudo do
-\gls{ECG} de repouso ($+0{,}022$) e as medidas do Holter tabuladas pelo
-estudo ($+0{,}012$) pouco acrescentaram. As variáveis clínicas somadas a
-todos os exames alcançaram 0,733 [0,656--0,804], o maior valor deste
-trabalho, e os exames sem as variáveis clínicas, 0,738.
+pré-especificados do Cenário II. A \autoref{tab:res-grupos-exames} mostra os
+exames do estudo por grupo (\autoref{subsec:met-holter-comparacao}). O
+ecocardiograma e a radiografia foram o grupo mais informativo: sozinhos,
+alcançaram \gls{AUC} de 0,714 e, somados às variáveis clínicas, 0,720
+(diferença de $+0{,}058$, $p = 0{,}072$). O Pro-BNP acrescentou $+0{,}047$
+($p = 0{,}054$), enquanto o laudo do \gls{ECG} de repouso ($+0{,}022$) e as
+medidas do Holter tabuladas pelo estudo ($+0{,}012$) pouco acrescentaram. Os
+quatro grupos de exames juntos alcançaram 0,738 e, somados às variáveis
+clínicas, 0,733 [0,656--0,804], o maior valor deste trabalho.
+
+\begin{table}[h!]
+	\captionsetup{width=15cm}
+	\Caption{\label{tab:res-grupos-exames} Cenário III: resultados por grupo
+		de dados}
+	\IBGEtab{}{
+		\small
+		\begin{tabular}{lcc}
+			\toprule
+			Grupo & Sozinho (\gls{AUC} geral) & + 6 clínicas (\gls{AUC} geral) \\
+			\midrule \midrule
+			Seis variáveis clínicas                              & 0,661 [0,577--0,741] & ---                  \\
+			Ecocardiograma e radiografia                         & 0,714 [0,641--0,774] & 0,720 [0,640--0,789] \\
+			Laudo do \gls{ECG} de repouso                        & 0,627 [0,550--0,710] & 0,684 [0,611--0,762] \\
+			Pro-BNP                                              & 0,682 [0,605--0,753] & 0,708 [0,629--0,782] \\
+			Os quatro grupos de exames juntos$^{a}$              & 0,738                & 0,733 [0,656--0,804] \\
+			Holter tabulado pelo estudo (10 medidas)             & 0,633 [0,555--0,713] & 0,673 [0,596--0,752] \\
+			\bottomrule
+		\end{tabular}
+	}{
+		\Fonte{elaborado pelo autor (2026). \gls{AUC} geral [IC 95\,\%],
+			regressão logística L2. $^{a}$Ecocardiograma e radiografia, \gls{ECG}
+			de repouso, Pro-BNP e Holter tabulado.}
+	}
+\end{table}
+
+A \autoref{tab:res-holter-comparacao} compara o Holter tabulado com os
+marcadores extraídos do sinal, com o mesmo número de medidas de cada lado
+(\autoref{tab:met-pares-holter}). Com oito medidas, o Holter extraído do
+sinal pelo protocolo B alcançou 0,624, no nível do tabulado (0,629); somado
+às variáveis clínicas, 0,665 contra 0,672. Com quatro medidas, o extraído
+pelo protocolo A (0,616) ficou acima do tabulado (0,504), e somado às
+clínicas, 0,677 contra 0,631. Em todas as comparações os intervalos de
+confiança se sobrepõem. Os marcadores extraídos do sinal, portanto,
+chegam a um desempenho semelhante ao das medidas tabuladas equivalentes, sem
+depender da tabela do estudo.
+
+\begin{table}[h!]
+	\captionsetup{width=15cm}
+	\Caption{\label{tab:res-holter-comparacao} Holter tabulado e Holter
+		extraído do sinal, com o mesmo número de medidas}
+	\IBGEtab{}{
+		\small
+		\begin{tabular}{lcc}
+			\toprule
+			Fonte (número de medidas) & Sozinho (\gls{AUC} geral) & + 6 clínicas (\gls{AUC} geral) \\
+			\midrule \midrule
+			Holter tabulado (10 medidas)                       & 0,633 [0,555--0,713] & 0,673 [0,596--0,752] \\
+			\midrule
+			Holter tabulado (8 medidas)                        & 0,629 [0,547--0,708] & 0,672 [0,596--0,753] \\
+			Holter extraído do \gls{ECG}, protocolo B (8)      & 0,624 [0,538--0,707] & 0,665 [0,581--0,745] \\
+			\midrule
+			Holter tabulado (4 medidas)                        & 0,504 [0,418--0,592] & 0,631 [0,556--0,712] \\
+			Holter extraído do \gls{ECG}, protocolo A (4)      & 0,616 [0,530--0,704] & 0,677 [0,595--0,755] \\
+			\bottomrule
+		\end{tabular}
+	}{
+		\Fonte{elaborado pelo autor (2026). \gls{AUC} geral [IC 95\,\%],
+			regressão logística L2. Em cada bloco, as medidas tabuladas são só as que
+			têm equivalente no sinal (\autoref{tab:met-pares-holter}).}
+	}
+\end{table}
 
 \subsection{Combinação com os marcadores do ECG}
 \label{subsec:res-clinicas-marcadores}
@@ -998,15 +1141,20 @@ tiveram desempenho inferior ao que obtiveram sozinhas.
 			Cenário & Modelo                                         & \gls{AUC} [IC 95\,\%] \\
 			\midrule \midrule
 			I       & ResNet-18 mínima, janelas de 5,12~s             & 0,562 [0,475--0,642]  \\
+			I       & CNN configurada pelo Optuna, 1~min              & 0,556 [0,467--0,644]  \\
+			I       & CNN mínima, 10~s                                & 0,554 [0,471--0,633]  \\
 			II      & Dois marcadores pré-especificados (30~s)        & 0,647 [0,563--0,726]  \\
 			II      & 44 marcadores, PCA (4) + logística (5~min)      & 0,624 [0,535--0,708]  \\
+			II      & PCA (4) + logística, protocolo B (30~s)         & 0,619 [0,537--0,700]  \\
 			III     & Seis variáveis clínicas                         & 0,661 [0,577--0,741]  \\
 			III     & Clínicas + marcadores (L1)                      & 0,681 [0,604--0,756]  \\
 			III     & ResNet-18 + clínicas concatenadas (taxa reduzida)        & 0,579 [0,492--0,669]  \\
-			III     & Clínicas + todos os exames                      & 0,733 [0,656--0,804]  \\
+			III     & Clínicas + 4 grupos de exames                   & 0,733 [0,656--0,804]  \\
+			III     & 4 grupos de exames juntos$^{a}$                 & 0,738                 \\
+			III     & Clínicas + ecocardiograma e radiografia         & 0,720 [0,640--0,789]  \\
 			\bottomrule
 		\end{tabular}
 	}{
-		\Fonte{elaborado pelo autor (2026).}
+		\Fonte{elaborado pelo autor (2026). $^{a}$Ecocardiograma e radiografia, \gls{ECG} de repouso, Pro-BNP e Holter tabulado.}
 	}
 \end{table}
