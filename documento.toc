@@ -14,7 +14,7 @@
 \contentsline {section}{\numberline {1.4}Desafios e lacunas}{23}{section.1.4}%
 \contentsline {section}{\numberline {1.5}Objetivos}{24}{section.1.5}%
 \contentsline {subsection}{\numberline {1.5.1}Objetivo geral}{24}{subsection.1.5.1}%
-\contentsline {subsection}{\numberline {1.5.2}Objetivos específicos}{25}{subsection.1.5.2}%
+\contentsline {subsection}{\numberline {1.5.2}Objetivos específicos}{24}{subsection.1.5.2}%
 \contentsline {section}{\numberline {1.6}Organização do trabalho}{25}{section.1.6}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
 \contentsline {chapter}{\chapternumberline {2}\MakeTextUppercase []{Trabalhos Relacionados}}{26}{chapter.2}%
@@ -78,13 +78,13 @@
 \contentsline {subsection}{\numberline {4.1.3}Dados disponíveis e dados usados}{58}{subsection.4.1.3}%
 \contentsline {subsection}{\numberline {4.1.4}Variáveis clínicas e exames}{59}{subsection.4.1.4}%
 \contentsline {section}{\numberline {4.2}Pré-processamento do sinal}{60}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}Extração de janelas}{60}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.2.2}Filtragem}{61}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.1}Extração de janelas}{61}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Filtragem}{62}{subsection.4.2.2}%
 \contentsline {subsection}{\numberline {4.2.3}Normalização}{62}{subsection.4.2.3}%
-\contentsline {section}{\numberline {4.3}Cenário I: aprendizado profundo sobre o sinal bruto}{62}{section.4.3}%
+\contentsline {section}{\numberline {4.3}Cenário I: aprendizado profundo sobre o sinal bruto}{63}{section.4.3}%
 \contentsline {subsection}{\numberline {4.3.1}Arquiteturas avaliadas}{63}{subsection.4.3.1}%
 \contentsline {subsection}{\numberline {4.3.2}Arquitetura da rede convolucional}{64}{subsection.4.3.2}%
-\contentsline {subsubsection}{\numberline {4.3.2.1}Variantes de capacidade}{64}{subsubsection.4.3.2.1}%
+\contentsline {subsubsection}{\numberline {4.3.2.1}Variantes de capacidade}{65}{subsubsection.4.3.2.1}%
 \contentsline {subsubsection}{\numberline {4.3.2.2}Largura do núcleo}{66}{subsubsection.4.3.2.2}%
 \contentsline {subsubsection}{\numberline {4.3.2.3}Agrupamento combinado}{66}{subsubsection.4.3.2.3}%
 \contentsline {subsubsection}{\numberline {4.3.2.4}Ausência de conexões residuais}{66}{subsubsection.4.3.2.4}%
@@ -92,7 +92,7 @@
 \contentsline {subsection}{\numberline {4.3.3}Arquitetura das redes residuais}{67}{subsection.4.3.3}%
 \contentsline {subsubsection}{\numberline {4.3.3.1}Configurações avaliadas}{68}{subsubsection.4.3.3.1}%
 \contentsline {subsubsection}{\numberline {4.3.3.2}Dimensões e campo receptivo}{69}{subsubsection.4.3.3.2}%
-\contentsline {subsubsection}{\numberline {4.3.3.3}Distribuição dos parâmetros}{69}{subsubsection.4.3.3.3}%
+\contentsline {subsubsection}{\numberline {4.3.3.3}Distribuição dos parâmetros}{70}{subsubsection.4.3.3.3}%
 \contentsline {subsection}{\numberline {4.3.4}Regime de dados das redes residuais}{70}{subsection.4.3.4}%
 \contentsline {subsection}{\numberline {4.3.5}Arquitetura da rede residual com atenção}{70}{subsection.4.3.5}%
 \contentsline {subsubsection}{\numberline {4.3.5.1}Ausência de codificação posicional}{71}{subsubsection.4.3.5.1}%

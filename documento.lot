@@ -3,44 +3,42 @@
 \contentsline {table}{\numberline {2}{\ignorespaces Matriz de confusão de um classificador binário}}{50}{table.caption.15}%
 \contentsline {table}{\numberline {3}{\ignorespaces Métricas derivadas da matriz de confusão}}{50}{table.caption.16}%
 \contentsline {table}{\numberline {4}{\ignorespaces Fluxo de seleção da base MUSIC e disponibilidade dos registros de Holter.}}{57}{table.caption.18}%
-\contentsline {table}{\numberline {5}{\ignorespaces Dados que a base MUSIC fornece de cada paciente}}{58}{table.caption.19}%
-\contentsline {table}{\numberline {6}{\ignorespaces Dados usados neste trabalho, por pasta}}{59}{table.caption.20}%
-\contentsline {table}{\numberline {7}{\ignorespaces Dados de entrada e modelos de cada cenário}}{59}{table.caption.21}%
-\contentsline {table}{\numberline {8}{\ignorespaces Arquiteturas de redes neurais avaliadas sobre o sinal de Holter}}{63}{table.caption.23}%
-\contentsline {table}{\numberline {9}{\ignorespaces Canais e comprimento das representações intermediárias das variantes da rede convolucional}}{65}{table.caption.25}%
-\contentsline {table}{\numberline {10}{\ignorespaces Distribuição dos parâmetros das variantes da rede convolucional}}{67}{table.caption.26}%
-\contentsline {table}{\numberline {11}{\ignorespaces Configurações das redes residuais avaliadas}}{68}{table.caption.28}%
-\contentsline {table}{\numberline {12}{\ignorespaces Dimensões e campo receptivo das redes residuais para janela de 24\,000 amostras}}{69}{table.caption.29}%
-\contentsline {table}{\numberline {13}{\ignorespaces Configuração da camada de atenção}}{70}{table.caption.30}%
-\contentsline {table}{\numberline {14}{\ignorespaces Distribuição dos parâmetros da ResNet-18 reduzida com camada de atenção}}{71}{table.caption.31}%
-\contentsline {table}{\numberline {15}{\ignorespaces Parâmetros de representação do sinal}}{73}{table.caption.32}%
-\contentsline {table}{\numberline {16}{\ignorespaces Hiperparâmetros de treinamento}}{74}{table.caption.33}%
-\contentsline {table}{\numberline {17}{\ignorespaces Combinações avaliadas da rede convolucional}}{75}{table.caption.34}%
-\contentsline {table}{\numberline {18}{\ignorespaces Protocolos de extração dos marcadores}}{79}{table.caption.36}%
-\contentsline {table}{\numberline {19}{\ignorespaces Marcadores eletrocardiográficos extraídos: definição e significado}}{81}{table.caption.37}%
-\contentsline {table}{\numberline {20}{\ignorespaces Efeito do cálculo sobre intervalos NN nos marcadores de variabilidade (328\,807 segmentos)}}{84}{table.caption.38}%
-\contentsline {table}{\numberline {21}{\ignorespaces Pares de medidas: Holter tabulado e marcador extraído do sinal}}{89}{table.caption.39}%
-\contentsline {table}{\numberline {22}{\ignorespaces Divisão dos pacientes em cada rodada da validação cruzada}}{92}{table.caption.40}%
-\contentsline {table}{\numberline {23}{\ignorespaces Ambiente computacional}}{94}{table.caption.41}%
-\contentsline {table}{\numberline {24}{\ignorespaces Desempenho das redes convolucionais segundo a capacidade e a duração da janela}}{96}{table.caption.42}%
-\contentsline {table}{\numberline {25}{\ignorespaces Desempenho da ResNet-18 em três larguras}}{96}{table.caption.43}%
-\contentsline {table}{\numberline {26}{\ignorespaces Desempenho das redes residuais segundo a profundidade}}{97}{table.caption.44}%
-\contentsline {table}{\numberline {27}{\ignorespaces Desempenho das redes configuradas por busca de hiperparâmetros}}{98}{table.caption.45}%
-\contentsline {table}{\numberline {28}{\ignorespaces Métricas dependentes de limiar das redes neurais, calculadas sobre as predições do conjunto de teste dos 517 pacientes}}{100}{table.caption.46}%
-\contentsline {table}{\numberline {29}{\ignorespaces Limiar de decisão e matriz de confusão agregada das redes neurais sobre os 517 pacientes}}{101}{table.caption.47}%
-\contentsline {table}{\numberline {30}{\ignorespaces Marcadores do protocolo A com $p < 0{,}05$ na comparação entre casos e controles}}{104}{table.caption.49}%
-\contentsline {table}{\numberline {31}{\ignorespaces Desempenho dos modelos sobre os marcadores do protocolo A}}{105}{table.caption.50}%
-\contentsline {table}{\numberline {32}{\ignorespaces Marcadores de cada conjunto reduzido do protocolo A}}{106}{table.caption.51}%
-\contentsline {table}{\numberline {33}{\ignorespaces Poucos marcadores do protocolo A, sozinhos e somados às variáveis clínicas}}{106}{table.caption.52}%
-\contentsline {table}{\numberline {34}{\ignorespaces Efeito da forma de seleção dos marcadores no protocolo A}}{107}{table.caption.53}%
-\contentsline {table}{\numberline {35}{\ignorespaces Número de marcadores, entre 24, com diferença significativa entre casos e controles segundo a unidade de análise}}{108}{table.caption.54}%
-\contentsline {table}{\numberline {36}{\ignorespaces Modelos treinados sobre cada segmento de 30 segundos e avaliados por paciente}}{109}{table.caption.55}%
-\contentsline {table}{\numberline {37}{\ignorespaces Modelos sobre os resumos por paciente dos segmentos de 30 segundos (extração corrigida)}}{110}{table.caption.56}%
-\contentsline {table}{\numberline {38}{\ignorespaces Síntese dos resultados com marcadores eletrocardiográficos}}{111}{table.caption.57}%
-\contentsline {table}{\numberline {39}{\ignorespaces Cenário III: resultados por grupo de dados}}{112}{table.caption.58}%
-\contentsline {table}{\numberline {40}{\ignorespaces Holter tabulado e Holter extraído do sinal, com o mesmo número de medidas}}{113}{table.caption.59}%
-\contentsline {table}{\numberline {41}{\ignorespaces Desempenho da rede com concatenação segundo a estratégia de treinamento do extrator de sinal}}{113}{table.caption.60}%
-\contentsline {table}{\numberline {42}{\ignorespaces Melhor resultado de cada cenário na predição de \gls {MSC}}}{114}{table.caption.61}%
-\contentsline {table}{\numberline {43}{\ignorespaces Os três melhores resultados de cada cenário}}{115}{table.caption.62}%
-\contentsline {table}{\numberline {44}{\ignorespaces Replicação nas condições de \citeonline {swee2026multimodal}: 746 pacientes, derivação Y, segmentos de 30 segundos contíguos}}{118}{table.caption.64}%
-\contentsline {table}{\numberline {45}{\ignorespaces Variáveis clínicas e exames usados, por grupo}}{126}{table.caption.68}%
+\contentsline {table}{\numberline {5}{\ignorespaces Dados de entrada e modelos de cada cenário}}{59}{table.caption.21}%
+\contentsline {table}{\numberline {6}{\ignorespaces Arquiteturas de redes neurais avaliadas sobre o sinal de Holter}}{64}{table.caption.23}%
+\contentsline {table}{\numberline {7}{\ignorespaces Canais e comprimento das representações intermediárias das variantes da rede convolucional}}{65}{table.caption.25}%
+\contentsline {table}{\numberline {8}{\ignorespaces Distribuição dos parâmetros das variantes da rede convolucional}}{67}{table.caption.26}%
+\contentsline {table}{\numberline {9}{\ignorespaces Configurações das redes residuais avaliadas}}{68}{table.caption.28}%
+\contentsline {table}{\numberline {10}{\ignorespaces Dimensões e campo receptivo das redes residuais para janela de 24\,000 amostras}}{69}{table.caption.29}%
+\contentsline {table}{\numberline {11}{\ignorespaces Configuração da camada de atenção}}{71}{table.caption.30}%
+\contentsline {table}{\numberline {12}{\ignorespaces Distribuição dos parâmetros da ResNet-18 reduzida com camada de atenção}}{71}{table.caption.31}%
+\contentsline {table}{\numberline {13}{\ignorespaces Parâmetros de representação do sinal}}{73}{table.caption.32}%
+\contentsline {table}{\numberline {14}{\ignorespaces Hiperparâmetros de treinamento}}{74}{table.caption.33}%
+\contentsline {table}{\numberline {15}{\ignorespaces Combinações avaliadas da rede convolucional}}{75}{table.caption.34}%
+\contentsline {table}{\numberline {16}{\ignorespaces Protocolos de extração dos marcadores}}{79}{table.caption.36}%
+\contentsline {table}{\numberline {17}{\ignorespaces Marcadores eletrocardiográficos extraídos: definição e significado}}{81}{table.caption.37}%
+\contentsline {table}{\numberline {18}{\ignorespaces Efeito do cálculo sobre intervalos NN nos marcadores de variabilidade (328\,807 segmentos)}}{84}{table.caption.38}%
+\contentsline {table}{\numberline {19}{\ignorespaces Pares de medidas: Holter tabulado e marcador extraído do sinal}}{89}{table.caption.39}%
+\contentsline {table}{\numberline {20}{\ignorespaces Divisão dos pacientes em cada rodada da validação cruzada}}{92}{table.caption.40}%
+\contentsline {table}{\numberline {21}{\ignorespaces Ambiente computacional}}{94}{table.caption.41}%
+\contentsline {table}{\numberline {22}{\ignorespaces Desempenho das redes convolucionais segundo a capacidade e a duração da janela}}{96}{table.caption.42}%
+\contentsline {table}{\numberline {23}{\ignorespaces Desempenho da ResNet-18 em três larguras}}{96}{table.caption.43}%
+\contentsline {table}{\numberline {24}{\ignorespaces Desempenho das redes residuais segundo a profundidade}}{97}{table.caption.44}%
+\contentsline {table}{\numberline {25}{\ignorespaces Desempenho das redes configuradas por busca de hiperparâmetros}}{98}{table.caption.45}%
+\contentsline {table}{\numberline {26}{\ignorespaces Métricas dependentes de limiar das redes neurais, calculadas sobre as predições do conjunto de teste dos 517 pacientes}}{100}{table.caption.46}%
+\contentsline {table}{\numberline {27}{\ignorespaces Limiar de decisão e matriz de confusão agregada das redes neurais sobre os 517 pacientes}}{101}{table.caption.47}%
+\contentsline {table}{\numberline {28}{\ignorespaces Marcadores do protocolo A com $p < 0{,}05$ na comparação entre casos e controles}}{104}{table.caption.49}%
+\contentsline {table}{\numberline {29}{\ignorespaces Desempenho dos modelos sobre os marcadores do protocolo A}}{105}{table.caption.50}%
+\contentsline {table}{\numberline {30}{\ignorespaces Marcadores de cada conjunto reduzido do protocolo A}}{106}{table.caption.51}%
+\contentsline {table}{\numberline {31}{\ignorespaces Poucos marcadores do protocolo A, sozinhos e somados às variáveis clínicas}}{106}{table.caption.52}%
+\contentsline {table}{\numberline {32}{\ignorespaces Efeito da forma de seleção dos marcadores no protocolo A}}{107}{table.caption.53}%
+\contentsline {table}{\numberline {33}{\ignorespaces Número de marcadores, entre 24, com diferença significativa entre casos e controles segundo a unidade de análise}}{108}{table.caption.54}%
+\contentsline {table}{\numberline {34}{\ignorespaces Modelos treinados sobre cada segmento de 30 segundos e avaliados por paciente}}{109}{table.caption.55}%
+\contentsline {table}{\numberline {35}{\ignorespaces Modelos sobre os resumos por paciente dos segmentos de 30 segundos (extração corrigida)}}{110}{table.caption.56}%
+\contentsline {table}{\numberline {36}{\ignorespaces Síntese dos resultados com marcadores eletrocardiográficos}}{111}{table.caption.57}%
+\contentsline {table}{\numberline {37}{\ignorespaces Cenário III: resultados por grupo de dados}}{112}{table.caption.58}%
+\contentsline {table}{\numberline {38}{\ignorespaces Holter tabulado e Holter extraído do sinal, com o mesmo número de medidas}}{113}{table.caption.59}%
+\contentsline {table}{\numberline {39}{\ignorespaces Desempenho da rede com concatenação segundo a estratégia de treinamento do extrator de sinal}}{113}{table.caption.60}%
+\contentsline {table}{\numberline {40}{\ignorespaces Melhor resultado de cada cenário na predição de \gls {MSC}}}{114}{table.caption.61}%
+\contentsline {table}{\numberline {41}{\ignorespaces Os três melhores resultados de cada cenário}}{115}{table.caption.62}%
+\contentsline {table}{\numberline {42}{\ignorespaces Replicação nas condições de \citeonline {swee2026multimodal}: 746 pacientes, derivação Y, segmentos de 30 segundos contíguos}}{118}{table.caption.64}%
+\contentsline {table}{\numberline {43}{\ignorespaces Variáveis clínicas e exames usados, por grupo}}{126}{table.caption.68}%

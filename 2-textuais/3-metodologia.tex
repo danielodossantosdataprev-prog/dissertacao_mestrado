@@ -171,73 +171,135 @@ positivo ou negativo, possa ser interpretado.
 \subsection{Dados disponíveis e dados usados}
 \label{subsec:met-dados}
 
-Além do sinal do Holter, a base MUSIC traz uma tabela com 105 colunas por
-paciente, organizadas em grupos pela própria base. A \autoref{tab:dados-base}
-resume o que existe em cada grupo. Nem tudo foi usado: dentro de cada grupo,
-somente as variáveis necessárias aos três cenários foram mantidas
-(\autoref{tab:dados-usados}). As seis variáveis clínicas são uma seleção
-feita neste trabalho, e as demais colunas de cada grupo foram deixadas de
-fora. O Holter tabulado, isto é, as medidas calculadas pela equipe do
-estudo, serve de referência para comparar com os marcadores extraídos do
-sinal. Das 17 medidas dessa tabela, foram usadas 10.
+Além do sinal do Holter, a base MUSIC traz, para cada paciente, uma tabela
+com 105 colunas organizadas em grupos pela própria base. A
+\autoref{fig:dados-base} mostra o que existe em cada grupo: os dois blocos
+azuis são sinais (dois registros por paciente), e os demais são colunas da
+tabela do estudo. Nem tudo foi usado neste trabalho.
 
-\begin{table}[h!]
+\begin{figure}[h!]
 	\captionsetup{width=15cm}
-	\Caption{\label{tab:dados-base} Dados que a base MUSIC fornece de cada
+	\Caption{\label{fig:dados-base} Dados que a base \gls{MUSIC} fornece de cada
 		paciente}
-	\IBGEtab{}{
-		\small
-		\setlength{\tabcolsep}{4pt}
-		\begin{tabular}{p{4.3cm}cp{8.2cm}}
-			\toprule
-			Grupo                          & Variáveis & Exemplos \\
-			\midrule \midrule
-			Sinal do Holter de 24~h        & ---       & Derivações X, Y e Z a 200\,Hz (936 pacientes) \\
-			\gls{ECG} de alta resolução    & ---       & Registro separado do Holter (687 pacientes) \\
-			Demográficos e clínicos        & 6         & Idade, gênero, peso, altura, IMC e classe \gls{NYHA} \\
-			Exames de imagem               & 12        & \gls{FEVE}, átrio esquerdo, diâmetros do ventrículo esquerdo, valva mitral \\
-			\gls{ECG} de repouso           & 11        & Intervalos PR, QRS, QT e QTc, ondas Q, hipertrofia, distúrbio de condução \\
-			Exames laboratoriais           & 20        & Pro-BNP, creatinina, sódio, hemoglobina, glicose \\
-			Eventos cardiovasculares       & 6         & \gls{MSC} e insuficiência cardíaca em quatro anos, \gls{TVNS}, taquiarritmia supraventricular \\
-			Sinais vitais e diagnóstico    & 3         & Pressão sistólica e diastólica, etiologia da insuficiência cardíaca \\
-			Comorbidades e histórico       & 8         & Diabetes, hipertensão, infarto prévio, síncope \\
-			Hábitos                        & 4         & Cigarros por dia, tempo sem fumar, álcool \\
-			Medicamentos                   & 13        & Betabloqueador, amiodarona, diuréticos, estatina \\
-			Holter tabulado                & 17        & Intervalos RR mínimo e máximo, \gls{SDNN}, \gls{RMSSD}, pNN50, maior pausa \\
-			Identificação e seguimento     & 5         & Seguimento, saída do estudo, causa de óbito \\
-			\bottomrule
-		\end{tabular}
+	\UFCfig{}{
+		\providecolor{boxcolor}{HTML}{B9DCFF}
+		\providecolor{azulesc}{HTML}{23373B}
+		\providecolor{cinza}{HTML}{8A8A8A}
+		\resizebox{\linewidth}{!}{%
+		\fontfamily{phv}\selectfont
+		\begin{tikzpicture}[
+				caixa/.style={rectangle, rounded corners=2pt, draw, minimum width=4.6cm, text width=4.4cm, minimum height=1.5cm, align=center, inner sep=2pt, font=\scriptsize},
+				sinal/.style={fill=boxcolor, draw=azulesc},
+				clin/.style={fill=white, draw=azulesc},
+				ctl/.style={fill=white, draw=cinza, text=cinza}]
+			\node[caixa, sinal] at (0.00,0.00) {\textbf{Sinal do Holter 24 h}\\ {\color{azulesc}\textbf{936 pacientes}}\\ {\fontsize{6.5}{7.5}\selectfont derivações X, Y e Z, 200 Hz}};
+			\node[caixa, sinal] at (4.75,0.00) {\textbf{ECG de alta resolução}\\ {\color{azulesc}\textbf{687 pacientes}}\\ {\fontsize{6.5}{7.5}\selectfont registro separado do Holter}};
+			\node[caixa, clin] at (9.50,0.00) {\textbf{Demográficos e clínicos}\\ {\color{azulesc}\textbf{6 variáveis}}\\ {\fontsize{6.5}{7.5}\selectfont idade, gênero, peso, altura, IMC, classe NYHA}};
+			\node[caixa, clin] at (0.00,-1.65) {\textbf{Exames de imagem}\\ {\color{azulesc}\textbf{12 variáveis}}\\ {\fontsize{6.5}{7.5}\selectfont FEVE, átrio, diâmetros do ventrículo, mitral}};
+			\node[caixa, clin] at (4.75,-1.65) {\textbf{ECG de repouso}\\ {\color{azulesc}\textbf{11 variáveis}}\\ {\fontsize{6.5}{7.5}\selectfont PR, QRS, QT, QTc, ondas Q, hipertrofia, condução}};
+			\node[caixa, clin] at (9.50,-1.65) {\textbf{Exames laboratoriais}\\ {\color{azulesc}\textbf{20 variáveis}}\\ {\fontsize{6.5}{7.5}\selectfont Pro-BNP, creatinina, sódio, hemoglobina, glicose}};
+			\node[caixa, clin] at (0.00,-3.30) {\textbf{Eventos cardiovasculares}\\ {\color{azulesc}\textbf{6 variáveis}}\\ {\fontsize{6.5}{7.5}\selectfont MSC e IC em 4 anos, TVNS, taquiarritmia SV}};
+			\node[caixa, clin] at (4.75,-3.30) {\textbf{Sinais vitais e diagnóstico}\\ {\color{azulesc}\textbf{3 variáveis}}\\ {\fontsize{6.5}{7.5}\selectfont pressão sistólica e diastólica, etiologia da IC}};
+			\node[caixa, clin] at (9.50,-3.30) {\textbf{Comorbidades e histórico}\\ {\color{azulesc}\textbf{8 variáveis}}\\ {\fontsize{6.5}{7.5}\selectfont diabetes, hipertensão, infarto prévio, síncope}};
+			\node[caixa, clin] at (0.00,-4.95) {\textbf{Hábitos}\\ {\color{azulesc}\textbf{4 variáveis}}\\ {\fontsize{6.5}{7.5}\selectfont cigarros por dia, tempo sem fumar, álcool}};
+			\node[caixa, clin] at (4.75,-4.95) {\textbf{Medicamentos}\\ {\color{azulesc}\textbf{13 variáveis}}\\ {\fontsize{6.5}{7.5}\selectfont betabloqueador, amiodarona, diuréticos, estatina}};
+			\node[caixa, clin] at (9.50,-4.95) {\textbf{Holter tabulado}\\ {\color{azulesc}\textbf{17 variáveis}}\\ {\fontsize{6.5}{7.5}\selectfont RR mín. e máx., SDNN, RMSSD, pNN50, pausa}};
+			\node[caixa, ctl] at (0.00,-6.60) {\textbf{Identificação e seguimento}\\ \textbf{5 colunas}\\ {\fontsize{6.5}{7.5}\selectfont seguimento, saída do estudo, causa de óbito}};
+		\end{tikzpicture}}
 	}{
-		\Fonte{Elaborado pelo autor (2026), a partir da tabela do estudo
-			(105 colunas, agrupadas conforme a própria base). Os dois primeiros
-			grupos são sinais (dois registros por paciente); os demais são
-			colunas da tabela.}
+		\Fonte{Elaborado pelo autor (2026), a partir da tabela do estudo (105
+			colunas, agrupadas conforme a própria base). Azul: sinais; contorno
+			escuro: colunas da tabela; cinza: identificação.}
 	}
-\end{table}
+\end{figure}
 
-\begin{table}[h!]
+Dentro de cada grupo, somente as variáveis necessárias aos três cenários
+foram mantidas. A \autoref{fig:dados-usados} mostra, por pasta, as 33
+variáveis usadas (a lista com tipo e unidade está no
+\autoref{ap:variaveis}). As seis variáveis clínicas são uma seleção feita
+neste trabalho, e as demais colunas de cada grupo foram deixadas de fora. O
+Holter tabulado, isto é, as medidas calculadas pela equipe do estudo, serve
+de referência para comparar com os marcadores extraídos do sinal; das 17
+medidas dessa tabela, foram usadas 10.
+
+\providecolor{azulesc}{HTML}{23373B}
+\newcommand{\pastafolder}[3]{%
+	\fill[azulesc] (#1,#2-0.1) rectangle ++(0.14,0.06);
+	\fill[azulesc] (#1,#2-0.2) rectangle ++(0.28,0.16);
+	\node[anchor=west, font=\scriptsize\bfseries, text=azulesc, inner sep=2pt] at (#1+0.3,#2-0.1) {#3};}
+
+\begin{figure}[h!]
 	\captionsetup{width=15cm}
-	\Caption{\label{tab:dados-usados} Dados usados neste trabalho, por pasta}
-	\IBGEtab{}{
-		\small
-		\setlength{\tabcolsep}{4pt}
-		\begin{tabular}{p{4.6cm}cp{7.9cm}}
-			\toprule
-			Pasta                               & Variáveis & Variáveis usadas \\
-			\midrule \midrule
-			Sinal do Holter de 24~h             & ---       & Derivações X, Y e Z, 200\,Hz, 24 horas \\
-			Holter tabulado                     & 10        & RR mínimo, RR máximo, amplitude do RR, extrassístoles ventriculares, dupletes, extrassístoles supraventriculares, \gls{SDNN}, SDANN, \gls{RMSSD} e pNN50 \\
-			Ecocardiograma e radiografia        & 9         & \gls{FEVE}, átrio esquerdo, diâmetros diastólico e sistólico do ventrículo esquerdo, espessuras do septo e da parede posterior, diâmetro diastólico e contratilidade do ventrículo direito, índice cardiotorácico \\
-			Laboratório                         & 1         & Pro-BNP \\
-			Variáveis clínicas                  & 6         & Idade, gênero, classe \gls{NYHA}, ondas Q (necrose), \gls{TVNS}, taquiarritmia supraventricular paroxística \\
-			\gls{ECG} de repouso                & 7         & Intervalo PR, duração do QRS, QRS acima de 120\,ms, intervalo QT, QT corrigido, hipertrofia do ventrículo esquerdo, distúrbio de condução \\
-			\bottomrule
-		\end{tabular}
+	\Caption{\label{fig:dados-usados} Dados usados neste trabalho, por pasta}
+	\UFCfig{}{
+		\providecolor{azulesc}{HTML}{23373B}
+		\resizebox{\linewidth}{!}{%
+		\fontfamily{phv}\selectfont
+		\begin{tikzpicture}[x=1cm,y=1cm]
+			\fill[black!8, rounded corners=2pt] (-0.22,0.12) rectangle (4.35,-0.76);
+			\fill[black!8, rounded corners=2pt] (-0.22,-0.86) rectangle (4.35,-4.14);
+			\fill[black!8, rounded corners=2pt] (4.48,0.12) rectangle (9.95,-2.86);
+			\fill[black!8, rounded corners=2pt] (4.48,-2.96) rectangle (9.95,-3.54);
+			\fill[black!8, rounded corners=2pt] (10.28,0.12) rectangle (14.85,-1.96);
+			\fill[black!8, rounded corners=2pt] (10.28,-2.06) rectangle (14.85,-4.44);
+			\pastafolder{0.00}{0.00}{Sinal do Holter 24 h}
+			\draw[azulesc, line width=0.5pt] (0.14,-0.20) -- (0.14,-0.64);
+			\draw[azulesc, line width=0.5pt] (0.14,-0.34) -- (0.38,-0.34) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {Derivações X, Y e Z};
+			\draw[azulesc, line width=0.5pt] (0.14,-0.64) -- (0.38,-0.64) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {200 Hz, 24 horas};
+			\pastafolder{0.00}{-0.98}{Holter tabulado (10)}
+			\draw[azulesc, line width=0.5pt] (0.14,-1.18) -- (0.14,-4.02);
+			\draw[azulesc, line width=0.5pt] (0.14,-1.32) -- (0.38,-1.32) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {RR mínimo};
+			\draw[azulesc, line width=0.5pt] (0.14,-1.62) -- (0.38,-1.62) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {RR máximo};
+			\draw[azulesc, line width=0.5pt] (0.14,-1.92) -- (0.38,-1.92) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {Amplitude do RR};
+			\draw[azulesc, line width=0.5pt] (0.14,-2.22) -- (0.38,-2.22) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {Extrassístoles ventriculares};
+			\draw[azulesc, line width=0.5pt] (0.14,-2.52) -- (0.38,-2.52) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {Dupletes};
+			\draw[azulesc, line width=0.5pt] (0.14,-2.82) -- (0.38,-2.82) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {Extrassístoles supraventriculares};
+			\draw[azulesc, line width=0.5pt] (0.14,-3.12) -- (0.38,-3.12) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {SDNN};
+			\draw[azulesc, line width=0.5pt] (0.14,-3.42) -- (0.38,-3.42) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {SDANN};
+			\draw[azulesc, line width=0.5pt] (0.14,-3.72) -- (0.38,-3.72) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {RMSSD};
+			\draw[azulesc, line width=0.5pt] (0.14,-4.02) -- (0.38,-4.02) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {pNN50};
+			\pastafolder{4.70}{0.00}{Ecocardiograma e radiografia (9)}
+			\draw[azulesc, line width=0.5pt] (4.84,-0.20) -- (4.84,-2.74);
+			\draw[azulesc, line width=0.5pt] (4.84,-0.34) -- (5.08,-0.34) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {FEVE};
+			\draw[azulesc, line width=0.5pt] (4.84,-0.64) -- (5.08,-0.64) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {Átrio esquerdo};
+			\draw[azulesc, line width=0.5pt] (4.84,-0.94) -- (5.08,-0.94) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {Diâmetro diastólico do VE};
+			\draw[azulesc, line width=0.5pt] (4.84,-1.24) -- (5.08,-1.24) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {Diâmetro sistólico do VE};
+			\draw[azulesc, line width=0.5pt] (4.84,-1.54) -- (5.08,-1.54) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {Espessura do septo};
+			\draw[azulesc, line width=0.5pt] (4.84,-1.84) -- (5.08,-1.84) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {Espessura da parede posterior};
+			\draw[azulesc, line width=0.5pt] (4.84,-2.14) -- (5.08,-2.14) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {Diâmetro diastólico do VD};
+			\draw[azulesc, line width=0.5pt] (4.84,-2.44) -- (5.08,-2.44) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {Contratilidade do VD};
+			\draw[azulesc, line width=0.5pt] (4.84,-2.74) -- (5.08,-2.74) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {Índice cardiotorácico};
+			\pastafolder{4.70}{-3.08}{Laboratório (1)}
+			\draw[azulesc, line width=0.5pt] (4.84,-3.28) -- (4.84,-3.42);
+			\draw[azulesc, line width=0.5pt] (4.84,-3.42) -- (5.08,-3.42) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {Pro-BNP};
+			\pastafolder{10.50}{0.00}{Variáveis clínicas (6)}
+			\draw[azulesc, line width=0.5pt] (10.64,-0.20) -- (10.64,-1.84);
+			\draw[azulesc, line width=0.5pt] (10.64,-0.34) -- (10.88,-0.34) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {Idade};
+			\draw[azulesc, line width=0.5pt] (10.64,-0.64) -- (10.88,-0.64) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {Gênero};
+			\draw[azulesc, line width=0.5pt] (10.64,-0.94) -- (10.88,-0.94) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {Classe NYHA};
+			\draw[azulesc, line width=0.5pt] (10.64,-1.24) -- (10.88,-1.24) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {Ondas Q (necrose)};
+			\draw[azulesc, line width=0.5pt] (10.64,-1.54) -- (10.88,-1.54) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {TVNS};
+			\draw[azulesc, line width=0.5pt] (10.64,-1.84) -- (10.88,-1.84) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {Taquiarritmia SV paroxística};
+			\pastafolder{10.50}{-2.18}{ECG de repouso (7)}
+			\draw[azulesc, line width=0.5pt] (10.64,-2.38) -- (10.64,-4.32);
+			\draw[azulesc, line width=0.5pt] (10.64,-2.52) -- (10.88,-2.52) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {Intervalo PR};
+			\draw[azulesc, line width=0.5pt] (10.64,-2.82) -- (10.88,-2.82) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {Duração do QRS};
+			\draw[azulesc, line width=0.5pt] (10.64,-3.12) -- (10.88,-3.12) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {QRS $>$ 120 ms};
+			\draw[azulesc, line width=0.5pt] (10.64,-3.42) -- (10.88,-3.42) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {Intervalo QT};
+			\draw[azulesc, line width=0.5pt] (10.64,-3.72) -- (10.88,-3.72) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {QT corrigido};
+			\draw[azulesc, line width=0.5pt] (10.64,-4.02) -- (10.88,-4.02) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {Hipertrofia do VE};
+			\draw[azulesc, line width=0.5pt] (10.64,-4.32) -- (10.88,-4.32) node[right, font=\fontsize{7}{8}\selectfont, text=black, inner sep=1.5pt] {Distúrbio de condução};
+		\end{tikzpicture}}
 	}{
-		\Fonte{Elaborado pelo autor (2026). Dentro de cada pasta, somente as
-			variáveis usadas.}
+		\Fonte{Elaborado pelo autor (2026). Entre parênteses, o número de
+			variáveis usadas em cada pasta. VE: ventrículo esquerdo; VD:
+			ventrículo direito.}
 	}
-\end{table}
+\end{figure}
+
+Cada cenário usa uma parte desses dados como entrada. A
+\autoref{tab:dados-cenarios} resume, para cada cenário, o dado de entrada e
+os modelos empregados.
 
 \begin{table}[h!]
 	\captionsetup{width=15cm}
@@ -245,27 +307,28 @@ sinal. Das 17 medidas dessa tabela, foram usadas 10.
 		cenário}
 	\IBGEtab{}{
 		\small
-		\setlength{\tabcolsep}{4pt}
+		\setlength{\tabcolsep}{5pt}
+		\renewcommand{\arraystretch}{1.35}
 		\begin{tabular}{p{2.6cm}p{7.3cm}p{4.2cm}}
 			\toprule
 			Cenário & Dado de entrada & Modelo \\
-			\midrule \midrule
+			\midrule
 			I --- redes profundas &
-			Sinal bruto do Holter: três derivações (X, Y e Z), 200\,Hz, em janelas. Nenhuma variável é calculada antes. &
+			\textbf{Sinal bruto} do Holter: três derivações (X, Y e Z), 200\,Hz, em janelas. Nenhuma variável é calculada antes. &
 			\gls{CNN}, ResNet e atenção, direto sobre o sinal \\
 			\midrule
 			II --- marcadores do \gls{ECG} &
-			Dados tabulares extraídos do sinal: marcadores calculados em segmentos das derivações e resumidos por paciente (44 variáveis no protocolo A). Referência: Holter tabulado (10 medidas). &
+			\textbf{Dados tabulares extraídos do sinal}: marcadores calculados em segmentos das derivações e resumidos por paciente (44 variáveis no protocolo A). Referência: Holter tabulado (10 medidas). &
 			Logística L1 e L2, \gls{PCA} e floresta aleatória \\
 			\midrule
 			III --- variáveis clínicas e exames &
-			Tabela do estudo: seis variáveis clínicas e exames (ecocardiograma e radiografia, \gls{ECG} de repouso e Pro-BNP), sozinhos e somados ao \gls{ECG}: aos marcadores do Cenário II ou ao sinal bruto. &
+			\textbf{Tabela do estudo}: seis variáveis clínicas e exames (ecocardiograma e radiografia, \gls{ECG} de repouso e Pro-BNP), sozinhos e somados ao \gls{ECG}: aos marcadores do Cenário II ou ao sinal bruto. &
 			Logística; rede ResNet-18 com ramo clínico \\
 			\bottomrule
 		\end{tabular}
 	}{
 		\Fonte{Elaborado pelo autor (2026). As variáveis clínicas e os exames
-			vêm da tabela do estudo, preenchida na inclusão do paciente no estudo (\autoref{tab:dados-usados}).}
+			vêm da tabela do estudo, preenchida na inclusão do paciente no estudo.}
 	}
 \end{table}
 
@@ -1914,7 +1977,7 @@ variáveis foram padronizadas com as estatísticas do mesmo conjunto.
 \subsection{Grupos de exames e comparação do Holter tabulado com o extraído do sinal}
 \label{subsec:met-holter-comparacao}
 
-Os exames da \autoref{tab:dados-usados} foram avaliados por grupo: o
+Os exames da \autoref{fig:dados-usados} foram avaliados por grupo: o
 ecocardiograma e a radiografia (nove variáveis), o laudo do \gls{ECG} de
 repouso (sete), o Pro-BNP (uma) e o Holter tabulado (dez). Cada grupo foi
 usado sozinho e somado às seis variáveis clínicas, e os quatro grupos de
