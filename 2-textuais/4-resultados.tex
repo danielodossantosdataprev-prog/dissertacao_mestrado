@@ -257,12 +257,14 @@ Para verificar o efeito da restrição ao ritmo sinusal, a ResNet-18 foi
 treinada também sobre a coorte sem esse critério, com 703 pacientes e 85 casos. Nessa coorte, a
 \gls{AUC} geral foi de 0,575 [0,511--0,642], o único intervalo
 entre as redes que exclui 0,5 (média entre partições de 0,601 $\pm$ 0,049).
-Esse ganho não pode ser atribuído a um marcador de morte súbita: a coorte
-ampliada inclui pacientes em fibrilação atrial, um ritmo facilmente
-reconhecível no sinal e associado a pior prognóstico. A rede tem, portanto,
-um atalho para discriminar os grupos que não existe na coorte restrita ao
-ritmo sinusal. O resultado mostra que o pipeline aprende quando há um padrão
-reconhecível no sinal e justifica a restrição adotada na
+Esse ganho, embora pequeno, não pode ser atribuído a um marcador de morte
+súbita: a coorte ampliada inclui pacientes em fibrilação atrial, ritmo
+associado a pior prognóstico e cuja forma de onda difere da do ritmo
+sinusal (ausência de onda P, intervalos irregulares). Uma rede que recebe o
+sinal bruto pode aprender essa diferença, um atalho que não existe na coorte
+restrita ao ritmo sinusal. Como o desempenho continuou baixo, o resultado
+indica apenas que o procedimento aprende quando há um padrão reconhecível
+no sinal, e justifica a restrição adotada na
 \autoref{subsec:met-criterios}, que remove essa fonte de confundimento.
 
 \subsection{Métricas dependentes de limiar}
@@ -639,7 +641,7 @@ quase não detectou casos (sensibilidade de 0,109, com especificidade de
 			\bottomrule
 		\end{tabular}
 	}{
-		\Fonte{Elaborado pelo autor (2026). Logística com $C = 1$. \gls{AUC}
+		\Fonte{Elaborado pelo autor (2026). \gls{AUC}
 			geral: calculada uma única vez sobre as predições dos 517 pacientes;
 			\gls{AUC} por partição: média e desvio-padrão das cinco partições.
 			Sensibilidade e especificidade no limiar de cada modelo. \gls{AUPRC}
@@ -1031,16 +1033,18 @@ coorte inteira, os valores são otimistas por construção.
 			\toprule
 			Entrada & Modelo & Var. & \gls{AUC} geral [IC 95\,\%] & \gls{AUC} por partição & \gls{AUPRC} & Sens. & Espec. \\
 			\midrule \midrule
-			Clínicas (referência)     & Logística L2       & 6  & 0,661 [0,577--0,741] & 0,673 $\pm$ 0,114 & 0,233 & 0,564 & 0,699 \\
+			Clínicas (referência)     & Log. L2       & 6  & 0,661 [0,577--0,741] & 0,673 $\pm$ 0,114 & 0,233 & 0,564 & 0,699 \\
 			\midrule
-			Clínicas + 44 marcadores  & Logística L2       & 50 & 0,672 [0,597--0,745] & 0,679 $\pm$ 0,099 & 0,201 & 0,582 & 0,662 \\
-			Clínicas + 44 marcadores  & Logística L1       & 50 & 0,681 [0,604--0,756] & 0,690 $\pm$ 0,065 & 0,191 & 0,527 & 0,771 \\
-			Clínicas + 4 marcadores   & Logística L2       & 10 & 0,684 [0,601--0,762] & 0,696 $\pm$ 0,083 & 0,220 & 0,582 & 0,755 \\
-			Clínicas + 2 marcadores   & Logística L2       & 8  & 0,689 [0,607--0,769] & 0,700 $\pm$ 0,087 & 0,251 & 0,636 & 0,714 \\
+			Clín. + 44 marc.  & Log. L2       & 50 & 0,672 [0,597--0,745] & 0,679 $\pm$ 0,099 & 0,201 & 0,582 & 0,662 \\
+			Clín. + 44 marc.  & Log. L1       & 50 & 0,681 [0,604--0,756] & 0,690 $\pm$ 0,065 & 0,191 & 0,527 & 0,771 \\
+			Clín. + 4 marc.   & Log. L2       & 10 & 0,684 [0,601--0,762] & 0,696 $\pm$ 0,083 & 0,220 & 0,582 & 0,755 \\
+			Clín. + 2 marc.   & Log. L2       & 8  & 0,689 [0,607--0,769] & 0,700 $\pm$ 0,087 & 0,251 & 0,636 & 0,714 \\
 			\bottomrule
 		\end{tabular}
 	}{
-		\Fonte{Elaborado pelo autor (2026). Logística com $C = 1$. \gls{AUC}
+		\Fonte{Elaborado pelo autor (2026). Clín.: variáveis clínicas; marc.:
+			marcadores do \gls{ECG}; Log.: regressão logística com $C = 1$ e
+			penalização L1 ou L2. \gls{AUC}
 			geral: calculada uma única vez sobre as predições dos 517 pacientes;
 			\gls{AUC} por partição: média e desvio-padrão das cinco partições.
 			Sensibilidade e especificidade no limiar de cada modelo. \gls{AUPRC}

@@ -2,7 +2,6 @@
 \begin{theglossary}\glossaryheader
 \glsgroupheading{A}\relax \glsresetentrylist %
 \glossentry{AUC}{\glossaryentrynumbers{\relax 
-		\setentrycounter[]{page}\glsnumberformat{24}\delimN 
 		\setentrycounter[]{page}\glsnumberformat{26\delimR 30}\delimN 
 		\setentrycounter[]{page}\glsnumberformat{51\delimN 52}\delimN 
 		\setentrycounter[]{page}\glsnumberformat{54\delimN 55}\delimN 
@@ -45,8 +44,7 @@
 		\setentrycounter[]{page}\glsnumberformat{88\delimN 89}\delimN 
 		\setentrycounter[]{page}\glsnumberformat{95}\delimN 
 		\setentrycounter[]{page}\glsnumberformat{100\delimN 101}\delimN 
-		\setentrycounter[]{page}\glsnumberformat{110\delimR 112}\delimN 
-		\setentrycounter[]{page}\glsnumberformat{114\delimR 120}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{110\delimR 120}\delimN 
 		\setentrycounter[]{page}\glsnumberformat{126}}}\glsgroupskip
 \glsgroupheading{F}\relax \glsresetentrylist %
 \glossentry{FEVE}{\glossaryentrynumbers{\relax 

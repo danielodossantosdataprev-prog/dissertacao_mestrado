@@ -97,7 +97,8 @@ presente no traçado no momento do exame e há dezenas de milhares de
 exemplos rotulados. Na predição de \gls{MSC}, o evento ocorre meses ou anos
 depois do Holter, e não se sabe se o registro daquele dia já contém algum
 sinal do que vai acontecer; além disso, as coortes em que a causa de óbito foi
-adjudicada, isto é, confirmada por uma comissão de especialistas, reúnem
+confirmada por uma comissão de especialistas, que revisa cada caso para
+decidir se a morte foi súbita (processo chamado de adjudicação), reúnem
 poucas centenas de pacientes. Nessas condições, a escolha
 entre aprender diretamente do sinal ou de medidas extraídas dele não é óbvia
 e precisa ser avaliada empiricamente.
@@ -118,9 +119,12 @@ usados no teste \cite{kapoor2023leakage}. Neste trabalho, os trechos são
 usados no treinamento, mas toda avaliação é feita por paciente.
 
 A terceira lacuna é a inclusão de pacientes com fibrilação atrial, ritmo
-facilmente reconhecível no sinal e associado a pior prognóstico, o que
-facilita a discriminação (eleva a \gls{AUC}) sem que o modelo capte
-marcadores de vulnerabilidade elétrica ventricular \cite{swee2026multimodal}.
+associado a pior prognóstico e cuja forma de onda difere do ritmo sinusal
+(não há onda P e os intervalos entre batimentos são irregulares), o que o
+torna facilmente reconhecível no sinal. Esse padrão pode servir de atalho,
+sobretudo para modelos que aprendem diretamente do sinal, e levar a uma
+discriminação que não decorre de marcadores de vulnerabilidade elétrica
+ventricular \cite{swee2026multimodal}.
 
 \section{Objetivos}
 \label{sec:intro-objetivo}

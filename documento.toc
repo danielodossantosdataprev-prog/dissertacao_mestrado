@@ -14,7 +14,7 @@
 \contentsline {section}{\numberline {1.4}Desafios e lacunas}{23}{section.1.4}%
 \contentsline {section}{\numberline {1.5}Objetivos}{24}{section.1.5}%
 \contentsline {subsection}{\numberline {1.5.1}Objetivo geral}{24}{subsection.1.5.1}%
-\contentsline {subsection}{\numberline {1.5.2}Objetivos específicos}{24}{subsection.1.5.2}%
+\contentsline {subsection}{\numberline {1.5.2}Objetivos específicos}{25}{subsection.1.5.2}%
 \contentsline {section}{\numberline {1.6}Organização do trabalho}{25}{section.1.6}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
 \contentsline {chapter}{\chapternumberline {2}\MakeTextUppercase []{Trabalhos Relacionados}}{26}{chapter.2}%
