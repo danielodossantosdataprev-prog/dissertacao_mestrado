@@ -1752,19 +1752,6 @@ A comparação entre os conjuntos verifica se acrescentar informação sobre a
 variação dos marcadores ao longo do dia melhora a discriminação, ou se o
 aumento do número de variáveis apenas favorece o sobreajuste.
 
-\subsection{Número de variáveis e risco de sobreajuste}
-\label{subsec:met-numero-variaveis}
-
-Os dois protocolos produzem de algumas dezenas a mais de uma centena de
-variáveis por paciente, um número elevado diante de 55 eventos. A regra
-usual de pelo menos dez eventos por variável em modelos de regressão
-logística \cite{peduzzi1996simulation} limitaria o modelo a cerca de cinco
-variáveis. Por isso, os modelos apresentados na
-\autoref{sec:met-modelos-marcadores} empregam penalização, redução de
-dimensionalidade ou seleção de variáveis, sempre ajustadas dentro de cada
-partição da validação cruzada, conforme a
-\autoref{subsec:fund-validacao-cruzada}.
-
 
 \section{Cenário II: modelos de aprendizado de máquina sobre os marcadores}
 \label{sec:met-modelos-marcadores}
@@ -1786,24 +1773,14 @@ predições fora da partição, com intervalo de confiança por
 
 Cada marcador, resumido por paciente, foi comparado entre os casos (pacientes
 que morreram de morte súbita) e os controles (pacientes que sobreviveram, que
-formam a classe de controle) pelo teste de Mann-Whitney \cite{mann1947test}.
-O teste ordena todos os pacientes pelo valor do marcador, do menor para o
-maior, e verifica se os casos tendem a ocupar posições mais altas, ou mais
-baixas, que os pacientes que sobreviveram. Se o marcador não tivesse relação
-com o desfecho, casos e sobreviventes apareceriam misturados ao longo dessa
-ordenação; o valor-$p$ é a
-probabilidade de uma separação tão grande quanto a observada ocorrer apenas
-por acaso. Por usar somente a ordem dos valores, o teste não pressupõe
-distribuição normal e é pouco sensível a valores extremos, o que convém a
-marcadores de distribuição assimétrica, como as potências espectrais, e a
-grupos de tamanhos muito diferentes (55 casos e 462 controles). Sua
-estatística equivale, além disso, à \gls{AUC} do marcador isolado
-\cite{hanley1982meaning}, a mesma medida usada para avaliar os modelos.
-Como dezenas de marcadores são testados
-simultaneamente, os valores-$p$ foram corrigidos pelo procedimento de
-Benjamini-Hochberg, que controla a proporção esperada de falsos positivos
-entre os resultados declarados significativos \cite{benjamini1995controlling},
-e, de forma mais conservadora, pela correção de Bonferroni.
+formam a classe de controle) pelo teste de Mann-Whitney \cite{mann1947test}, descrito na
+\autoref{subsec:fund-testes}. Esse teste não pressupõe distribuição normal,
+o que convém a marcadores de distribuição assimétrica, como as potências
+espectrais, e a grupos de tamanhos muito diferentes (55 casos e 462
+controles). Como dezenas de marcadores são testados simultaneamente, os
+valores-$p$ foram corrigidos pelo procedimento de Benjamini-Hochberg
+\cite{benjamini1995controlling} e, de forma mais conservadora, pela
+correção de Bonferroni.
 
 No protocolo B, a mesma comparação foi repetida também no nível do
 segmento, tratando cada um dos 328\,807 segmentos como uma observação. Essa
@@ -1870,13 +1847,19 @@ acrescentam informação às variáveis clínicas, o que se verifica pela
 diferença de \gls{AUC} entre o modelo com marcadores e variáveis clínicas e
 o modelo apenas clínico, estimada por \textit{bootstrap} pareado
 (Equação~\eqref{eq:delta-auc}). A terceira, específica do protocolo A, é se um
-número reduzido de marcadores, compatível com a regra de dez eventos por
-variável, preserva o desempenho.
+número reduzido de marcadores preserva o desempenho. Ela decorre do número de
+eventos: com 55 casos, a regra usual de dez eventos por variável em
+regressão logística \cite{peduzzi1996simulation} comportaria cerca de cinco
+variáveis, muito menos que as 44 do protocolo A. Por isso, depois de avaliar
+os modelos com todas as variáveis, foram analisadas algumas variáveis
+escolhidas pelo valor-$p$ do teste de Mann-Whitney
+(\autoref{subsec:met-revisao-estatistica}), com o objetivo de reduzir a
+dimensão do problema e verificar se, com menos variáveis, o resultado melhora.
 
-Para essa terceira pergunta, quatro marcadores foram escolhidos pela
+Foram avaliados quatro marcadores, escolhidos pela
 significância no teste de Mann-Whitney sobre a coorte inteira, pela
-interpretação fisiológica e pela baixa redundância entre si, e foram avaliados
-também os oito marcadores com $p < 0{,}05$ e os dois principais. Como essa
+interpretação fisiológica e pela baixa redundância entre si, além dos oito
+marcadores com $p < 0{,}05$ e dos dois principais. Como essa
 escolha utilizou o desfecho de todos os pacientes, inclusive dos que mais
 tarde compõem cada conjunto de teste, ela é otimista por construção. Em todos
 os casos, o modelo foi a regressão logística com penalização L2 ($C = 1$).

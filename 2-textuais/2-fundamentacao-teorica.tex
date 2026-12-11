@@ -1331,6 +1331,34 @@ diferença é obtido pelos percentis da distribuição de $\Delta_b$. O modelo
 
 % Evite começar da seção secundária, ou seja, não passe direto do título do capítulo para o título da seção secundária. Escreva um texto para introduzir as seções subsequentes. Lembre-se de utilizar primeira letra maiúscula quando estiver se referindo a um objeto com numeração específica como capítulo, seção, subseção, figura, tabela, quadro, equação, normalmente, se escreve a primeira letra maiúscula da palavra do objeto seguido do \textit{label}. Por exemplo, a Seção \ref{sec:citacoes} explica como fazer citações bibliográficas. Observe no código fonte deste texto como foi feita a referência cruzada. Isso permite enumerar a seção do modo automático o que facilita caso novas seções sejam criadas.
 
+\subsection{Testes de hipótese e correção para comparações múltiplas}
+\label{subsec:fund-testes}
+
+Para saber se uma variável difere entre pacientes que morreram de morte
+súbita e pacientes que sobreviveram, compara-se os dois grupos por um teste
+de hipótese. O teste de Mann-Whitney \cite{mann1947test} ordena todos os
+pacientes pelo valor da variável, do menor para o maior, e verifica se os
+casos tendem a ocupar posições mais altas, ou mais baixas, que os
+sobreviventes. Como usa somente a ordem dos valores, não pressupõe
+distribuição normal e é pouco sensível a valores extremos. Sua estatística
+equivale à \gls{AUC} da variável usada isoladamente como classificador
+\cite{hanley1982meaning}. O resultado é um valor-$p$: a probabilidade de
+observar uma separação tão grande quanto a obtida se a variável não tivesse
+relação com o desfecho, isto é, apenas por acaso.
+
+Quando dezenas de variáveis são testadas ao mesmo tempo, algumas
+apresentarão valor-$p$ pequeno por acaso: com 44 variáveis e limiar de 0,05,
+esperam-se cerca de duas ``descobertas'' falsas mesmo sem relação alguma. A
+correção de Bonferroni é a mais simples e conservadora: multiplica cada
+valor-$p$ pelo número de testes, controlando a probabilidade de qualquer
+falso positivo. O procedimento de Benjamini-Hochberg
+\cite{benjamini1995controlling} é menos rigoroso e controla a proporção
+esperada de falsos positivos entre os resultados declarados significativos.
+O coeficiente de correlação de Spearman, usado para identificar variáveis
+redundantes, é a correlação calculada sobre as posições (ordens) dos valores,
+e não sobre os próprios valores.
+
+
 % \section{Citações bibliográficas}\label{sec:citacoes}
 
 % Esta frase mostra como citar um livro sobre descargas atmosféricas \cite{rakov2003lightning}. Também podem ser citados \textit{sites} como \citeonline{elat2015densidade}. Você precisa escrever o código da referência no arquivo "referencia.bib" dentro da pasta "elementos-pos-textuais". Veja esse, onde estão alguns exemplos que já foram testados.
