@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.7)  11 DEC 2026 15:05
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.7)  17 DEC 2026 10:00
 entering extended mode
 **documento.tex
 (./documento.tex
@@ -1669,8 +1669,8 @@ Underfull \hbox (badness 10000) in paragraph at lines 237--237
  []
 
 
-Underfull \hbox (badness 1127) in paragraph at lines 237--237
-\T1/ptm/m/n/12 (+20) Co-o-ri-en-ta-dor: Prof. José Ma-ria da Silva
+Underfull \hbox (badness 1194) in paragraph at lines 237--237
+\T1/ptm/m/n/12 (+20) Co-o-ri-en-ta-dor: Prof. Dr. José Ma-ria da
  []
 
 LaTeX Font Info:    Trying to load font information for OT1+ztmcm on input line
@@ -1750,58 +1750,58 @@ Overfull \hbox (4.56003pt too wide) in paragraph at lines 240--240
 
 [2
 
-] [3] (./1-pre-textuais/dedicatoria.tex)
+] (./1-pre-textuais/dedicatoria.tex)
 Overfull \hbox (4.56003pt too wide) in paragraph at lines 241--242
 []|  |  $[]$
  []
 
-[4] (./1-pre-textuais/agradecimentos.tex) [5
+[3] (./1-pre-textuais/agradecimentos.tex) [4
 
 ] (./1-pre-textuais/epigrafe.tex)
 Overfull \hbox (4.56003pt too wide) in paragraph at lines 243--244
 []|  |  $[]$
  []
 
-[6
+[5
 
-] (./1-pre-textuais/resumo.tex) [7] (./1-pre-textuais/abstract.tex) [8
-
-]
-(./documento.lof) [9
-
-] (./documento.lot [10]) [11] (./documento.gls) [12
-
+] (./1-pre-textuais/resumo.tex) [6] (./1-pre-textuais/abstract.tex) [7
 
 ]
-(./1-pre-textuais/lista-de-simbolos.tex [13
+(./documento.lof) [8
 
-] [14] [15]) (./documento.toc
-[16
-
-] [17] [18] [19] [20]) [21] (./2-textuais/1-introducao.tex [22
+] (./documento.lot [9]) [10] (./documento.gls) [11
 
 
-] [23]
-[24]
+]
+(./1-pre-textuais/lista-de-simbolos.tex [12
+
+] [13] [14]) (./documento.toc
+[15
+
+] [16] [17] [18] [19]) [20] (./2-textuais/1-introducao.tex [21
+
+
+] [22]
+[23]
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10.95> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 190.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <8> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 190.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <6> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 190.
-) (./2-textuais/trabalhos-relacionados.tex [25] [26
+) (./2-textuais/trabalhos-relacionados.tex [24] [25
 
-] [27] [28] [29])
-(./2-textuais/2-fundamentacao-teorica.tex [30]
+] [26] [27] [28])
+(./2-textuais/2-fundamentacao-teorica.tex [29]
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 2
 9.
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
-) [31
+) [30
 
-] [32] [33]
-[34] [35] [36] [37] [38] [39] [40] [41] [42] [43]
+] [31] [32]
+[33] [34] [35] [36] [37] [38] [39] [40] [41] [42]
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 781.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7.4> not available
@@ -1816,7 +1816,7 @@ Overfull \hbox (3.85304pt too wide) in paragraph at lines 781--781
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[44] [45]
+[43] [44]
 
 LaTeX Warning: Command \c invalid in math mode on input line 871.
 
@@ -1825,7 +1825,7 @@ LaTeX Warning: Command \~ invalid in math mode on input line 871.
 
 Missing character: There is no ç in font zptmcm7t!
 Missing character: There is no ã in font zptmcm7t!
-[46]
+[45]
 
 LaTeX Warning: Command \c invalid in math mode on input line 900.
 
@@ -1862,17 +1862,17 @@ Missing character: There is no ç in font zptmcm7t!
 LaTeX Warning: Command \c invalid in math mode on input line 930.
 
 Missing character: There is no ç in font zptmcm7t!
-[47] [48]
+[46] [47]
 Overfull \hbox (5.5755pt too wide) in paragraph at lines 1076--1076
 [] [] 
  []
 
-[49]
+[48]
 Overfull \hbox (9.17493pt too wide) in paragraph at lines 1113--1113
 [] [] 
  []
 
-[50] [51] [52] [53] [54]) (./2-textuais/3-metodologia.tex [55]
+[49] [50] [51] [52] [53]) (./2-textuais/3-metodologia.tex [54]
 Overfull \hbox (5.0pt too wide) in paragraph at lines 76--77
  []$[]$ 
  []
@@ -1880,9 +1880,9 @@ Overfull \hbox (5.0pt too wide) in paragraph at lines 76--77
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[56
+[55
 
-] [57] [58]
+] [56] [57]
 LaTeX Font Info:    Trying to load font information for T1+phv on input line 21
 3.
  (/usr/share/texlive/texmf-dist/tex/latex/psnfss/t1phv.fd
@@ -1896,8 +1896,8 @@ Package microtype Info: Loading generic protrusion settings for font family
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[59] [60]
-<figuras/ecg_tres_derivacoes.png, id=1181, 569.84895pt x 367.49295pt>
+[58] [59]
+<figuras/ecg_tres_derivacoes.png, id=1176, 569.84895pt x 367.49295pt>
 File: figuras/ecg_tres_derivacoes.png Graphic file (type png)
 <use figuras/ecg_tres_derivacoes.png>
 Package pdftex.def Info: figuras/ecg_tres_derivacoes.png  used on input line 37
@@ -1908,12 +1908,12 @@ File: figuras/ecg_tres_derivacoes.png Graphic file (type png)
 Package pdftex.def Info: figuras/ecg_tres_derivacoes.png  used on input line 37
 0.
 (pdftex.def)             Requested size: 426.79134pt x 275.23212pt.
- [61 <./figuras/ecg_tres_derivacoes.png>] [62] [63]
+ [60 <./figuras/ecg_tres_derivacoes.png>] [61] [62]
 Overfull \hbox (42.91551pt too wide) in paragraph at lines 517--517
 [] [] 
  []
 
-[64]
+[63]
 Overfull \hbox (27.44322pt too wide) in paragraph at lines 597--597
 [] [] 
  []
@@ -1926,12 +1926,12 @@ Overfull \hbox (31.79813pt too wide) in paragraph at lines 643--643
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[65] [66]
+[64] [65]
 Overfull \hbox (53.89893pt too wide) in paragraph at lines 737--737
 [] [] 
  []
 
-[67]
+[66]
 Overfull \hbox (13.21684pt too wide) in paragraph at lines 833--833
 [] [] 
  []
@@ -1944,7 +1944,7 @@ Overfull \hbox (50.44019pt too wide) in paragraph at lines 863--863
 [] [] 
  []
 
-[68]
+[67]
 Overfull \hbox (60.77151pt too wide) in paragraph at lines 910--910
 [] [] 
  []
@@ -1952,7 +1952,7 @@ Overfull \hbox (60.77151pt too wide) in paragraph at lines 910--910
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[69] [70]
+[68] [69]
 Overfull \hbox (68.15742pt too wide) in paragraph at lines 988--988
 [] [] 
  []
@@ -1962,12 +1962,12 @@ Overfull \hbox (55.48228pt too wide) in paragraph at lines 1022--1022
 [] [] 
  []
 
-[71] [72] [73]
+[70] [71] [72]
 Overfull \hbox (25.761pt too wide) in paragraph at lines 1177--1177
 [] [] 
  []
 
-[74]
+[73]
 Overfull \hbox (45.98262pt too wide) in paragraph at lines 1253--1253
 [] [] 
  []
@@ -1975,12 +1975,12 @@ Overfull \hbox (45.98262pt too wide) in paragraph at lines 1253--1253
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[75] [76] [77] [78]
+[74] [75] [76] [77]
 Overfull \hbox (15.37215pt too wide) in paragraph at lines 1480--1481
  []$[]$ 
  []
 
-[79]
+[78]
 Overfull \hbox (4.74937pt too wide) in paragraph at lines 1556--1556
 []|\T1/ptm/m/n/10 (-20) Unidade| 
  []
@@ -2053,12 +2053,12 @@ Overfull \hbox (9.64923pt too wide) in paragraph at lines 1556--1556
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[80] [81] [82] [83]
+[79] [80] [81] [82]
 Overfull \hbox (59.0799pt too wide) in paragraph at lines 1715--1715
 [] [] 
  []
 
-[84] [85] [86] [87] [88]
+[83] [84] [85] [86] [87]
 Overfull \hbox (16.82628pt too wide) in paragraph at lines 1972--1973
  []$[]$ 
  []
@@ -2066,7 +2066,7 @@ Overfull \hbox (16.82628pt too wide) in paragraph at lines 1972--1973
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[89] [90]
+[88] [89]
 LaTeX Font Info:    Trying to load font information for T1+cmtt on input line 2
 032.
  (/usr/share/texlive/texmf-dist/tex/latex/base/t1cmtt.fd
@@ -2084,7 +2084,7 @@ Overfull \hbox (56.24684pt too wide) in paragraph at lines 2094--2094
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[91] [92]
+[90] [91]
 Overfull \hbox (9.01715pt too wide) in paragraph at lines 2192--2192
 [] [] 
  []
@@ -2092,7 +2092,7 @@ Overfull \hbox (9.01715pt too wide) in paragraph at lines 2192--2192
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-) (./2-textuais/4-resultados.tex [93] [94]
+) (./2-textuais/4-resultados.tex [92] [93]
 Overfull \hbox (51.96344pt too wide) in paragraph at lines 76--76
 [] [] 
  []
@@ -2100,24 +2100,24 @@ Overfull \hbox (51.96344pt too wide) in paragraph at lines 76--76
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[95
+[94
 
 ]
 Overfull \hbox (27.11365pt too wide) in paragraph at lines 116--116
 [] [] 
  []
 
-[96]
+[95]
 Overfull \hbox (34.33348pt too wide) in paragraph at lines 154--154
 [] [] 
  []
 
-[97]
+[96]
 Overfull \hbox (36.83336pt too wide) in paragraph at lines 207--207
 [] [] 
  []
 
-[98]
+[97]
 Overfull \hbox (10.9306pt too wide) in paragraph at lines 315--315
 [] [] 
  []
@@ -2125,7 +2125,7 @@ Overfull \hbox (10.9306pt too wide) in paragraph at lines 315--315
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[99]
+[98]
 Overfull \hbox (27.71544pt too wide) in paragraph at lines 376--376
 [] [] 
  []
@@ -2133,8 +2133,8 @@ Overfull \hbox (27.71544pt too wide) in paragraph at lines 376--376
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[100]
-<figuras/roc_cenario1.pdf, id=1672, 404.712pt x 390.25798pt>
+[99]
+<figuras/roc_cenario1.pdf, id=1668, 404.712pt x 390.25798pt>
 File: figuras/roc_cenario1.pdf Graphic file (type pdf)
 <use figuras/roc_cenario1.pdf>
 Package pdftex.def Info: figuras/roc_cenario1.pdf  used on input line 416.
@@ -2151,12 +2151,12 @@ Overfull \hbox (11.72638pt too wide) in paragraph at lines 416--416
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[101] [102 <./figuras/roc_cenario1.pdf>]
+[100] [101 <./figuras/roc_cenario1.pdf>]
 Overfull \hbox (2.8988pt too wide) in paragraph at lines 512--512
 [] [] 
  []
 
-[103]
+[102]
 Overfull \hbox (60.77216pt too wide) in paragraph at lines 562--562
 [] [] 
  []
@@ -2172,32 +2172,32 @@ Overfull \hbox (45.61548pt too wide) in paragraph at lines 592--592
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[104] [105]
+[103] [104]
 Overfull \hbox (61.65718pt too wide) in paragraph at lines 649--650
  []$[]$ 
  []
 
-[106]
+[105]
 Overfull \hbox (15.2944pt too wide) in paragraph at lines 714--714
 [] [] 
  []
 
-[107]
+[106]
 Overfull \hbox (47.47046pt too wide) in paragraph at lines 777--777
 [] [] 
  []
 
-[108] [109]
+[107] [108]
 Overfull \hbox (65.79146pt too wide) in paragraph at lines 894--894
 [] [] 
  []
 
-[110]
+[109]
 Overfull \hbox (1.7015pt too wide) in paragraph at lines 971--971
 [] [] 
  []
 
-[111]
+[110]
 Overfull \hbox (3.19597pt too wide) in paragraph at lines 1008--1008
 [] [] 
  []
@@ -2210,12 +2210,12 @@ Overfull \hbox (3.72774pt too wide) in paragraph at lines 1053--1054
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[112]
+[111]
 Overfull \hbox (45.46326pt too wide) in paragraph at lines 1092--1092
 [] [] 
  []
 
-[113]
+[112]
 Overfull \hbox (21.86595pt too wide) in paragraph at lines 1136--1136
 [] [] 
  []
@@ -2225,12 +2225,12 @@ Overfull \hbox (34.97707pt too wide) in paragraph at lines 1175--1175
 [] [] 
  []
 
-) (./2-textuais/5-conclusao.tex [114]
+) (./2-textuais/5-conclusao.tex [113]
 Overfull \hbox (11.41316pt too wide) in paragraph at lines 62--63
  []$[]$ 
  []
 
-<figuras/roc_cenarios_melhores.pdf, id=1981, 404.712pt x 390.25798pt>
+<figuras/roc_cenarios_melhores.pdf, id=1976, 404.712pt x 390.25798pt>
 File: figuras/roc_cenarios_melhores.pdf Graphic file (type pdf)
 <use figuras/roc_cenarios_melhores.pdf>
 Package pdftex.def Info: figuras/roc_cenarios_melhores.pdf  used on input line 
@@ -2249,14 +2249,14 @@ Overfull \hbox (11.72638pt too wide) in paragraph at lines 89--89
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[115
+[114
 
-] [116 <./figuras/roc_cenarios_melhores.pdf>] [117]
+] [115 <./figuras/roc_cenarios_melhores.pdf>] [116]
 Overfull \hbox (5.0689pt too wide) in paragraph at lines 192--192
 [] [] 
  []
 
-[118]
+[117]
 Underfull \hbox (badness 3460) in paragraph at lines 268--268
 []|[]\T1/ptm/m/n/10 (+20) Ramírez \T1/ptm/m/it/10 (+20) et al.[]
  []
@@ -2491,11 +2491,11 @@ Overfull \hbox (4.80394pt too wide) in paragraph at lines 268--269
  []$[]$ 
  []
 
-[119]) (./documento.bbl [120]
+[118]) (./documento.bbl [119]
 bibitemlist
-[121
+[120
 
-] [122] [123] [124]) [125]
+] [121] [122] [123]) [124]
 (./3-pos-textuais/apendices/apendice-variaveis.tex
 Underfull \hbox (badness 1137) in paragraph at lines 67--67
 []|\T1/ptm/m/n/10 (+20) binária (qual-quer epi-só-
@@ -2511,7 +2511,7 @@ Overfull \hbox (8.76231pt too wide) in paragraph at lines 67--67
 [] [] 
  []
 
-) [126
+) [125
 
 ]
 \tf@lof=\write8
@@ -2530,8 +2530,8 @@ L3 programming layer <2020/03/25>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 46031 strings out of 476089
- 838061 string characters out of 5793232
+ 46030 strings out of 476089
+ 838053 string characters out of 5793232
  1963975 words of memory out of 5000000
  66085 multiletter control sequences out of 15000+600000
  694151 words of font info for 623 fonts, out of 8000000 for 9000
@@ -2551,10 +2551,10 @@ e/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/texlive/texmf-dist/fon
 ts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/ti
 mes/utmbi8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb
 ></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on documento.pdf (127 pages, 959880 bytes).
+Output written on documento.pdf (126 pages, 959570 bytes).
 PDF statistics:
- 2904 PDF objects out of 2984 (max. 8388607)
- 2497 compressed objects within 25 object streams
- 483 named destinations out of 1000 (max. 500000)
+ 2899 PDF objects out of 2984 (max. 8388607)
+ 2493 compressed objects within 25 object streams
+ 482 named destinations out of 1000 (max. 500000)
  116569 words of extra memory for PDF output out of 128383 (max. 10000000)
 

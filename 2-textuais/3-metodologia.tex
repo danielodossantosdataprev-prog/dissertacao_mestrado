@@ -1799,7 +1799,7 @@ ajustadas no conjunto de treinamento de cada partição:
 
 \begin{itemize}
 	\item \textit{regressão logística com penalização L2}, com coeficiente de
-	regularização forte ($C = 0{,}05$), que reduz os coeficientes de variáveis
+	regularização forte ($C = 0{,}1$), que reduz os coeficientes de variáveis
 	pouco informativas sem eliminá-las;
 	\item \textit{regressão logística com penalização L1} ($C = 0{,}1$), que
 	anula os coeficientes das variáveis menos úteis e realiza, assim, uma
@@ -1835,7 +1835,7 @@ a biblioteca scikit-learn \cite{pedregosa2011scikit}.
 Todos os modelos ponderam as classes de forma inversamente proporcional à
 sua frequência, pelo mesmo motivo exposto na \autoref{subsec:fund-perda}. O
 modelo de referência é a regressão logística sobre as seis variáveis
-clínicas, sem penalização relevante ($C = 1$).
+clínicas, com a mesma penalização ($C = 0{,}1$).
 
 \subsection{Comparações planejadas}
 \label{subsec:met-comparacoes-marcadores}
@@ -1862,7 +1862,7 @@ interpretação fisiológica e pela baixa redundância entre si, além dos oito
 marcadores com $p < 0{,}05$ e dos dois principais. Como essa
 escolha utilizou o desfecho de todos os pacientes, inclusive dos que mais
 tarde compõem cada conjunto de teste, ela é otimista por construção. Em todos
-os casos, o modelo foi a regressão logística com penalização L2 ($C = 1$).
+os casos, o modelo foi a regressão logística com penalização L2 ($C = 0{,}1$).
 
 No protocolo B, além dos modelos sobre os resumos por paciente, foram
 treinados modelos diretamente sobre os segmentos, cada um rotulado com o
@@ -1916,7 +1916,7 @@ os modelos seguem a validação cruzada em cinco partições descrita na
 
 O modelo de referência é uma regressão logística sobre as seis variáveis
 clínicas. Para avaliar a contribuição dos exames, foram ajustadas regressões
-logísticas com penalização L2 ($C = 1$) e pesos de classe inversamente
+logísticas com penalização L2 ($C = 0{,}1$) e pesos de classe inversamente
 proporcionais à frequência, sobre cada grupo de exames isolado e sobre cada
 grupo somado às seis variáveis clínicas. Valores ausentes foram imputados
 pela mediana do conjunto de treinamento de cada partição, e todas as
@@ -1942,7 +1942,7 @@ RR, não existem entre os marcadores extraídos, e restam oito pares
 RMSSD e pNN50). Em todos os casos, o marcador do sinal é a média entre os
 segmentos do paciente, na derivação mais limpa de cada segmento, exceto a
 aproximação do SDANN, que é o desvio-padrão da frequência cardíaca média
-entre os segmentos. O modelo (regressão logística L2 com $C = 1$, pesos de
+entre os segmentos. O modelo (regressão logística L2 com $C = 0{,}1$, pesos de
 classe, imputação pela mediana e padronização ajustadas no treinamento), as
 partições e o \textit{bootstrap} são os mesmos das demais comparações.
 
